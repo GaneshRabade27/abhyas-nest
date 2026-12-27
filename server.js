@@ -1,0 +1,105 @@
+import { createServer } from 'node:http';
+import { DatabaseSync } from 'node:sqlite';
+import { randomUUID } from 'node:crypto';
+import { mkdirSync } from 'node:fs';
+import { fileURLToPath } from 'node:url';
+import { build, starter } from './tools/build.js';
+import { grade, summarize, analyzeMock, newState, validateState, check } from './core/index.js';
+
+// Loopback only. A browser cookie separates profiles on the local machine.
+export function makeServer(filename = ':memory:') {
+  const db = new DatabaseSync(filename),
+    html = build(true);
+  db.exec('PRAGMA journal_mode=WAL; CREATE TABLE IF NOT EXISTS profiles(id TEXT PRIMARY KEY, revision INTEGER NOT NULL, data TEXT NOT NULL)');
+  const get = db.prepare('SELECT revision,data FROM profiles WHERE id=?');
+  const add = db.prepare('INSERT INTO profiles VALUES(?,0,?)');
+  const save = db.prepare('UPDATE profiles SET revision=revision+1,data=? WHERE id=? AND revision=?');
+  const server = createServer(async (req, res) => {
+    const send = (code, val, html = false) => {
+      res.writeHead(code, {
+        'Content-Type': html ? 'text/html; charset=utf-8' : 'application/json; charset=utf-8',
+        'X-Content-Type-Options': 'nosniff',
+        'Cache-Control': 'no-store',
+        'Referrer-Policy': 'no-referrer',
+        'Content-Security-Policy': "default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:; font-src data:; connect-src 'self'; base-uri 'none'; frame-ancestors 'none'; form-action 'none'"
+      });
+      res.end(html ? val : JSON.stringify(val));
+    };
+    const host = req.headers.host;
+    try {
+      const port = server.address().port;
+      if (!['127.0.0.1:' + port, 'localhost:' + port].includes(host) || req.headers.origin && req.headers.origin !== 'http://' + host || req.headers['sec-fetch-site'] === 'cross-site') return send(403, {
+        error: 'Use the local app origin.'
+      });
+      const route = req.method + ' ' + req.url;
+      if (route === 'GET /') return send(200, html, true);
+      if (route === 'GET /api/v1/bank') return send(200, starter);
+      if (route === 'GET /health') return send(200, {
+        ok: true
+      });
+      if (!['GET /api/v1/state', 'PUT /api/v1/state', 'POST /api/v1/analyze', 'POST /api/v1/grade'].includes(route)) return send(404, {
+        error: 'Unknown route'
+      });
+      let id = (req.headers.cookie || '').match(/(?:^|;\s*)nest=([a-f0-9-]{36})(?:;|$)/)?.[1];
+      let row = id && get.get(id);
+      if (route === 'GET /api/v1/state') {
+        if (!row) {
+          id = randomUUID();
+          add.run(id, JSON.stringify(newState()));
+          row = get.get(id);
+          res.setHeader('Set-Cookie', 'nest=' + id + '; Path=/; Max-Age=31536000; HttpOnly; SameSite=Strict');
+        }
+        return send(200, {
+          revision: row.revision,
+          state: JSON.parse(row.data)
+        });
+      }
+      if (!/^application\/json(?:;|$)/i.test(req.headers['content-type'] || '')) return send(415, {
+        error: 'Use JSON.'
+      });
+      let size = 0;
+      const chunks = [];
+      for await (const chunk of req) {
+        size += chunk.length;
+        if (size > 4000000) return send(413, {
+          error: 'Data exceeds 4 MB. Export a backup.'
+        });
+        chunks.push(chunk);
+      }
+      const body = JSON.parse(Buffer.concat(chunks).toString());
+      if (route === 'POST /api/v1/analyze') return send(200, analyzeMock(body.csv, body.exam));
+      if (route === 'POST /api/v1/grade') {
+        const bank = row ? validateState(JSON.parse(row.data), starter.questions) : starter.questions;
+        const items = grade(bank, body.exam, body.answers);
+        return send(200, {
+          items,
+          summary: summarize(items)
+        });
+      }
+      if (!row) return send(401, {
+        error: 'Reload to open your local profile.'
+      });
+      check(Number.isSafeInteger(body.revision), 'Include revision.');
+      validateState(body.state, starter.questions);
+      if (!save.run(JSON.stringify(body.state), id, body.revision).changes) return send(409, {
+        error: 'Another tab saved changes. Reload before continuing.'
+      });
+      send(200, {
+        revision: body.revision + 1
+      });
+    } catch (e) {
+      send(400, {
+        error: e instanceof SyntaxError ? 'Invalid JSON.' : e.message
+      });
+    }
+  });
+  server.on('close', () => db.close());
+  return server;
+}
+if (process.argv[1] === fileURLToPath(import.meta.url)) {
+  mkdirSync('var', {
+    recursive: true
+  });
+  const server = makeServer('var/nest.sqlite');
+  server.listen(Number(process.env.PORT || 3847), '127.0.0.1', () => console.log('Open http://127.0.0.1:' + server.address().port));
+}
