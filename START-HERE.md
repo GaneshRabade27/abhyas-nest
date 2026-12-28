@@ -1,0 +1,23 @@
+# Study with Abhyas Nest
+
+Extract the release ZIP. Open `dist/index.html` in a current browser. Use the same file location and browser each time. The study map and included practice work offline. Opening an official syllabus link requires an internet connection.
+
+## Find a starting point
+
+1. In **Syllabus**, select your exam. Click the year beneath the title to check the source. For 2027 preparation, the JEE Advanced and NEET UG maps still use 2026 references.
+2. Search for **Current electricity**. The diagram shows the topics to learn first and where the current topic leads. Select a neighbouring topic to explore it.
+3. Choose **View study path** to see all the earlier topics in order. **Open next topic** takes you to the first unfinished step.
+4. Check a goal when you can explain or solve it without notes. Completing the checklist marks that topic done for the selected exam. You can undo a check at any time. **Ready** shows unfinished topics whose direct prerequisites are checked.
+5. Select **Practice** when offered. **Related practice** opens a broader question set. Some topics have a checklist only. The **Dashboard** also offers mixed practice.
+
+Try **GOC** to find organic chemistry, or switch to **NEET UG** and search for **Hardy**. Search spans all subjects in your chosen exam.
+
+## Review a mock
+
+Use **Import mock → Preview example** to try the sample. Selecting **Save results** adds it to your history. To remove it, use **History → View → Delete session**. For your own scores, follow the columns in [mock.csv](examples/mock.csv). Leave out names and student IDs. The import uses a practice score of +4 per correct answer, −1 per wrong answer and zero for a skip. Review your own paper for any question you imported.
+
+## Keep your progress
+
+Use the gear icon to open **Data & tools**. Export a backup before clearing browser data, changing devices or moving the offline file. If the footer says **Temporary session**, export before closing the page.
+
+To move from v0.1, export a backup from the old copy first. If the new copy already shows your previous history, continue there. Otherwise use **Restore backup** in v0.2. Restoring replaces all current exam histories, checklists and imported packs. A v0.1 backup starts with an empty syllabus checklist. Export the new profile before restoring an older one. The **Export syllabus JSON** option contains only the curriculum and cannot restore progress.

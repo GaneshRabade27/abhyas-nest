@@ -1,0 +1,2816 @@
+{
+  "version": 1,
+  "targetYear": 2027,
+  "checked": "2026-12-28",
+  "exams": {
+    "jee": {
+      "sourceYear": 2027,
+      "source": "NTA · Paper 1 (B.E. / B.Tech.)",
+      "url": "https://jeemain.nta.nic.in/document/syllabus-2027/",
+      "units": {
+        "Physics": [
+          "Units and measurements",
+          "Kinematics",
+          "Laws of motion",
+          "Work, energy and power",
+          "Rotational motion",
+          "Gravitation",
+          "Properties of solids and liquids",
+          "Thermodynamics",
+          "Kinetic theory of gases",
+          "Oscillations and waves",
+          "Electrostatics",
+          "Current electricity",
+          "Magnetic effects and magnetism",
+          "Induction and alternating current",
+          "Electromagnetic waves",
+          "Optics",
+          "Wave–particle duality",
+          "Atoms and nuclei",
+          "Electronic devices",
+          "Experimental skills"
+        ],
+        "Chemistry": [
+          "Basic chemical concepts",
+          "Atomic structure",
+          "Chemical bonding and molecular structure",
+          "Chemical thermodynamics",
+          "Solutions",
+          "Equilibrium",
+          "Redox and electrochemistry",
+          "Chemical kinetics",
+          "Periodicity and classification",
+          "p-block elements",
+          "d- and f-block elements",
+          "Coordination compounds",
+          "Organic purification and analysis",
+          "Foundations of organic chemistry",
+          "Hydrocarbons",
+          "Halogen compounds",
+          "Oxygen compounds",
+          "Nitrogen compounds",
+          "Biomolecules",
+          "Practical chemistry"
+        ],
+        "Mathematics": [
+          "Sets, relations and functions",
+          "Complex numbers and quadratics",
+          "Matrices and determinants",
+          "Permutations and combinations",
+          "Binomial theorem",
+          "Sequences and series",
+          "Limits, continuity and differentiation",
+          "Integral calculus",
+          "Differential equations",
+          "Coordinate geometry",
+          "Three-dimensional geometry",
+          "Vector algebra",
+          "Statistics and probability",
+          "Trigonometry"
+        ]
+      }
+    },
+    "advanced": {
+      "sourceYear": 2026,
+      "source": "JEE Advanced · PCM",
+      "url": "https://jeeadv.ac.in/documents/jee-advanced-2026-syllabus.pdf",
+      "units": {
+        "Physics": [
+          "General and experimental physics",
+          "Mechanics",
+          "Thermal physics",
+          "Electricity and magnetism",
+          "Electromagnetic waves",
+          "Optics",
+          "Modern physics"
+        ],
+        "Chemistry": [
+          "General chemistry",
+          "Gases and liquids",
+          "Atomic structure",
+          "Chemical bonding",
+          "Chemical thermodynamics",
+          "Chemical and ionic equilibrium",
+          "Electrochemistry",
+          "Chemical kinetics",
+          "Solid state",
+          "Solutions",
+          "Surface chemistry",
+          "Periodic classification",
+          "Hydrogen",
+          "s-block elements",
+          "p-block elements",
+          "d-block elements",
+          "f-block elements",
+          "Coordination compounds",
+          "Metal extraction",
+          "Qualitative analysis",
+          "Environmental chemistry",
+          "Organic chemistry fundamentals",
+          "Alkanes",
+          "Alkenes and alkynes",
+          "Benzene",
+          "Phenols",
+          "Alkyl halides",
+          "Alcohols",
+          "Ethers",
+          "Aldehydes and ketones",
+          "Carboxylic acids",
+          "Amines",
+          "Haloarenes",
+          "Biomolecules",
+          "Polymers",
+          "Chemistry in everyday life",
+          "Practical organic chemistry"
+        ],
+        "Mathematics": [
+          "Sets, relations and functions",
+          "Algebra",
+          "Matrices",
+          "Probability and statistics",
+          "Trigonometry",
+          "Analytical geometry",
+          "Differential calculus",
+          "Integral calculus",
+          "Vectors"
+        ]
+      }
+    },
+    "neet": {
+      "sourceYear": 2026,
+      "source": "NMC / NTA · Undergraduate",
+      "url": "https://neet.nta.nic.in/document/syllabus-for-neet-ug-2026-examination/",
+      "units": {
+        "Physics": [
+          "Physics and measurement",
+          "Kinematics",
+          "Laws of motion",
+          "Work, energy and power",
+          "Rotational motion",
+          "Gravitation",
+          "Properties of solids and liquids",
+          "Thermodynamics",
+          "Kinetic theory of gases",
+          "Oscillations and waves",
+          "Electrostatics",
+          "Current electricity",
+          "Magnetic effects and magnetism",
+          "Induction and alternating current",
+          "Electromagnetic waves",
+          "Optics",
+          "Wave–particle duality",
+          "Atoms and nuclei",
+          "Electronic devices",
+          "Experimental skills"
+        ],
+        "Chemistry": [
+          "Basic chemical concepts",
+          "Atomic structure",
+          "Chemical bonding and molecular structure",
+          "Chemical thermodynamics",
+          "Solutions",
+          "Equilibrium",
+          "Redox and electrochemistry",
+          "Chemical kinetics",
+          "Periodicity and classification",
+          "p-block elements",
+          "d- and f-block elements",
+          "Coordination compounds",
+          "Organic purification and analysis",
+          "Foundations of organic chemistry",
+          "Hydrocarbons",
+          "Halogen compounds",
+          "Oxygen compounds",
+          "Nitrogen compounds",
+          "Biomolecules",
+          "Practical chemistry"
+        ],
+        "Biology": [
+          "Diversity of living organisms",
+          "Structure of plants and animals",
+          "Cell structure and function",
+          "Plant physiology",
+          "Human physiology",
+          "Reproduction",
+          "Genetics and evolution",
+          "Biology and human welfare",
+          "Biotechnology and applications",
+          "Ecology and environment"
+        ]
+      }
+    }
+  },
+  "topics": [
+    {
+      "id": "measure",
+      "subject": "Physics",
+      "name": "Units and measurements",
+      "units": {
+        "jee": 1,
+        "neet": 1,
+        "advanced": 1
+      },
+      "requires": [],
+      "skills": [
+        "Convert SI units and prefixes",
+        "Check dimensions and scaling laws",
+        "Estimate uncertainty from least count",
+        "Round results using significant figures"
+      ]
+    },
+    {
+      "id": "motion",
+      "subject": "Physics",
+      "name": "Kinematics",
+      "units": {
+        "jee": 2,
+        "neet": 2,
+        "advanced": 2
+      },
+      "requires": [
+        "measure"
+      ],
+      "skills": [
+        "Read position, velocity and acceleration graphs",
+        "Resolve vectors in one and two dimensions",
+        "Solve constant acceleration and projectile problems",
+        "Change frames for relative motion",
+        "Find circular speed and centripetal acceleration"
+      ]
+    },
+    {
+      "id": "forces",
+      "subject": "Physics",
+      "name": "Laws of motion",
+      "units": {
+        "jee": 3,
+        "neet": 3,
+        "advanced": 2
+      },
+      "requires": [
+        "motion"
+      ],
+      "skills": [
+        "Construct free-body diagrams and apply Newton’s laws",
+        "Balance concurrent forces",
+        "Use impulse and momentum conservation",
+        "Compare static and kinetic friction",
+        "Resolve forces in circular motion"
+      ],
+      "standard": [
+        "Analyse banked curves and horizontal turns",
+        "Relate friction to rolling motion"
+      ],
+      "advanced": [
+        "Use inertial and uniformly accelerating frames"
+      ],
+      "keywords": "NLM, FBD, Newton laws"
+    },
+    {
+      "id": "work",
+      "subject": "Physics",
+      "name": "Work, energy and power",
+      "units": {
+        "jee": 4,
+        "neet": 4,
+        "advanced": 2
+      },
+      "requires": [
+        "forces"
+      ],
+      "skills": [
+        "Integrate a force–displacement graph",
+        "Use work–energy and power relations",
+        "Relate a spring’s extension to its energy",
+        "Track potential, kinetic and mechanical energy",
+        "Compare elastic and inelastic impacts"
+      ],
+      "standard": [
+        "Solve motion in a vertical circle"
+      ],
+      "practice": "Work, energy and power",
+      "keywords": "WEP, work energy theorem"
+    },
+    {
+      "id": "spin",
+      "subject": "Physics",
+      "name": "Rotation and centre of mass",
+      "units": {
+        "jee": 5,
+        "neet": 5,
+        "advanced": 2
+      },
+      "requires": [
+        "work"
+      ],
+      "skills": [
+        "Locate the centre of mass of particles and rigid bodies",
+        "Balance torques and analyse angular momentum",
+        "Calculate inertia and use parallel and perpendicular axis rules",
+        "Connect angular and linear motion",
+        "Solve fixed-axis dynamics and rigid-body equilibrium"
+      ],
+      "advanced": [
+        "Analyse pure rolling of spheres, rings and cylinders",
+        "Apply impulse to a rigid body in a collision"
+      ],
+      "standard": [
+        "Relate radius of gyration to the moment of inertia"
+      ],
+      "keywords": "COM, angular momentum"
+    },
+    {
+      "id": "gravity",
+      "subject": "Physics",
+      "name": "Gravitation",
+      "units": {
+        "jee": 6,
+        "neet": 6,
+        "advanced": 2
+      },
+      "requires": [
+        "work"
+      ],
+      "skills": [
+        "Connect force, acceleration and gravitational potential",
+        "Use Kepler’s relations",
+        "Calculate orbital speed and energy",
+        "Determine escape speed"
+      ],
+      "standard": [
+        "Calculate changes in g with depth and altitude"
+      ],
+      "advanced": [
+        "Relate geostationary orbits to orbital period"
+      ]
+    },
+    {
+      "id": "elastic",
+      "subject": "Physics",
+      "name": "Elasticity",
+      "units": {
+        "jee": 7,
+        "neet": 7,
+        "advanced": 2
+      },
+      "requires": [
+        "forces"
+      ],
+      "skills": [
+        "Interpret a stress–strain curve",
+        "Apply Hooke’s law",
+        "Distinguish Young, bulk and shear moduli"
+      ]
+    },
+    {
+      "id": "fluid",
+      "subject": "Physics",
+      "name": "Fluids and surfaces",
+      "units": {
+        "jee": 7,
+        "neet": 7,
+        "advanced": 2
+      },
+      "requires": [
+        "work"
+      ],
+      "skills": [
+        "Calculate liquid pressure and hydraulic force",
+        "Link speed and flow using continuity and Bernoulli",
+        "Balance viscous drag using Stokes’ law and terminal speed",
+        "Use surface tension, contact angle and capillarity",
+        "Compare excess pressure in bubbles and drops"
+      ],
+      "standard": [
+        "Identify turbulent flow and critical velocity"
+      ],
+      "advanced": [
+        "Use buoyancy and apply streamline flow without Poiseuille’s equation"
+      ]
+    },
+    {
+      "id": "heat",
+      "subject": "Physics",
+      "name": "Heat transfer and calorimetry",
+      "units": {
+        "jee": 7,
+        "neet": 7,
+        "advanced": 3
+      },
+      "requires": [
+        "measure"
+      ],
+      "skills": [
+        "Calculate expansion and temperature changes",
+        "Balance heat capacity, phase change and latent heat",
+        "Distinguish conduction, convection and radiation"
+      ],
+      "advanced": [
+        "Apply Newton cooling and blackbody radiation laws of Kirchhoff, Wien and Stefan"
+      ]
+    },
+    {
+      "id": "therm",
+      "subject": "Physics",
+      "name": "Thermodynamics",
+      "units": {
+        "jee": 8,
+        "neet": 8,
+        "advanced": 3
+      },
+      "requires": [
+        "heat",
+        "work"
+      ],
+      "skills": [
+        "Use equilibrium and temperature to describe a state",
+        "Balance heat, work and internal energy",
+        "Compare isothermal and adiabatic changes",
+        "Distinguish reversible and irreversible processes using the second law"
+      ],
+      "advanced": [
+        "Evaluate Carnot efficiency and ideal gas cycles"
+      ]
+    },
+    {
+      "id": "gas",
+      "subject": "Physics",
+      "name": "Gases and heat capacity",
+      "units": {
+        "jee": 9,
+        "neet": 9,
+        "advanced": 3
+      },
+      "requires": [
+        "heat",
+        "motion"
+      ],
+      "skills": [
+        "Use the ideal gas relation",
+        "Compare specific heats at constant pressure and volume"
+      ],
+      "standard": [
+        "Use kinetic gas pressure, RMS speed and mean free path",
+        "Link degrees of freedom to equipartition and Avogadro’s number"
+      ],
+      "advanced": [
+        "Calculate bulk modulus of a gas"
+      ]
+    },
+    {
+      "id": "shm",
+      "subject": "Physics",
+      "name": "Oscillations",
+      "units": {
+        "jee": 10,
+        "neet": 10,
+        "advanced": 2
+      },
+      "requires": [
+        "work"
+      ],
+      "skills": [
+        "Relate displacement, phase and frequency in SHM",
+        "Calculate the period of a small oscillation",
+        "Exchange energy between motion and a restoring force"
+      ],
+      "standard": [
+        "Derive the small-angle pendulum period"
+      ],
+      "advanced": [
+        "Compare linear and angular oscillation",
+        "Interpret damped and driven oscillations and resonance"
+      ],
+      "keywords": "simple harmonic motion"
+    },
+    {
+      "id": "wave",
+      "subject": "Physics",
+      "name": "Mechanical waves",
+      "units": {
+        "jee": 10,
+        "neet": 10,
+        "advanced": 2
+      },
+      "requires": [
+        "shm"
+      ],
+      "skills": [
+        "Compare longitudinal and transverse waves",
+        "Use phase and wave speed",
+        "Apply superposition, reflection and standing modes",
+        "Find harmonics in strings and air columns",
+        "Predict beat frequencies"
+      ],
+      "advanced": [
+        "Calculate Doppler shifts in sound and sound speed in gases"
+      ],
+      "keywords": "sound waves"
+    },
+    {
+      "id": "field",
+      "subject": "Physics",
+      "name": "Electric fields",
+      "units": {
+        "jee": 11,
+        "neet": 11,
+        "advanced": 4
+      },
+      "requires": [
+        "forces"
+      ],
+      "skills": [
+        "Superpose Coulomb forces and fields",
+        "Sketch field lines for charges and dipoles",
+        "Calculate flux and use Gauss’s law for symmetric charges"
+      ],
+      "practice": "Electrostatics",
+      "keywords": "electrostatics, Gauss law"
+    },
+    {
+      "id": "potential",
+      "subject": "Physics",
+      "name": "Electric potential",
+      "units": {
+        "jee": 11,
+        "neet": 11,
+        "advanced": 4
+      },
+      "requires": [
+        "field",
+        "work"
+      ],
+      "skills": [
+        "Connect field to potential difference",
+        "Calculate energy for point charges",
+        "Find dipole energy in a uniform field"
+      ],
+      "standard": [
+        "Sketch equipotentials and distinguish conductors from insulators"
+      ],
+      "practice": "Electrostatics"
+    },
+    {
+      "id": "cap",
+      "subject": "Physics",
+      "name": "Capacitance",
+      "units": {
+        "jee": 11,
+        "neet": 11,
+        "advanced": 4
+      },
+      "requires": [
+        "potential"
+      ],
+      "skills": [
+        "Compare plates in air and dielectric media",
+        "Reduce capacitor networks",
+        "Calculate stored energy at fixed charge or voltage"
+      ],
+      "practice": "Electrostatics"
+    },
+    {
+      "id": "current",
+      "subject": "Physics",
+      "name": "Current electricity",
+      "units": {
+        "jee": 12,
+        "neet": 12,
+        "advanced": 4
+      },
+      "requires": [
+        "potential"
+      ],
+      "skills": [
+        "Relate resistance, voltage and current with Ohm’s law",
+        "Reduce series and parallel resistor networks",
+        "Calculate cell EMF, terminal voltage and internal resistance",
+        "Solve junction and loop equations with Kirchhoff’s laws",
+        "Evaluate electrical power and heating"
+      ],
+      "standard": [
+        "Connect electron drift and mobility to current",
+        "Distinguish ohmic and non-ohmic graphs",
+        "Use temperature-dependent resistivity and Wheatstone or metre bridges"
+      ],
+      "keywords": "Ohm law, electric circuits, KCL, KVL"
+    },
+    {
+      "id": "magnet",
+      "subject": "Physics",
+      "name": "Magnetic fields",
+      "units": {
+        "jee": 13,
+        "neet": 13,
+        "advanced": 4
+      },
+      "requires": [
+        "current"
+      ],
+      "skills": [
+        "Apply Biot–Savart and Ampère laws to wires, coils and solenoids",
+        "Find magnetic force on charges and wires",
+        "Calculate current-loop torque and magnetic moment",
+        "Convert a moving-coil galvanometer into an ammeter or voltmeter"
+      ],
+      "standard": [
+        "Analyse crossed electric and magnetic fields",
+        "Compare bar magnets and dipoles, and temperature effects on dia-, para- and ferromagnets",
+        "Find the force between parallel currents and relate it to the ampere",
+        "Link galvanometer sensitivity to coil and field parameters"
+      ]
+    },
+    {
+      "id": "induction",
+      "subject": "Physics",
+      "name": "Electromagnetic induction",
+      "units": {
+        "jee": 14,
+        "neet": 14,
+        "advanced": 4
+      },
+      "requires": [
+        "magnet"
+      ],
+      "skills": [
+        "Calculate changing magnetic flux",
+        "Predict induced EMF and direction with Faraday and Lenz laws",
+        "Compare self and mutual inductance"
+      ],
+      "standard": [
+        "Recognise eddy currents"
+      ],
+      "keywords": "EMI"
+    },
+    {
+      "id": "ac",
+      "subject": "Physics",
+      "name": "AC circuits",
+      "units": {
+        "jee": 14,
+        "neet": 14,
+        "advanced": 4
+      },
+      "requires": [
+        "induction",
+        "cap"
+      ],
+      "skills": [
+        "Relate current and voltage phase",
+        "Calculate impedance in series LCR circuits",
+        "Identify resonance and frequency response"
+      ],
+      "standard": [
+        "Use RMS values and calculate real power or wattless current",
+        "Compare transformers and AC generators"
+      ],
+      "advanced": [
+        "Compare RC, LR, LC and series LCR response to DC and AC"
+      ],
+      "keywords": "alternating current"
+    },
+    {
+      "id": "em",
+      "subject": "Physics",
+      "name": "Electromagnetic waves",
+      "units": {
+        "jee": 15,
+        "neet": 15,
+        "advanced": 5
+      },
+      "requires": [
+        "induction",
+        "wave"
+      ],
+      "skills": [
+        "Relate electromagnetic wave properties to propagation",
+        "Order the spectrum and associate bands with applications"
+      ],
+      "standard": [
+        "Explain displacement current"
+      ],
+      "keywords": "EM waves"
+    },
+    {
+      "id": "ray",
+      "subject": "Physics",
+      "name": "Ray optics",
+      "units": {
+        "jee": 16,
+        "neet": 16,
+        "advanced": 6
+      },
+      "requires": [
+        "motion"
+      ],
+      "skills": [
+        "Construct reflection and refraction diagrams",
+        "Find critical angle and total internal reflection",
+        "Solve mirror and thin-lens combinations",
+        "Calculate image size and magnification",
+        "Trace deviation through prisms"
+      ],
+      "standard": [
+        "Use the lens maker relation and lens power",
+        "Find magnifying power of microscopes and telescopes"
+      ],
+      "advanced": [
+        "Interpret prism dispersion"
+      ]
+    },
+    {
+      "id": "optwave",
+      "subject": "Physics",
+      "name": "Wave optics",
+      "units": {
+        "jee": 16,
+        "neet": 16,
+        "advanced": 6
+      },
+      "requires": [
+        "wave",
+        "ray"
+      ],
+      "skills": [
+        "Apply Huygens’ construction",
+        "Find fringe spacing in Young’s double slit",
+        "Estimate single-slit diffraction width",
+        "Use polarisation, Brewster’s law and polaroids"
+      ],
+      "keywords": "YDSE, young double slit"
+    },
+    {
+      "id": "dual",
+      "subject": "Physics",
+      "name": "Photons and matter waves",
+      "units": {
+        "jee": 17,
+        "neet": 17,
+        "advanced": 7
+      },
+      "requires": [
+        "wave",
+        "potential"
+      ],
+      "skills": [
+        "Interpret photoelectric data and stopping potential",
+        "Apply Einstein’s photon energy relation",
+        "Calculate de Broglie wavelength"
+      ]
+    },
+    {
+      "id": "atom",
+      "subject": "Physics",
+      "name": "Atomic models",
+      "units": {
+        "jee": 18,
+        "neet": 18,
+        "advanced": 7
+      },
+      "requires": [
+        "dual"
+      ],
+      "skills": [
+        "Quantise Bohr orbits",
+        "Use energy levels and radii to explain hydrogen spectra"
+      ],
+      "standard": [
+        "Interpret Rutherford’s alpha scattering and compare atomic models"
+      ],
+      "advanced": [
+        "Compare X-ray spectra and apply Moseley’s law",
+        "Calculate Bohr energy levels for hydrogen-like ions"
+      ]
+    },
+    {
+      "id": "nucleus",
+      "subject": "Physics",
+      "name": "Nuclear physics",
+      "units": {
+        "jee": 18,
+        "neet": 18,
+        "advanced": 7
+      },
+      "requires": [
+        "work"
+      ],
+      "skills": [
+        "Compare nuclear composition and mass",
+        "Calculate mass defect and binding energy",
+        "Balance energy in fission and fusion"
+      ],
+      "advanced": [
+        "Distinguish alpha, beta and gamma decay",
+        "Calculate decay constant, half-life and mean life"
+      ]
+    },
+    {
+      "id": "devices",
+      "subject": "Physics",
+      "name": "Semiconductor devices",
+      "units": {
+        "jee": 19,
+        "neet": 19
+      },
+      "requires": [
+        "current"
+      ],
+      "skills": [
+        "Compare p-type and n-type materials",
+        "Read diode bias and rectifier characteristics",
+        "Distinguish LED, solar cell and photodiode responses",
+        "Use a Zener regulator",
+        "Construct truth tables for AND, OR, NOT, NAND and NOR"
+      ]
+    },
+    {
+      "id": "lengthlab",
+      "subject": "Physics",
+      "name": "Precision instruments",
+      "units": {
+        "jee": 20,
+        "neet": 20,
+        "advanced": 1
+      },
+      "requires": [
+        "measure"
+      ],
+      "skills": [
+        "Read Vernier callipers and screw gauges",
+        "Apply zero corrections and estimate uncertainty"
+      ]
+    },
+    {
+      "id": "mechlab",
+      "subject": "Physics",
+      "name": "Mechanics experiments",
+      "units": {
+        "jee": 20,
+        "neet": 20,
+        "advanced": 1
+      },
+      "requires": [
+        "elastic",
+        "fluid",
+        "shm"
+      ],
+      "skills": [
+        "Measure wire elasticity and Young’s modulus",
+        "Relate capillary rise to surface tension and detergents",
+        "Read a simple pendulum experiment"
+      ],
+      "standard": [
+        "Track energy loss from pendulum amplitude",
+        "Find a mass with moments on a metre scale",
+        "Measure viscosity using a falling sphere"
+      ],
+      "advanced": [
+        "Infer g from a simple pendulum"
+      ]
+    },
+    {
+      "id": "thermallab",
+      "subject": "Physics",
+      "name": "Heat and sound experiments",
+      "units": {
+        "jee": 20,
+        "neet": 20,
+        "advanced": 1
+      },
+      "requires": [
+        "heat",
+        "wave"
+      ],
+      "skills": [
+        "Use calorimetry to infer specific heat",
+        "Estimate sound speed from a resonance column"
+      ]
+    },
+    {
+      "id": "electriclab",
+      "subject": "Physics",
+      "name": "Circuit experiments",
+      "units": {
+        "jee": 20,
+        "neet": 20,
+        "advanced": 1
+      },
+      "requires": [
+        "current"
+      ],
+      "skills": [
+        "Check Ohm’s law from meter readings",
+        "Measure wire resistivity with a metre bridge"
+      ],
+      "standard": [
+        "Use half deflection for galvanometer resistance and sensitivity"
+      ],
+      "advanced": [
+        "Measure resistance using a post office box"
+      ]
+    },
+    {
+      "id": "lightlab",
+      "subject": "Physics",
+      "name": "Optics experiments",
+      "units": {
+        "jee": 20,
+        "neet": 20,
+        "advanced": 1
+      },
+      "requires": [
+        "ray"
+      ],
+      "skills": [
+        "Find mirror and lens focal lengths",
+        "Estimate uncertainty in object and image distances"
+      ],
+      "standard": [
+        "Apply parallax, prism deviation curves and a travelling microscope"
+      ]
+    },
+    {
+      "id": "diodelab",
+      "subject": "Physics",
+      "name": "Electronics experiments",
+      "units": {
+        "jee": 20,
+        "neet": 20
+      },
+      "requires": [
+        "devices"
+      ],
+      "skills": [
+        "Trace forward and reverse junction characteristics",
+        "Locate Zener breakdown",
+        "Identify resistors, capacitors, diodes and LEDs"
+      ]
+    },
+    {
+      "id": "mole",
+      "subject": "Chemistry",
+      "name": "Mole concept",
+      "units": {
+        "jee": 1,
+        "neet": 1,
+        "advanced": 1
+      },
+      "requires": [],
+      "skills": [
+        "Distinguish atoms, molecules, elements and compounds",
+        "Relate Dalton’s model to combination laws",
+        "Convert mass to particles and moles",
+        "Balance equations and find limiting reactants",
+        "Infer empirical and molecular formulas from percentages"
+      ],
+      "advanced": [
+        "Use normality and redox stoichiometry",
+        "Compare solution stoichiometry for displacement and neutralisation reactions"
+      ]
+    },
+    {
+      "id": "states",
+      "subject": "Chemistry",
+      "name": "Gases and liquids",
+      "units": {
+        "advanced": 2
+      },
+      "requires": [
+        "mole"
+      ],
+      "skills": [
+        "Combine gas laws and temperature scales",
+        "Compare ideal gases with van der Waals behaviour",
+        "Calculate molecular speeds, diffusion and partial pressures",
+        "Connect intermolecular forces to vapour pressure, viscosity and surface tension"
+      ]
+    },
+    {
+      "id": "structure",
+      "subject": "Chemistry",
+      "name": "Atomic structure",
+      "units": {
+        "jee": 2,
+        "neet": 2,
+        "advanced": 3
+      },
+      "requires": [
+        "mole"
+      ],
+      "skills": [
+        "Use Bohr’s model and hydrogen spectra",
+        "Compare wave and particle descriptions and uncertainty",
+        "Identify quantum numbers, orbitals, nodes and electron spin",
+        "Fill subshells using Pauli, Hund and Aufbau rules"
+      ],
+      "standard": [
+        "Connect photoelectric observations and orbitals to the quantum model"
+      ],
+      "keywords": "quantum numbers, atomic orbitals"
+    },
+    {
+      "id": "period",
+      "subject": "Chemistry",
+      "name": "Periodic trends",
+      "units": {
+        "jee": 9,
+        "neet": 9,
+        "advanced": 12
+      },
+      "requires": [
+        "structure"
+      ],
+      "skills": [
+        "Read groups, periods and electronic blocks",
+        "Compare radii, ionisation and electron gain",
+        "Predict valence, oxidation state and reactivity"
+      ]
+    },
+    {
+      "id": "bond",
+      "subject": "Chemistry",
+      "name": "Chemical bonding",
+      "units": {
+        "jee": 3,
+        "neet": 3,
+        "advanced": 4
+      },
+      "requires": [
+        "structure"
+      ],
+      "skills": [
+        "Compare ionic and covalent bonding and polarity",
+        "Predict molecular geometry with VSEPR",
+        "Relate valence bond theory to hybridisation and resonance",
+        "Read molecular orbital diagrams for bond order and magnetism",
+        "Identify hydrogen bonding"
+      ],
+      "standard": [
+        "Use Fajans’ rules and lattice enthalpy",
+        "Compare metallic bonding and intermolecular hydrogen bonds"
+      ],
+      "keywords": "MOT, VBT, VSEPR"
+    },
+    {
+      "id": "enthalpy",
+      "subject": "Chemistry",
+      "name": "Chemical thermodynamics",
+      "units": {
+        "jee": 4,
+        "neet": 4,
+        "advanced": 5
+      },
+      "requires": [
+        "mole"
+      ],
+      "skills": [
+        "Distinguish system, surroundings and state functions",
+        "Apply the first law and heat capacities",
+        "Use Hess’s law and enthalpy changes",
+        "Use entropy and Gibbs energy to assess spontaneity and equilibrium"
+      ]
+    },
+    {
+      "id": "solution",
+      "subject": "Chemistry",
+      "name": "Solutions",
+      "units": {
+        "jee": 5,
+        "neet": 5,
+        "advanced": 10
+      },
+      "requires": [
+        "mole"
+      ],
+      "skills": [
+        "Convert mole fraction, molarity and molality",
+        "Apply Raoult’s law to ideal mixtures",
+        "Calculate changes in boiling and freezing points",
+        "Calculate osmotic pressure and vapour pressure lowering",
+        "Use the van ’t Hoff factor for association and dissociation"
+      ],
+      "standard": [
+        "Distinguish ideal and non-ideal vapour pressure curves"
+      ],
+      "advanced": [
+        "Apply Henry’s law to dissolved gas"
+      ]
+    },
+    {
+      "id": "eq",
+      "subject": "Chemistry",
+      "name": "Chemical equilibrium",
+      "units": {
+        "jee": 6,
+        "neet": 6,
+        "advanced": 6
+      },
+      "requires": [
+        "enthalpy",
+        "solution"
+      ],
+      "skills": [
+        "Write mass action expressions and interpret Kp and Kc",
+        "Relate Gibbs energy to equilibrium",
+        "Predict shifts in equilibrium with Le Chatelier’s principle"
+      ],
+      "standard": [
+        "Analyse physical equilibria and Henry’s law"
+      ],
+      "practice": "Equilibrium",
+      "keywords": "Le Chatelier"
+    },
+    {
+      "id": "ions",
+      "subject": "Chemistry",
+      "name": "Ionic equilibrium",
+      "units": {
+        "jee": 6,
+        "neet": 6,
+        "advanced": 6
+      },
+      "requires": [
+        "eq"
+      ],
+      "skills": [
+        "Compare acid and base models",
+        "Calculate pH, pKa and ionisation",
+        "Explain hydrolysis and buffer action",
+        "Use the common-ion effect and solubility product"
+      ],
+      "practice": "Equilibrium",
+      "keywords": "pH, buffer, Ksp"
+    },
+    {
+      "id": "redox",
+      "subject": "Chemistry",
+      "name": "Redox reactions",
+      "units": {
+        "jee": 7,
+        "neet": 7,
+        "advanced": 7
+      },
+      "requires": [
+        "mole"
+      ],
+      "skills": [
+        "Assign oxidation numbers",
+        "Balance electron transfer and half-reactions"
+      ],
+      "practice": "Redox reactions"
+    },
+    {
+      "id": "electro",
+      "subject": "Chemistry",
+      "name": "Electrochemistry",
+      "units": {
+        "jee": 7,
+        "neet": 7,
+        "advanced": 7
+      },
+      "requires": [
+        "redox",
+        "ions"
+      ],
+      "skills": [
+        "Compare galvanic and electrolytic cells",
+        "Calculate electrode potentials, EMF and Gibbs energy",
+        "Apply the Nernst equation",
+        "Use conductivity and Kohlrausch’s law",
+        "Compare primary, secondary and fuel cells"
+      ],
+      "advanced": [
+        "Explain corrosion and electrolysis with Faraday relations"
+      ]
+    },
+    {
+      "id": "rate",
+      "subject": "Chemistry",
+      "name": "Chemical kinetics",
+      "units": {
+        "jee": 8,
+        "neet": 8,
+        "advanced": 8
+      },
+      "requires": [
+        "solution"
+      ],
+      "skills": [
+        "Infer rate laws, order and molecularity",
+        "Use zero- and first-order integrated laws and half-lives",
+        "Read Arrhenius plots and determine activation energy",
+        "Predict rate changes with temperature, concentration and catalysts"
+      ],
+      "standard": [
+        "Explain qualitative collision theory for gas reactions"
+      ],
+      "advanced": [
+        "Compare homogeneous, surface and enzyme catalysis"
+      ]
+    },
+    {
+      "id": "solid",
+      "subject": "Chemistry",
+      "name": "Solid state",
+      "units": {
+        "advanced": 9
+      },
+      "requires": [
+        "bond"
+      ],
+      "skills": [
+        "Compare crystalline solids and seven crystal systems",
+        "Calculate unit cell packing in bcc, fcc and hcp structures",
+        "Relate nearest neighbours to radius ratios",
+        "Identify point defects"
+      ],
+      "advanced": [
+        "Use coordination and packing to compare simple cubic, bcc and fcc arrangements"
+      ]
+    },
+    {
+      "id": "surface",
+      "subject": "Chemistry",
+      "name": "Surface chemistry",
+      "units": {
+        "advanced": 11
+      },
+      "requires": [
+        "solution"
+      ],
+      "skills": [
+        "Distinguish physical and chemical adsorption",
+        "Read the Freundlich isotherm",
+        "Compare colloid preparation and properties",
+        "Recognise emulsions, surfactants and micelles"
+      ]
+    },
+    {
+      "id": "hydrogen",
+      "subject": "Chemistry",
+      "name": "Hydrogen",
+      "units": {
+        "advanced": 13
+      },
+      "requires": [
+        "period",
+        "bond"
+      ],
+      "skills": [
+        "Compare isotopes and hydride classes",
+        "Relate structure to properties of water and heavy water",
+        "Examine hydrogen peroxide chemistry and hydrogen as fuel"
+      ]
+    },
+    {
+      "id": "sblock",
+      "subject": "Chemistry",
+      "name": "s-block chemistry",
+      "units": {
+        "advanced": 14
+      },
+      "requires": [
+        "period",
+        "bond"
+      ],
+      "skills": [
+        "Relate alkali and alkaline earth trends to reactivity",
+        "Explain lithium and beryllium anomalies and diagonal relationships",
+        "Compare sodium salts, lime, limestone and gypsum"
+      ]
+    },
+    {
+      "id": "pblock",
+      "subject": "Chemistry",
+      "name": "p-block chemistry",
+      "units": {
+        "jee": 10,
+        "neet": 10,
+        "advanced": 15
+      },
+      "requires": [
+        "period",
+        "bond"
+      ],
+      "skills": [
+        "Compare group 13 and 14 electronic trends",
+        "Contrast nitrogen and oxygen families",
+        "Predict halogen and noble gas properties",
+        "Explain first-element anomalies in groups 13 to 18"
+      ],
+      "advanced": [
+        "Relate carbon group trends to common oxides and silicon compounds",
+        "Review nitrogen and phosphorus compounds and oxoacids",
+        "Compare oxygen, sulphur and halogen compounds",
+        "Relate xenon bonding to fluorides and oxides",
+        "Compare borax, boric acid, diborane and silicates"
+      ]
+    },
+    {
+      "id": "dblock",
+      "subject": "Chemistry",
+      "name": "Transition metals",
+      "units": {
+        "jee": 11,
+        "neet": 11,
+        "advanced": 16
+      },
+      "requires": [
+        "period"
+      ],
+      "skills": [
+        "Compare first-row oxidation states, colour and magnetic behaviour",
+        "Relate electronic structure to catalytic behaviour and complex formation"
+      ],
+      "standard": [
+        "Review permanganate and dichromate chemistry",
+        "Explain alloys, interstitial compounds and catalytic trends"
+      ]
+    },
+    {
+      "id": "fblock",
+      "subject": "Chemistry",
+      "name": "Inner transition metals",
+      "units": {
+        "jee": 11,
+        "neet": 11,
+        "advanced": 17
+      },
+      "requires": [
+        "period"
+      ],
+      "skills": [
+        "Compare lanthanoid and actinoid configurations",
+        "Explain contraction and variable oxidation states"
+      ]
+    },
+    {
+      "id": "coord",
+      "subject": "Chemistry",
+      "name": "Coordination compounds",
+      "units": {
+        "jee": 12,
+        "neet": 12,
+        "advanced": 18
+      },
+      "requires": [
+        "dblock",
+        "bond"
+      ],
+      "skills": [
+        "Assign ligands, coordination number and IUPAC names",
+        "Identify geometric, optical and structural isomers",
+        "Use valence bond and crystal field models",
+        "Explain colour and magnetism"
+      ],
+      "standard": [
+        "Relate Werner’s model and chelation to applications"
+      ],
+      "advanced": [
+        "Identify metal carbonyls and compare spin-only moments and complex stability"
+      ]
+    },
+    {
+      "id": "metal",
+      "subject": "Chemistry",
+      "name": "Extraction of metals",
+      "units": {
+        "advanced": 19
+      },
+      "requires": [
+        "redox",
+        "enthalpy"
+      ],
+      "skills": [
+        "Compare ore concentration and reduction routes",
+        "Use thermodynamic reasoning for extraction",
+        "Distinguish refining processes"
+      ]
+    },
+    {
+      "id": "qual",
+      "subject": "Chemistry",
+      "name": "Qualitative inorganic analysis",
+      "units": {
+        "advanced": 20
+      },
+      "requires": [
+        "ions",
+        "period"
+      ],
+      "skills": [
+        "Classify the specified cations by precipitation",
+        "Interpret characteristic anion tests and confirmatory observations"
+      ]
+    },
+    {
+      "id": "env",
+      "subject": "Chemistry",
+      "name": "Environmental chemistry",
+      "units": {
+        "advanced": 21
+      },
+      "requires": [
+        "period"
+      ],
+      "skills": [
+        "Relate air, water and soil pollutants to their effects",
+        "Explain atmospheric chemistry, greenhouse warming and pollution control"
+      ]
+    },
+    {
+      "id": "purify",
+      "subject": "Chemistry",
+      "name": "Purification and characterisation",
+      "units": {
+        "jee": 13,
+        "neet": 13
+      },
+      "requires": [
+        "solution"
+      ],
+      "skills": [
+        "Choose crystallisation, distillation or sublimation",
+        "Interpret solvent extraction and chromatography",
+        "Relate elemental tests and quantitative analysis to formulas"
+      ]
+    },
+    {
+      "id": "organic",
+      "subject": "Chemistry",
+      "name": "Organic structure and naming",
+      "units": {
+        "jee": 14,
+        "neet": 14,
+        "advanced": 22
+      },
+      "requires": [
+        "bond"
+      ],
+      "skills": [
+        "Identify carbon hybridisation and functional groups",
+        "Apply common and IUPAC naming rules",
+        "Distinguish structural and stereoisomers"
+      ],
+      "advanced": [
+        "Analyse up to two stereocentres without R/S or E/Z assignment",
+        "Calculate a formula from combustion analysis"
+      ],
+      "standard": [
+        "Identify C–C, C–H and functional group bond fission in representative compounds"
+      ],
+      "keywords": "GOC, nomenclature"
+    },
+    {
+      "id": "mechanism",
+      "subject": "Chemistry",
+      "name": "Organic reaction mechanisms",
+      "units": {
+        "jee": 14,
+        "neet": 14,
+        "advanced": 22
+      },
+      "requires": [
+        "organic"
+      ],
+      "skills": [
+        "Compare homolysis and heterolysis",
+        "Rank carbocations, carbanions and radicals",
+        "Distinguish inductive, resonance and hyperconjugative effects",
+        "Identify electrophiles, nucleophiles and reaction classes"
+      ],
+      "standard": [
+        "Compare resonance with the electromeric effect"
+      ],
+      "advanced": [
+        "Relate hydrogen bonding and electronic effects to acidity and basicity"
+      ],
+      "keywords": "GOC, isomerism, electronic effects"
+    },
+    {
+      "id": "alkane",
+      "subject": "Chemistry",
+      "name": "Alkanes",
+      "units": {
+        "jee": 15,
+        "neet": 15,
+        "advanced": 23
+      },
+      "requires": [
+        "mechanism"
+      ],
+      "skills": [
+        "Relate preparation to structure and properties",
+        "Compare conformations with Newman projections",
+        "Follow free-radical halogenation"
+      ],
+      "standard": [
+        "Compare Newman and sawhorse projections of ethane"
+      ],
+      "advanced": [
+        "Compare branching, combustion and allylic or benzylic reactions"
+      ]
+    },
+    {
+      "id": "alkene",
+      "subject": "Chemistry",
+      "name": "Alkenes and alkynes",
+      "units": {
+        "jee": 15,
+        "neet": 15,
+        "advanced": 24
+      },
+      "requires": [
+        "mechanism"
+      ],
+      "skills": [
+        "Compare preparation and stereochemistry of unsaturated hydrocarbons",
+        "Predict addition products and peroxide effects",
+        "Interpret ozonolysis and polymerisation",
+        "Explain terminal alkyne acidity"
+      ],
+      "standard": [
+        "Apply Markovnikov’s rule to addition products"
+      ],
+      "advanced": [
+        "Compare cis and trans addition, oxidative cleavage and selective reductions"
+      ]
+    },
+    {
+      "id": "benzene",
+      "subject": "Chemistry",
+      "name": "Benzene and aromaticity",
+      "units": {
+        "jee": 15,
+        "neet": 15,
+        "advanced": 25
+      },
+      "requires": [
+        "mechanism"
+      ],
+      "skills": [
+        "Identify aromatic delocalisation",
+        "Compare electrophilic substitutions and Friedel–Crafts reactions",
+        "Use directing effects to predict substitution positions"
+      ]
+    },
+    {
+      "id": "halide",
+      "subject": "Chemistry",
+      "name": "Alkyl halides",
+      "units": {
+        "jee": 16,
+        "neet": 16,
+        "advanced": 27
+      },
+      "requires": [
+        "mechanism"
+      ],
+      "skills": [
+        "Connect carbon–halogen bond properties to reactivity",
+        "Compare substitution pathways and products"
+      ],
+      "standard": [
+        "Identify uses and environmental effects of common halogenated compounds"
+      ],
+      "advanced": [
+        "Interpret Grignard chemistry, carbocation rearrangements and stereochemistry"
+      ],
+      "keywords": "haloalkanes"
+    },
+    {
+      "id": "haloar",
+      "subject": "Chemistry",
+      "name": "Haloarenes",
+      "units": {
+        "jee": 16,
+        "neet": 16,
+        "advanced": 33
+      },
+      "requires": [
+        "benzene",
+        "halide"
+      ],
+      "skills": [
+        "Compare aryl and alkyl halides",
+        "Predict aryl halide substitution products"
+      ],
+      "advanced": [
+        "Predict Fittig and Wurtz–Fittig products"
+      ]
+    },
+    {
+      "id": "alcohol",
+      "subject": "Chemistry",
+      "name": "Alcohols",
+      "units": {
+        "jee": 17,
+        "neet": 17,
+        "advanced": 28
+      },
+      "requires": [
+        "alkene"
+      ],
+      "skills": [
+        "Identify primary, secondary and tertiary alcohols",
+        "Predict oxidation and dehydration products"
+      ]
+    },
+    {
+      "id": "phenol",
+      "subject": "Chemistry",
+      "name": "Phenols",
+      "units": {
+        "jee": 17,
+        "neet": 17,
+        "advanced": 26
+      },
+      "requires": [
+        "benzene"
+      ],
+      "skills": [
+        "Relate phenol acidity to substituents",
+        "Predict ring substitution and Reimer–Tiemann products"
+      ],
+      "advanced": [
+        "Compare Kolbe reaction, esterification, etherification and aspirin synthesis"
+      ]
+    },
+    {
+      "id": "ether",
+      "subject": "Chemistry",
+      "name": "Ethers",
+      "units": {
+        "jee": 17,
+        "neet": 17,
+        "advanced": 29
+      },
+      "requires": [
+        "alcohol"
+      ],
+      "skills": [
+        "Read simple ether structures",
+        "Classify symmetrical and unsymmetrical ethers"
+      ],
+      "advanced": [
+        "Apply Williamson synthesis and ether cleavage"
+      ]
+    },
+    {
+      "id": "carbonyl",
+      "subject": "Chemistry",
+      "name": "Aldehydes and ketones",
+      "units": {
+        "jee": 17,
+        "neet": 17,
+        "advanced": 30
+      },
+      "requires": [
+        "alcohol"
+      ],
+      "skills": [
+        "Compare carbonyl reactivity and nucleophilic addition",
+        "Predict Grignard products and oxidation or reduction",
+        "Distinguish aldol, Cannizzaro and haloform transformations",
+        "Identify functional groups by characteristic tests"
+      ],
+      "keywords": "aldehyde, ketone"
+    },
+    {
+      "id": "acid",
+      "subject": "Chemistry",
+      "name": "Carboxylic acids",
+      "units": {
+        "jee": 17,
+        "neet": 17,
+        "advanced": 31
+      },
+      "requires": [
+        "carbonyl"
+      ],
+      "skills": [
+        "Compare acid strength through substituent effects",
+        "Recognise preparation routes and acid derivatives"
+      ]
+    },
+    {
+      "id": "amine",
+      "subject": "Chemistry",
+      "name": "Amines and diazonium salts",
+      "units": {
+        "jee": 18,
+        "neet": 18,
+        "advanced": 32
+      },
+      "requires": [
+        "halide",
+        "benzene"
+      ],
+      "skills": [
+        "Classify and name amines",
+        "Compare basicity and distinguishing tests",
+        "Predict common amine transformations",
+        "Use diazonium salts in synthesis"
+      ],
+      "advanced": [
+        "Recognise Gabriel, Hofmann, Sandmeyer, Hinsberg and azo coupling transformations"
+      ]
+    },
+    {
+      "id": "bio",
+      "subject": "Chemistry",
+      "name": "Biomolecules",
+      "units": {
+        "jee": 19,
+        "neet": 19,
+        "advanced": 34
+      },
+      "requires": [
+        "organic"
+      ],
+      "skills": [
+        "Classify carbohydrates and identify sugar building blocks",
+        "Connect amino acids and peptide bonds to protein structure",
+        "Compare DNA and RNA components"
+      ],
+      "standard": [
+        "Relate protein denaturation and enzyme function",
+        "Classify vitamins and recognise hormone functions",
+        "Identify constituent sugars of sucrose, lactose and maltose"
+      ],
+      "advanced": [
+        "Distinguish anomers, glycosides and disaccharide hydrolysis"
+      ]
+    },
+    {
+      "id": "orglab",
+      "subject": "Chemistry",
+      "name": "Organic analysis",
+      "units": {
+        "jee": 20,
+        "neet": 20,
+        "advanced": 37
+      },
+      "requires": [
+        "carbonyl",
+        "amine"
+      ],
+      "skills": [
+        "Interpret tests for nitrogen, sulphur and halogens",
+        "Distinguish hydroxyl, carbonyl, carboxyl and amino groups"
+      ],
+      "keywords": "organic tests"
+    },
+    {
+      "id": "chemlab",
+      "subject": "Chemistry",
+      "name": "Practical chemistry",
+      "units": {
+        "jee": 20,
+        "neet": 20
+      },
+      "requires": [
+        "ions",
+        "redox"
+      ],
+      "skills": [
+        "Interpret preparation of Mohr’s salt, potash alum and listed organic products",
+        "Calculate acid–base and permanganate titration results",
+        "Identify listed ions by qualitative salt analysis",
+        "Compare heat of solution and neutralisation experiments",
+        "Distinguish lyophilic and lyophobic sols",
+        "Interpret iodide–peroxide kinetics"
+      ]
+    },
+    {
+      "id": "poly",
+      "subject": "Chemistry",
+      "name": "Polymers",
+      "units": {
+        "advanced": 35
+      },
+      "requires": [
+        "alkene"
+      ],
+      "skills": [
+        "Classify polymerisation processes",
+        "Relate common natural and synthetic polymers to their monomers and applications"
+      ]
+    },
+    {
+      "id": "daily",
+      "subject": "Chemistry",
+      "name": "Chemistry in everyday life",
+      "units": {
+        "advanced": 36
+      },
+      "requires": [
+        "organic"
+      ],
+      "skills": [
+        "Compare broad drug classes and drug–target interactions",
+        "Recognise food additives and preservatives",
+        "Explain soaps and detergent action"
+      ]
+    },
+    {
+      "id": "sets",
+      "subject": "Mathematics",
+      "name": "Sets and relations",
+      "units": {
+        "jee": 1,
+        "advanced": 1
+      },
+      "requires": [],
+      "skills": [
+        "Operate on sets and power sets",
+        "Use complements and set identities",
+        "Identify relation types and equivalence classes"
+      ],
+      "advanced": [
+        "Solve set membership and counting problems with diagrams"
+      ]
+    },
+    {
+      "id": "functions",
+      "subject": "Mathematics",
+      "name": "Functions",
+      "units": {
+        "jee": 1,
+        "advanced": 1
+      },
+      "requires": [
+        "sets"
+      ],
+      "skills": [
+        "Determine domain, range and codomain",
+        "Classify one-to-one, into and onto mappings",
+        "Compose functions"
+      ],
+      "advanced": [
+        "Analyse parity, inverse and absolute value functions"
+      ]
+    },
+    {
+      "id": "quadratic",
+      "subject": "Mathematics",
+      "name": "Quadratic equations",
+      "units": {
+        "jee": 2,
+        "advanced": 2
+      },
+      "requires": [],
+      "skills": [
+        "Classify roots using the discriminant",
+        "Use sums and products of roots",
+        "Construct a quadratic from its roots"
+      ],
+      "advanced": [
+        "Express symmetric functions in terms of the roots"
+      ]
+    },
+    {
+      "id": "complex",
+      "subject": "Mathematics",
+      "name": "Complex numbers",
+      "units": {
+        "jee": 2,
+        "advanced": 2
+      },
+      "requires": [
+        "quadratic"
+      ],
+      "skills": [
+        "Calculate with conjugates and the imaginary unit",
+        "Interpret modulus and argument on the Argand plane",
+        "Connect complex roots to real coefficients"
+      ],
+      "advanced": [
+        "Use polar form, triangle inequality and cube roots of unity"
+      ]
+    },
+    {
+      "id": "matrix",
+      "subject": "Mathematics",
+      "name": "Matrices and determinants",
+      "units": {
+        "jee": 3,
+        "advanced": 3
+      },
+      "requires": [],
+      "skills": [
+        "Check matrix dimensions, types and operations",
+        "Compute determinants through order three",
+        "Use adjoints and inverses",
+        "Solve simultaneous linear equations and check consistency"
+      ],
+      "advanced": [
+        "Use row and column operations and symmetric or skew-symmetric matrices"
+      ],
+      "standard": [
+        "Find triangle areas with determinants"
+      ]
+    },
+    {
+      "id": "count",
+      "subject": "Mathematics",
+      "name": "Permutations and combinations",
+      "units": {
+        "jee": 4,
+        "advanced": 2
+      },
+      "requires": [],
+      "skills": [
+        "Use the multiplication principle",
+        "Distinguish ordered arrangements from selections",
+        "Solve restricted counting problems"
+      ],
+      "keywords": "PnC, P&C, combinations"
+    },
+    {
+      "id": "binomial",
+      "subject": "Mathematics",
+      "name": "Binomial theorem",
+      "units": {
+        "jee": 5,
+        "advanced": 2
+      },
+      "requires": [
+        "count"
+      ],
+      "skills": [
+        "Expand positive integer powers",
+        "Find coefficients and general terms"
+      ],
+      "advanced": [
+        "Use identities for binomial coefficients"
+      ],
+      "standard": [
+        "Identify middle terms in an expansion"
+      ]
+    },
+    {
+      "id": "series",
+      "subject": "Mathematics",
+      "name": "Sequences and series",
+      "units": {
+        "jee": 6,
+        "advanced": 2
+      },
+      "requires": [],
+      "skills": [
+        "Use arithmetic and geometric progressions",
+        "Sum finite series",
+        "Insert means and compare AM with GM"
+      ],
+      "advanced": [
+        "Evaluate infinite geometric sums and sums of squares and cubes"
+      ],
+      "standard": [
+        "Use the arithmetic–geometric mean relation"
+      ],
+      "keywords": "AP, GP"
+    },
+    {
+      "id": "logs",
+      "subject": "Mathematics",
+      "name": "Logarithms",
+      "units": {
+        "advanced": 2
+      },
+      "requires": [],
+      "skills": [
+        "Change bases and simplify products",
+        "Solve logarithmic expressions with domain checks"
+      ]
+    },
+    {
+      "id": "trig",
+      "subject": "Mathematics",
+      "name": "Trigonometry",
+      "units": {
+        "jee": 14,
+        "advanced": 5
+      },
+      "requires": [
+        "functions"
+      ],
+      "skills": [
+        "Read graphs, periods and identities",
+        "Use addition and multiple-angle formulas",
+        "Evaluate inverse trigonometric functions on principal branches"
+      ],
+      "advanced": [
+        "Obtain general solutions of trigonometric equations"
+      ],
+      "keywords": "inverse trigonometry"
+    },
+    {
+      "id": "limits",
+      "subject": "Mathematics",
+      "name": "Limits and continuity",
+      "units": {
+        "jee": 7,
+        "advanced": 7
+      },
+      "requires": [
+        "functions"
+      ],
+      "skills": [
+        "Evaluate algebraic, trigonometric and exponential limits",
+        "Use one-sided limits to test continuity",
+        "Analyse composite and piecewise functions"
+      ],
+      "advanced": [
+        "Use L’Hôpital’s rule and the intermediate value property"
+      ]
+    },
+    {
+      "id": "diff",
+      "subject": "Mathematics",
+      "name": "Differentiation",
+      "units": {
+        "jee": 7,
+        "advanced": 7
+      },
+      "requires": [
+        "limits",
+        "trig"
+      ],
+      "skills": [
+        "Test differentiability at a point",
+        "Use product, quotient and chain rules",
+        "Differentiate exponential, logarithmic and inverse trigonometric functions",
+        "Calculate implicit and second derivatives"
+      ],
+      "advanced": [
+        "Find tangent and normal directions"
+      ],
+      "practice": "Differentiation",
+      "keywords": "derivatives, calculus"
+    },
+    {
+      "id": "apps",
+      "subject": "Mathematics",
+      "name": "Applications of derivatives",
+      "units": {
+        "jee": 7,
+        "advanced": 7
+      },
+      "requires": [
+        "diff"
+      ],
+      "skills": [
+        "Determine intervals of increase and decrease",
+        "Optimise a single-variable function",
+        "Classify local extrema"
+      ],
+      "advanced": [
+        "Apply Rolle’s and Lagrange’s mean value theorems geometrically"
+      ],
+      "standard": [
+        "Calculate related rates"
+      ],
+      "practice": "Differentiation",
+      "keywords": "AOD, maxima, minima"
+    },
+    {
+      "id": "integral",
+      "subject": "Mathematics",
+      "name": "Integral calculus",
+      "units": {
+        "jee": 8,
+        "advanced": 8
+      },
+      "requires": [
+        "diff"
+      ],
+      "skills": [
+        "Find standard antiderivatives",
+        "Use substitution, parts and partial fractions",
+        "Apply the fundamental theorem and definite integral properties",
+        "Calculate area bounded by simple curves"
+      ],
+      "advanced": [
+        "Interpret definite integrals as limits of sums"
+      ]
+    },
+    {
+      "id": "de",
+      "subject": "Mathematics",
+      "name": "Differential equations",
+      "units": {
+        "jee": 9,
+        "advanced": 8
+      },
+      "requires": [
+        "integral"
+      ],
+      "skills": [
+        "Recognise order and degree",
+        "Solve separable and homogeneous first-order equations",
+        "Find integrating factors for linear equations"
+      ],
+      "advanced": [
+        "Form an equation by eliminating parameters"
+      ],
+      "keywords": "ODE"
+    },
+    {
+      "id": "lines",
+      "subject": "Mathematics",
+      "name": "Lines and coordinates",
+      "units": {
+        "jee": 10,
+        "advanced": 6
+      },
+      "requires": [],
+      "skills": [
+        "Find distances and section points",
+        "Compute angles and slopes",
+        "Write line equations and locate intersections",
+        "Determine point-to-line distance and triangle centres"
+      ]
+    },
+    {
+      "id": "circle",
+      "subject": "Mathematics",
+      "name": "Circles",
+      "units": {
+        "jee": 10,
+        "advanced": 6
+      },
+      "requires": [
+        "lines",
+        "quadratic"
+      ],
+      "skills": [
+        "Find centre and radius from an equation",
+        "Obtain a circle through given points",
+        "Solve line–circle intersections"
+      ],
+      "advanced": [
+        "Study common chords, tangents and pairs of circles"
+      ]
+    },
+    {
+      "id": "conics",
+      "subject": "Mathematics",
+      "name": "Conic sections",
+      "units": {
+        "jee": 10,
+        "advanced": 6
+      },
+      "requires": [
+        "lines",
+        "quadratic"
+      ],
+      "skills": [
+        "Recognise standard parabola, ellipse and hyperbola equations",
+        "Relate parameters to the axes and foci"
+      ],
+      "advanced": [
+        "Use directrices, eccentricity, parametric forms, tangents and normals",
+        "Solve locus problems"
+      ]
+    },
+    {
+      "id": "vector",
+      "subject": "Mathematics",
+      "name": "Vector algebra",
+      "units": {
+        "jee": 12,
+        "advanced": 9
+      },
+      "requires": [],
+      "skills": [
+        "Resolve components in two and three dimensions",
+        "Use dot products for projections",
+        "Calculate cross products and interpret direction"
+      ],
+      "advanced": [
+        "Evaluate scalar and vector triple products and interpret their geometry"
+      ]
+    },
+    {
+      "id": "space",
+      "subject": "Mathematics",
+      "name": "Three-dimensional geometry",
+      "units": {
+        "jee": 11,
+        "advanced": 6
+      },
+      "requires": [
+        "lines",
+        "vector"
+      ],
+      "skills": [
+        "Find coordinate distances and direction ratios",
+        "Represent lines in space",
+        "Identify skew lines and compute shortest distances"
+      ],
+      "advanced": [
+        "Write plane equations and calculate point-to-plane distance",
+        "Check coplanarity and angles involving lines and planes"
+      ],
+      "keywords": "3D geometry"
+    },
+    {
+      "id": "stats",
+      "subject": "Mathematics",
+      "name": "Statistics",
+      "units": {
+        "jee": 13,
+        "advanced": 4
+      },
+      "requires": [],
+      "skills": [
+        "Calculate mean, median and mode for grouped and raw data",
+        "Compare mean deviation, variance and standard deviation"
+      ],
+      "advanced": [
+        "Compare distributions with the same mean but different variances"
+      ]
+    },
+    {
+      "id": "probability",
+      "subject": "Mathematics",
+      "name": "Probability",
+      "units": {
+        "jee": 13,
+        "advanced": 4
+      },
+      "requires": [
+        "sets",
+        "count"
+      ],
+      "skills": [
+        "Define outcomes, samples and events",
+        "Apply addition and multiplication rules",
+        "Use conditional probability, independence and Bayes’ theorem",
+        "Interpret random variable distributions"
+      ],
+      "advanced": [
+        "Use total probability and calculate expectation and variance"
+      ]
+    },
+    {
+      "id": "living",
+      "subject": "Biology",
+      "name": "The living world",
+      "units": {
+        "neet": 1
+      },
+      "requires": [],
+      "skills": [
+        "Identify characteristics of life and biodiversity",
+        "Use taxonomic ranks, binomial nomenclature and the species concept",
+        "Explain classification and systematics"
+      ]
+    },
+    {
+      "id": "kingdom",
+      "subject": "Biology",
+      "name": "Biological classification",
+      "units": {
+        "neet": 1
+      },
+      "requires": [
+        "living"
+      ],
+      "skills": [
+        "Contrast the five kingdoms",
+        "Recognise Monera, Protista and Fungi",
+        "Distinguish lichens, viruses and viroids"
+      ]
+    },
+    {
+      "id": "plants",
+      "subject": "Biology",
+      "name": "Plant kingdom",
+      "units": {
+        "neet": 1
+      },
+      "requires": [
+        "kingdom"
+      ],
+      "skills": [
+        "Contrast algae and bryophytes",
+        "Distinguish pteridophytes and gymnosperms",
+        "Match diagnostic features to examples"
+      ]
+    },
+    {
+      "id": "animals",
+      "subject": "Biology",
+      "name": "Animal kingdom",
+      "units": {
+        "neet": 1
+      },
+      "requires": [
+        "kingdom"
+      ],
+      "skills": [
+        "Classify non-chordates by phylum",
+        "Classify chordates by class",
+        "Compare body plans and examples"
+      ]
+    },
+    {
+      "id": "morph",
+      "subject": "Biology",
+      "name": "Flowering plant morphology",
+      "units": {
+        "neet": 2
+      },
+      "requires": [
+        "plants"
+      ],
+      "skills": [
+        "Identify root, stem and leaf modifications",
+        "Compare racemose and cymose inflorescences",
+        "Relate flower, fruit and seed structures",
+        "Recognise mustard, pea, sunflower, grass and mallow families"
+      ]
+    },
+    {
+      "id": "anatomy",
+      "subject": "Biology",
+      "name": "Plant anatomy",
+      "units": {
+        "neet": 2
+      },
+      "requires": [
+        "cells",
+        "morph"
+      ],
+      "skills": [
+        "Compare plant tissues",
+        "Trace tissue organisation in roots, stems and leaves",
+        "Interpret practical sections"
+      ]
+    },
+    {
+      "id": "organ",
+      "subject": "Biology",
+      "name": "Animal organisation",
+      "units": {
+        "neet": 2
+      },
+      "requires": [
+        "cells",
+        "animals"
+      ],
+      "skills": [
+        "Identify epithelial, connective, muscular and nervous tissues",
+        "Relate frog anatomy to digestion, circulation and respiration",
+        "Locate nervous and reproductive structures"
+      ]
+    },
+    {
+      "id": "cells",
+      "subject": "Biology",
+      "name": "Cell structure and function",
+      "units": {
+        "neet": 3
+      },
+      "requires": [],
+      "skills": [
+        "Apply cell theory to prokaryotes and eukaryotes",
+        "Compare plant and animal cells, cell walls and plasma membranes",
+        "Trace the endomembrane system and vesicles",
+        "Compare mitochondria, plastids, ribosomes and microbodies",
+        "Explain cytoskeleton, cilia, flagella and centrioles",
+        "Identify nuclear structures"
+      ],
+      "practice": "Cell structure and function"
+    },
+    {
+      "id": "molecules",
+      "subject": "Biology",
+      "name": "Cellular biomolecules",
+      "units": {
+        "neet": 3
+      },
+      "requires": [
+        "cells"
+      ],
+      "skills": [
+        "Compare carbohydrates, proteins, lipids and nucleic acids",
+        "Classify enzymes and their actions",
+        "Relate enzyme activity to reaction conditions"
+      ]
+    },
+    {
+      "id": "division",
+      "subject": "Biology",
+      "name": "Cell cycle and division",
+      "units": {
+        "neet": 3
+      },
+      "requires": [
+        "cells"
+      ],
+      "skills": [
+        "Trace G1, S and G2",
+        "Compare stages and functions of mitosis and meiosis",
+        "Track chromosome and chromatid counts"
+      ],
+      "practice": "Cell structure and function"
+    },
+    {
+      "id": "photo",
+      "subject": "Biology",
+      "name": "Photosynthesis",
+      "units": {
+        "neet": 4
+      },
+      "requires": [
+        "molecules",
+        "anatomy"
+      ],
+      "skills": [
+        "Locate pigments and photosystems",
+        "Compare cyclic and non-cyclic photophosphorylation",
+        "Explain chemiosmosis and carbon fixation",
+        "Contrast C3, C4 and photorespiration",
+        "Predict limiting factors"
+      ],
+      "practice": "Plant physiology",
+      "keywords": "C3 C4, Calvin"
+    },
+    {
+      "id": "resp",
+      "subject": "Biology",
+      "name": "Plant respiration",
+      "units": {
+        "neet": 4
+      },
+      "requires": [
+        "molecules"
+      ],
+      "skills": [
+        "Trace glycolysis and fermentation",
+        "Relate the TCA cycle to electron transport",
+        "Account for ATP and amphibolic pathways",
+        "Calculate respiratory quotient and interpret gas exchange"
+      ],
+      "practice": "Plant physiology"
+    },
+    {
+      "id": "growth",
+      "subject": "Biology",
+      "name": "Plant growth and development",
+      "units": {
+        "neet": 4
+      },
+      "requires": [
+        "division",
+        "anatomy"
+      ],
+      "skills": [
+        "Explain seed germination and growth curves",
+        "Distinguish cell differentiation and its reversal",
+        "Compare auxin, gibberellin, cytokinin, ethylene and ABA"
+      ],
+      "practice": "Plant physiology"
+    },
+    {
+      "id": "breath",
+      "subject": "Biology",
+      "name": "Breathing and gas exchange",
+      "units": {
+        "neet": 5
+      },
+      "requires": [
+        "organ"
+      ],
+      "skills": [
+        "Compare respiratory organs and human airways",
+        "Explain ventilation, regulation and lung volumes",
+        "Trace oxygen and carbon dioxide transport",
+        "Distinguish asthma, emphysema and occupational disorders"
+      ]
+    },
+    {
+      "id": "heart",
+      "subject": "Biology",
+      "name": "Body fluids and circulation",
+      "units": {
+        "neet": 5
+      },
+      "requires": [
+        "organ"
+      ],
+      "skills": [
+        "Identify blood components, clotting, groups and lymph",
+        "Trace the heart and double circulation",
+        "Interpret the cardiac cycle, output, ECG and regulation",
+        "Distinguish hypertension, coronary disease, angina and heart failure",
+        "Read the electrocardiogram and relate it to contraction"
+      ],
+      "keywords": "body fluids, circulation, ECG"
+    },
+    {
+      "id": "kidney",
+      "subject": "Biology",
+      "name": "Excretion and osmoregulation",
+      "units": {
+        "neet": 5
+      },
+      "requires": [
+        "heart"
+      ],
+      "skills": [
+        "Compare nitrogenous waste strategies",
+        "Trace filtration, reabsorption and urine formation",
+        "Relate renal regulation to ADH, RAAS and ANF",
+        "Review non-renal excretion, kidney disorders and dialysis"
+      ],
+      "keywords": "renal system, nephron"
+    },
+    {
+      "id": "muscle",
+      "subject": "Biology",
+      "name": "Locomotion and movement",
+      "units": {
+        "neet": 5
+      },
+      "requires": [
+        "organ"
+      ],
+      "skills": [
+        "Compare ciliary, flagellar and muscle movements",
+        "Explain contractile proteins and muscle contraction",
+        "Identify skeletal structures and joints",
+        "Compare muscular and skeletal disorders",
+        "Distinguish arthritis, gout and osteoporosis from muscle conditions"
+      ]
+    },
+    {
+      "id": "neuron",
+      "subject": "Biology",
+      "name": "Neural control",
+      "units": {
+        "neet": 5
+      },
+      "requires": [
+        "organ"
+      ],
+      "skills": [
+        "Identify neurons and nerve organisation",
+        "Distinguish central, peripheral and visceral systems",
+        "Trace generation and transmission of an impulse"
+      ]
+    },
+    {
+      "id": "hormone",
+      "subject": "Biology",
+      "name": "Endocrine regulation",
+      "units": {
+        "neet": 5
+      },
+      "requires": [
+        "molecules"
+      ],
+      "skills": [
+        "Locate hypothalamus, pituitary and other endocrine glands",
+        "Match glands with hormones and target organs",
+        "Explain hormone action and feedback",
+        "Associate hormone excess or deficiency with disorders",
+        "Compare pituitary, thyroid, adrenal and pancreatic hormone disorders"
+      ]
+    },
+    {
+      "id": "flower",
+      "subject": "Biology",
+      "name": "Flowering plant reproduction",
+      "units": {
+        "neet": 6
+      },
+      "requires": [
+        "morph",
+        "division"
+      ],
+      "skills": [
+        "Trace gametophyte development",
+        "Compare pollination agents and outbreeding mechanisms",
+        "Explain pollen–pistil interaction and double fertilisation",
+        "Trace endosperm, embryo, fruit and seed development",
+        "Distinguish apomixis, parthenocarpy and polyembryony"
+      ]
+    },
+    {
+      "id": "human",
+      "subject": "Biology",
+      "name": "Human reproduction",
+      "units": {
+        "neet": 6
+      },
+      "requires": [
+        "division",
+        "hormone"
+      ],
+      "skills": [
+        "Identify reproductive organs and gonadal histology",
+        "Compare gametogenesis and menstrual regulation",
+        "Trace fertilisation, blastocyst formation and implantation",
+        "Explain placenta, birth and lactation"
+      ]
+    },
+    {
+      "id": "rhealth",
+      "subject": "Biology",
+      "name": "Reproductive health",
+      "units": {
+        "neet": 6
+      },
+      "requires": [
+        "human"
+      ],
+      "skills": [
+        "Review STI prevention and contraception",
+        "Explain the terms MTP and amniocentesis",
+        "Distinguish infertility support by IVF, ZIFT and GIFT"
+      ]
+    },
+    {
+      "id": "genetics",
+      "subject": "Biology",
+      "name": "Genetics and inheritance",
+      "units": {
+        "neet": 7
+      },
+      "requires": [
+        "division"
+      ],
+      "skills": [
+        "Use Mendelian crosses and probability",
+        "Compare codominance, multiple alleles, incomplete dominance and pleiotropy",
+        "Explain polygenic inheritance, linkage and crossing over",
+        "Contrast sex determination and sex-linked traits",
+        "Recognise Mendelian and chromosomal disorders",
+        "Compare haemophilia, colour blindness, thalassaemia and chromosome number disorders"
+      ],
+      "keywords": "principles of inheritance and variation"
+    },
+    {
+      "id": "dna",
+      "subject": "Biology",
+      "name": "Molecular inheritance",
+      "units": {
+        "neet": 7
+      },
+      "requires": [
+        "genetics",
+        "molecules"
+      ],
+      "skills": [
+        "Evaluate evidence for DNA as genetic material",
+        "Trace packaging, replication and transcription",
+        "Read the genetic code and explain translation",
+        "Interpret lac operon regulation",
+        "Relate genome projects to DNA fingerprinting"
+      ],
+      "practice": "Genetics and inheritance",
+      "keywords": "molecular basis of inheritance, lac operon"
+    },
+    {
+      "id": "evolution",
+      "subject": "Biology",
+      "name": "Evolution",
+      "units": {
+        "neet": 7
+      },
+      "requires": [
+        "genetics"
+      ],
+      "skills": [
+        "Evaluate origin-of-life ideas and evolutionary evidence",
+        "Connect Darwinian selection with modern synthesis",
+        "Compare mutation, recombination, drift and gene flow",
+        "Apply Hardy–Weinberg equilibrium",
+        "Recognise adaptive radiation and human evolution"
+      ],
+      "keywords": "Hardy Weinberg, selection"
+    },
+    {
+      "id": "health",
+      "subject": "Biology",
+      "name": "Human health and disease",
+      "units": {
+        "neet": 8
+      },
+      "requires": [
+        "kingdom",
+        "molecules"
+      ],
+      "skills": [
+        "Match malaria, filariasis, ascariasis and amoebiasis with their parasites",
+        "Distinguish immunity and vaccination",
+        "Review cancer, HIV and AIDS",
+        "Recognise substance misuse and adolescent health risks",
+        "Distinguish typhoid, pneumonia, common cold, ringworm, dengue and chikungunya"
+      ]
+    },
+    {
+      "id": "microbe",
+      "subject": "Biology",
+      "name": "Useful microbes",
+      "units": {
+        "neet": 8
+      },
+      "requires": [
+        "kingdom",
+        "resp"
+      ],
+      "skills": [
+        "Relate fermentation to food and industrial products",
+        "Trace sewage treatment and biogas generation",
+        "Identify biocontrol and biofertilisers"
+      ]
+    },
+    {
+      "id": "biotech",
+      "subject": "Biology",
+      "name": "Biotechnology principles",
+      "units": {
+        "neet": 9
+      },
+      "requires": [
+        "dna"
+      ],
+      "skills": [
+        "Identify enzymes, vectors and hosts",
+        "Sequence the steps of recombinant DNA technology"
+      ],
+      "keywords": "recombinant DNA, rDNA"
+    },
+    {
+      "id": "biouse",
+      "subject": "Biology",
+      "name": "Biotechnology applications",
+      "units": {
+        "neet": 9
+      },
+      "requires": [
+        "biotech"
+      ],
+      "skills": [
+        "Compare insulin, vaccine and gene therapy applications",
+        "Identify Bt crops and transgenic animal uses",
+        "Distinguish biosafety, patents and biopiracy"
+      ]
+    },
+    {
+      "id": "population",
+      "subject": "Biology",
+      "name": "Populations and interactions",
+      "units": {
+        "neet": 10
+      },
+      "requires": [
+        "living"
+      ],
+      "skills": [
+        "Interpret birth, death and age distributions",
+        "Compare exponential and logistic growth",
+        "Distinguish competition, predation, parasitism and mutualism"
+      ],
+      "practice": "Ecology"
+    },
+    {
+      "id": "ecology",
+      "subject": "Biology",
+      "name": "Ecology",
+      "units": {
+        "neet": 10
+      },
+      "requires": [
+        "population"
+      ],
+      "skills": [
+        "Identify ecosystem components",
+        "Calculate productivity and explain decomposition",
+        "Trace trophic energy transfer",
+        "Compare pyramids of numbers, biomass and energy"
+      ]
+    },
+    {
+      "id": "conservation",
+      "subject": "Biology",
+      "name": "Biodiversity and conservation",
+      "units": {
+        "neet": 10
+      },
+      "requires": [
+        "ecology"
+      ],
+      "skills": [
+        "Explain diversity patterns and loss",
+        "Relate extinction risk to hotspots and the Red Data Book",
+        "Compare national parks, reserves, sanctuaries and sacred groves"
+      ]
+    }
+  ]
+}

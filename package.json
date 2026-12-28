@@ -1,12 +1,40 @@
 {
   "name": "abhyas-nest",
-  "version": "0.1.0",
-  "description": "Portable JEE Main and NEET UG practice, transparent mock analysis and scheduled revision",
+  "version": "0.2.0",
+  "description": "English syllabus graphs, concept practice and mock review for JEE Main, JEE Advanced and NEET UG",
   "type": "module",
   "license": "MIT",
-  "engines": {"node": ">=22.13.0"},
-  "exports": {".": "./core/index.js","./bank": "./data/questions.json"},
-  "bin": {"abhyas-nest": "./tools/cli.js"},
-  "scripts": {"start":"node server.js","test":"node --test tests/*.test.js","build":"node tools/build.js","check":"node tools/cli.js validate data/questions.json"},
-  "files":["core","data","tools","web","vendor","server.js","docs","examples"]
+  "engines": {
+    "node": ">=22.13.0"
+  },
+  "exports": {
+    ".": "./core/index.js",
+    "./bank": "./data/questions.json",
+    "./syllabus": "./core/syllabus.js",
+    "./courses": "./core/catalog.js",
+    "./curriculum": "./data/syllabus.json"
+  },
+  "bin": {
+    "abhyas-nest": "./tools/cli.js"
+  },
+  "scripts": {
+    "start": "node server.js",
+    "test": "node --test tests/*.test.js",
+    "build": "node tools/build.js",
+    "check": "node tools/cli.js validate data/questions.json && node tools/cli.js syllabus && node tools/coverage.js --check"
+  },
+  "files": [
+    "core",
+    "data",
+    "tools",
+    "web",
+    "vendor",
+    "server.js",
+    "docs",
+    "examples",
+    "tests",
+    "START-HERE.md",
+    "CONTRIBUTING.md",
+    "CHANGELOG.md"
+  ]
 }

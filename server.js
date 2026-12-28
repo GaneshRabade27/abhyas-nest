@@ -1,3 +1,5 @@
+import { courses } from './core/catalog.js';
+import { studyPath, validateProgress } from './core/syllabus.js';
 import { createServer } from 'node:http';
 import { DatabaseSync } from 'node:sqlite';
 import { randomUUID } from 'node:crypto';
@@ -34,6 +36,14 @@ export function makeServer(filename = ':memory:') {
       const route = req.method + ' ' + req.url;
       if (route === 'GET /') return send(200, html, true);
       if (route === 'GET /api/v1/bank') return send(200, starter);
+      if (route.startsWith('GET /api/v1/syllabus/')) {
+        const [, , , , exam, action, id, ...extra] = req.url.split('/');
+        if (!Object.hasOwn(courses, exam) || extra.length) return send(404, {error:'Unknown exam or route.'});
+        const course=courses[exam];
+        if (action===undefined) return send(200,course);
+        if (action==='path' && course.nodes.some(n=>n.id===id)) return send(200,{exam, path:studyPath(course,id)});
+        return send(404,{error:'Unknown topic or route.'});
+      }
       if (route === 'GET /health') return send(200, {
         ok: true
       });
@@ -81,6 +91,7 @@ export function makeServer(filename = ':memory:') {
       });
       check(Number.isSafeInteger(body.revision), 'Include revision.');
       validateState(body.state, starter.questions);
+      validateProgress(body.state, courses);
       if (!save.run(JSON.stringify(body.state), id, body.revision).changes) return send(409, {
         error: 'Another tab saved changes. Reload before continuing.'
       });

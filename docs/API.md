@@ -1,0 +1,90 @@
+# Data formats and local HTTP API
+
+Use `jee` (JEE Main Paper 1), `advanced` (JEE Advanced) or `neet` (NEET UG). All examples use UTF-8. An application can import `core/index.js` directly, including from a browser module. No DOM or server is required for the engine.
+
+## Syllabus graphs
+
+[The section index](SYLLABUS.md) lists topic IDs. The app, CLI, API and module use the same data. From a local checkout run the following commands.
+
+```sh
+node tools/cli.js syllabus
+node tools/cli.js syllabus advanced
+node tools/cli.js path jee current
+node tools/cli.js path neet dna
+```
+
+The first command lists counts and source years. The second exports one graph as JSON. Path commands return ordered `id` and `name` pairs, including the target as the final entry. Each predecessor occurs once even if several branches need it.
+
+```js
+import { courses } from './core/catalog.js'
+import { studyPath, matchingNodes, updateProgress, syllabusStats } from './core/syllabus.js'
+import { newState } from './core/index.js'
+
+const course = courses.jee
+const state = newState()
+console.log(matchingNodes(course, 'Kirchhoff').map(n => n.id))
+const route = studyPath(course, 'current')
+updateProgress(state, course, route[0].id, 0)
+console.log(syllabusStats(state, course))
+```
+
+The package exports `abhyas-nest/courses` for the ready-to-use graphs, `abhyas-nest/syllabus` for the functions and `abhyas-nest/curriculum` for the raw JSON when installed locally. The source data format has its own version.
+
+- `buildCourses(data)` returns a graph by exam ID. Each graph exposes `sourceYear`, `targetYear`, `provisional`, `source`, `url`, `checked`, `subjects`, `units`, `nodes`, `edges` and `order`. Each unit has one or more topic IDs. The compiler rejects unresolved references, duplicate IDs within a graph, empty sections and cycles.
+- A node has a stable ID, name, subject, section number and title, required topics, next topics and study goals. In the raw JSON, `skills` applies to all mapped exams. `standard` supplements Main and NEET UG, while `advanced` supplements Advanced. Optional `practice` matches a question topic and `keywords` supports aliases.
+- An edge goes from a suggested prerequisite to a downstream topic. `requires` and `unlocks` are arrays of direct neighbours. `order` is a topological list of IDs. `studyPath(course, id)` returns full nodes for the relevant part of that order.
+- `updateProgress(state, course, id, index)` toggles one zero-based goal in place. Omit the index to toggle the full topic. `syllabusStats(state, course)` counts completion and returns unfinished topic IDs with all immediate prerequisites complete in `ready`. A student can study in any order.
+- A v1 backup may include `syllabus[exam][topicId]` containing an array of checked goal strings. Earlier backups omit the field. Run `validateProgress(state, courses)` in addition to `validateState(state, starter.questions)` before persisting imported state. A syllabus export contains no user state.
+
+## Question pack v1
+
+See the [sample](../examples/teacher-pack.json) and [structural JSON Schema](question-pack.schema.json). Run the CLI validator as well. It checks trimmed options, single-line text, unique IDs and unique prompts. The app additionally checks against already installed packs. A pack has 1–1,000 single-correct questions, title, creator and license. A profile holds at most 100 imported packs, 5,000 total questions and 3.8 MB of JSON in the UI.
+
+- Keep IDs stable. Use lower-case ASCII, digits, hyphens, underscores and dots. Start with a digit or letter.
+- Subject names are Physics, Chemistry, Mathematics or Biology. Physics and Chemistry appear in all three exams. Mathematics is shared by both JEE tracks. Biology belongs to NEET UG. Keep the exact topic spelling across imports for useful recommendations. Topic matching ignores case.
+- The key is the **zero-based** index in the saved options. The player shuffles visible choices but submits the canonical index. Avoid answers referring to option letters.
+- Include an English question, four English options and one English worked solution. Use plain text, Unicode notation and no HTML.
+- `validatePack(pack, existingQuestions)` returns the accepted questions or throws. Shape validation cannot establish scientific correctness.
+
+## Mock CSV
+
+Include one row per question, up to 250 rows. Commas inside fields require double quotes. Escape a quote by doubling it. The file can start with a UTF-8 BOM. Avoid identifiers or private notes.
+
+| Column | Rule |
+| --- | --- |
+| subject, topic | Required. Maths is accepted for Mathematics in JEE. |
+| status | Use correct, wrong or skipped. Omit if using answer and key. |
+| answer, key | Both headers required when status is absent. Use A through D with an empty answer for a skip. |
+| question | Optional unique label per subject, such as Q12. Defaults to the row number prefixed by Q. |
+| seconds, reason | Optional whole seconds from 0 to 86400 and a brief reason. |
+
+See [mock.csv](../examples/mock.csv). Other headers or malformed rows reject the full import. Use the status format for manually evaluated numerical answers. The original spreadsheet, correct options and paper text are not stored by the importer. A session stores outcomes, labels, topics, timing and reasons. Unknown topics can be reviewed manually or matched to a new pack.
+
+## Scores and selection
+
+The score is 4 × correct − wrong. Accuracy is the rounded percentage of correct answers among attempts. It is null when none are attempted. The gap to full marks is 5 × wrong + 4 × skipped. Sort topics by descending gap, then wrong count, then name. This measures the observed shortfall on the supplied rows. It is not an estimate of future performance.
+
+`selectSet(bank, exam, history, nowMs, count, subject, topic)` cycles through included subjects. Inside each subject it prioritises due items, higher-gap weak topics and less practised questions. Unseen equally ranked topics get variety. Future reviews come last and can appear early when a requested set exhausts alternatives. Early correct answers do not advance a scheduled review. Dates use India time. Each embedded mistake is due immediately. A correct retry schedules checks after intervals of 1, 3 and 7 days. The final correct check removes the item. Another wrong answer or skip resets the sequence. Imported errors require manual completion.
+
+## Local endpoints
+
+JSON requests require Content-Type application/json. Keep the returned cookie for profile-specific requests. The Node server limits request bodies to 4 MB. Use the local origin. There is no third-party CORS access.
+
+| Method and path | Inputs and outputs |
+| --- | --- |
+| GET /health | Returns an ok flag. |
+| GET /api/v1/syllabus/{exam} | Returns the full course graph, including source metadata. |
+| GET /api/v1/syllabus/{exam}/path/{id} | Returns `exam` and `path` with full nodes. Unknown exams and topic IDs return HTTP 404. |
+| GET /api/v1/bank | Returns the starter question pack with solutions and keys. |
+| POST /api/v1/grade | Supply exam and answers, each with id, answer (0–3 or null) and optional seconds. Returns items and summary. |
+| POST /api/v1/analyze | Supply exam and csv as a string. Returns items, summary and topics. |
+| GET /api/v1/state | Opens a local profile and returns revision and state. |
+| PUT /api/v1/state | Supply the last revision and complete state. Returns a new revision. A stale revision produces HTTP 409. Reload instead of overwriting. |
+
+Grading and analysis calls do not save results. For example, after starting the local server, run this from a second terminal.
+
+```sh
+node examples/client.js
+```
+
+History is an append-ordered array. Each session contains uid, at (epoch milliseconds), exam, name, kind (practice or mock), and items. The state contains version, history, packs and optional syllabus progress. Call `newState()` to initialise, and `validateState(state, starter.questions)` before accepting a backup. The server recomputes practice outcomes against current keys. For a future correction to an existing key, add a migration and preserve a backup of earlier attempts.

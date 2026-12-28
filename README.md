@@ -1,13 +1,14 @@
 # Abhyas Nest
 
-**A practice and mock-review toolkit for JEE Main and NEET UG.** A learner can finish six questions, work through the solutions in English with Marathi notes, and revisit the mistakes on a schedule. A teacher can distribute original questions as JSON. A developer can run the same analysis in another app without deploying the dashboard.
+Abhyas Nest is an open-source syllabus explorer and practice app for JEE Main Paper 1, JEE Advanced and NEET UG. Pick a target such as **Current electricity** to see the concepts that lead to it, work through a checklist and try a short practice set. Teachers and developers can use the same data and graph without running the app.
 
-[मराठी मार्गदर्शक](START-HERE-MR.md) · [Data formats & API](docs/API.md) · [Contributing](CONTRIBUTING.md) · [Pilot plan](docs/PILOT.md)
+[Student guide](START-HERE.md) · [Curriculum index](docs/SYLLABUS.md) · [Local API](docs/API.md) · [Contributing](CONTRIBUTING.md) · [Pilot plan](docs/PILOT.md)
 
-## Try it
+## Try v0.2.0
 
-- **From the release ZIP** · Extract the folder and open `dist/index.html` in a modern browser. This build includes its fonts, data and scripts. Browser storage may vary for local files. Keep a backup.
-- **From source** · Use Node.js 24. No package installation, account, AI service or API key is required. From the project directory run the commands below.
+**From the release ZIP** — Extract the files and open `dist/index.html` in your browser. Assets, fonts, data and logic are included. Use **Data & tools → Export backup** to keep a copy of your progress.
+
+**From source** — Use Node.js 24 and run these commands from the project directory. There are no packages to install or keys to configure.
 
 ```sh
 npm run check
@@ -16,59 +17,64 @@ npm run build
 npm start
 ```
 
-Open [the local app](http://127.0.0.1:3847) and keep the terminal open. You can also run `node server.js` directly. The server binds only to the loopback interface. `PORT` can override 3847.
+Open [the local app](http://127.0.0.1:3847). Keep the terminal open until you finish studying. You can also run `node server.js` directly. The server binds to the loopback interface. Set `PORT` to change the port.
 
-**First run** · Choose the exam and press Start practice. Submit the set and expand a missed question. Choose a reason and open Mistake book. Try Import mock → Preview example for a five-question demonstration. The example is only recorded if you select Save results. History → View → Delete session removes a saved example and recalculates the queue.
+## What the maps cover
 
-## Two ways to run the same application
+| Exam | Source for 2027 preparation | Sections | Topics | Study goals | Prerequisite links |
+| --- | --- | ---: | ---: | ---: | ---: |
+| JEE Main Paper 1 | [NTA 2027](https://jeemain.nta.nic.in/document/syllabus-2027/) | 54 | 86 | 337 | 99 |
+| JEE Advanced | [2026 reference](https://jeeadv.ac.in/documents/jee-advanced-2026-syllabus.pdf) · provisional | 53 | 93 | 365 | 108 |
+| NEET UG | [NMC 2026 via NTA](https://neet.nta.nic.in/document/syllabus-for-neet-ug-2026-examination/) · provisional | 50 | 97 | 391 | 120 |
 
-| Edition | Processing and persistence | Intended use |
-| --- | --- | --- |
-| Browser build | In-page grading and localStorage | Use offline or serve one HTML file |
-| Local server | Node HTTP API and SQLite in `var/nest.sqlite` | Reuse the engine and keep a local database |
+Each subject section in the selected sources has a map entry. Abhyas Nest groups material into study topics and summarises the skills to practise. The counts are per exam and include shared topics. The suggested learning order is editorial. Check the linked syllabus for exact scope, exceptions and updates. JEE Main architecture and planning papers are outside this edition. The 2027 syllabi for Advanced and NEET UG were unverified at the last check on 28 December 2026. Independent teacher review is pending.
 
-The build script embeds the public JS engine, the question bank and all visual assets. Both editions accept the same v1 JSON backup. Use Data & tools → Export backup before switching between them. Restore replaces both exam histories and imported packs. There is no cloud sync, analytics collector or automatic data migration. Closing an unfinished session discards its answers.
+### Practice and mock review
 
-The server uses an opaque, persistent cookie for browser profiles. Clearing the cookie loses the link to that profile. Profiles are for convenience on a trusted machine. Someone with access to the browser or local database can read the study history. The answer key is intentionally available. Do not expose this server to the public internet or use it for proctored exams. Use synthetic data for bug reports.
+The starter bank contains 64 original single-correct questions in English across 16 topic groups. Each exam has access to 48, with shared questions in common subjects. Use practice for foundational concepts. The Advanced track also uses the fixed practice score of +4, −1 or 0. The bank covers selected areas only. Full papers, variable marking, official ranks and cutoffs are outside this edition.
 
-## What is covered
+Import de-identified results from a mock to see where you lost marks. Review missed questions in the mistake book. Teachers can add original questions using the [pack format](docs/API.md). Progress checklists and practice scores are independent.
 
-| Subject | Topics | Questions |
-| --- | --- | ---: |
-| Physics | Kinematics, current electricity, work and energy, electrostatics | 16 |
-| Chemistry | Mole concept, bonding, equilibrium, kinetics | 16 |
-| Mathematics | Quadratics, differentiation, matrices, probability | 16 |
-| Biology | Cells, inheritance, plant physiology, ecology | 16 |
-
-Each track has 48 single-correct questions. The two tracks share 32 Physics and Chemistry questions and keep separate histories. The starter bank is independently written and awaits subject-expert review. The scope uses selected topics from the official [2026 JEE Main syllabus](https://jeemain.nta.nic.in/document/syllabus-2026/) and [2026 NEET UG syllabus](https://neet.nta.nic.in/document/syllabus-for-neet-ug-2026-examination/). This is an independent practice resource. It does not simulate full papers, numerical-entry questions, exam weighting, official ranks, or cutoffs.
-
-## Use only the engine
+## Reuse the data
 
 ```js
-import { analyzeMock } from './core/index.js'
-const csv = 'subject,topic,status\nPhysics,Kinematics,wrong\nChemistry,Equilibrium,correct'
-const { summary, topics } = analyzeMock(csv, 'jee')
-console.log(summary.score, topics[0].topic) // 3 Kinematics
+import { courses } from './core/catalog.js'
+import { studyPath } from './core/syllabus.js'
+
+const steps = studyPath(courses.jee, 'current')
+console.log(steps.map(step => step.name))
 ```
 
 ```sh
+node tools/cli.js syllabus
+node tools/cli.js syllabus advanced > advanced.json
+node tools/cli.js path neet dna
 node tools/cli.js validate examples/teacher-pack.json
-node tools/cli.js analyze examples/mock.csv neet
 node examples/report.js examples/mock.csv jee
 ```
 
-The last command produces a topic report without the question labels or notes. The demo score is 6/20. Current electricity accounts for 10 of the 14 marks below the maximum. The calculation is deterministic and has no dependence on a model or subscription.
+The graph export contains study data only. A developer can render a map, look up prerequisites or integrate a checklist into another app. The mock report runs against a synthetic CSV and omits question labels and notes. See [the API reference](docs/API.md) for validation, grading, study state and HTTP routes.
 
-## Files
+## Privacy and storage
 
-- `core/index.js` provides the standalone ES module for CSV analysis, pack validation, grading, set selection, study state and scheduling.
-- `web/` contains the dashboard, MCQ player, review workflow and browser storage adapter.
-- `server.js` provides the local API and versioned SQLite profile storage.
-- `tools/build.js` creates a self-contained HTML release. `tools/cli.js` exposes the data tools.
-- `tests/` provides regression and HTTP integration tests with temporary SQLite data.
-- `data/questions.json` stores the starter content. `examples/` includes a teacher pack and mock sheet.
-- `.github/workflows/test.yml` runs checks for proposed changes when enabled on GitHub.
+| Edition | Processing and storage |
+| --- | --- |
+| Browser, including the offline file | In-page grading and browser storage. Local file persistence varies by browser and file location. |
+| Local server | Local API and SQLite in `var/nest.sqlite`. A cookie identifies the browser profile. |
+
+There is no cloud sync or usage analytics. Clearing browser data can remove progress or the link to a local profile. A backup includes study records and imported packs for all exams. Restoring replaces your current profile. Closing a practice set before submission discards unfinished answers.
+
+Use the local service on a trusted machine. Anyone with access to the profile or database can read its history. The answer key is available by design. Keep the service off the public internet and use synthetic data in bug reports.
+
+## Repository
+
+- `data/syllabus.json` and `data/questions.json` contain the editable curriculum and starter bank.
+- `core/` contains graph traversal, validation, grading, mock analysis and review scheduling.
+- `web/` contains the map, practice player, review screens and browser storage.
+- `server.js` provides the optional HTTP and SQLite edition.
+- `tools/` contains the CLI, browser build and coverage index generator.
+- `tests/` and `.github/workflows/test.yml` cover data integrity, the two builds and HTTP behaviour.
 
 ## License
 
-The source, original illustration and original question bank are provided under the [MIT license](LICENSE). DM Sans and Lucide retain their [font](vendor/DM-Sans-OFL.txt) and [icon](vendor/Lucide-LICENSE.txt) notices. Check the license on any imported pack before redistributing it.
+The code, original curriculum annotations, artwork and starter questions use the [MIT license](LICENSE). DM Sans and Lucide retain their [font](vendor/DM-Sans-OFL.txt) and [icon](vendor/Lucide-LICENSE.txt) notices. External syllabus documents remain with their respective publishers. Check the license for any imported pack before distributing it.
