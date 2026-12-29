@@ -156,3 +156,20 @@ test('profile planner validates writes and keeps recommendations private to each
   const other=(await send('/api/v1/state')).headers.get('set-cookie').split(';')[0];
   assert.equal((await (await send(route,'GET',null,other)).json()).plan.settings.minutes,45);
 });
+test('SQLite state and planner API round-trip a subtopic and reject cross-exam checks',async t=>{
+  const {send}=await open(t);
+  const first=await send('/api/v1/state');
+  const cookie=first.headers.get('set-cookie').split(';')[0];
+  const snapshot=await first.json();
+  const course=await (await send('/api/v1/syllabus/jee')).json();
+  assert.equal(course.scope.length,734);
+  snapshot.state.subtopics={jee:['t22-04']};
+  snapshot.state.planner={jee:{minutes:45,target:'measure',focus:'t01-02',weekdays:[0,1,2,3,4,5,6],day:0,completed:[]}};
+  assert.equal((await send('/api/v1/state','PUT',snapshot,cookie)).status,200);
+  const read=await (await send('/api/v1/state','GET',null,cookie)).json();
+  assert.deepEqual(read.state,snapshot.state);
+  const {plan}=await (await send('/api/v1/planner/jee','GET',null,cookie)).json();
+  assert.equal(plan.dates[0].tasks[0].subtopicId,'t01-02');
+  read.state.subtopics.advanced=['t22-04'];
+  assert.equal((await send('/api/v1/state','PUT',read,cookie)).status,400);
+});

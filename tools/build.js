@@ -10,6 +10,7 @@ export function build(withApi = false) {
   const fonts = ['400Regular', '700Bold'].map(w => '@font-face{font-family:DM;src:url(data:font/ttf;base64,' + readFileSync(new URL('web/assets/' + w + '.ttf', root)).toString('base64') + ') format("truetype");font-weight:' + w.slice(0, 3) + ';font-display:swap}').join('');
   const config = {
     withApi,
+    subtopics: JSON.parse(read('data/subtopics.json')),
     syllabus: JSON.parse(read('data/syllabus.json')),
     starter,
     sample: read('examples/mock.csv'),
@@ -17,7 +18,7 @@ export function build(withApi = false) {
     icons: JSON.parse(read('web/icons.json')),
     art: read('web/peak.svg')
   };
-  const js = 'const CONFIG=' + JSON.stringify(config).replaceAll('<', '\\u003c') + ';\n' + ['core/index.js', 'core/syllabus.js', 'core/planner.js'].map(file => read(file).replace(/^import .*?;$/gm, '').replace(/^export /gm, '')).join('\n') + '\n' + read('web/map.js') + '\n' + read('web/plan.js') + '\n' + read('web/app.js');
+  const js = 'const CONFIG=' + JSON.stringify(config).replaceAll('<', '\\u003c') + ';\n' + ['core/index.js', 'core/subtopics.js', 'core/syllabus.js', 'core/planner.js'].map(file => read(file).replace(/^import .*?;$/gm, '').replace(/^export /gm, '')).join('\n') + '\n' + read('web/map.js') + '\n' + read('web/plan.js') + '\n' + read('web/app.js');
   const notice = ['LICENSE', 'vendor/DM-Sans-OFL.txt', 'vendor/Lucide-LICENSE.txt'].map(read).join('\n');
   return read('web/index.html').replace('__CSS__', () => fonts + read('web/style.css') + read('web/map.css') + read('web/plan.css')).replace('__APP__', () => js).replace('__NOTICES__', () => notice.replaceAll('--', '- -'));
 }

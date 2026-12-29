@@ -105,3 +105,9 @@ node examples/client.js
 ```
 
 History is an append-ordered array. Each session contains uid, at (epoch milliseconds), exam, name, kind (practice or mock), and items. The state contains version, history, packs and optional syllabus progress. Call `newState()` to initialise, and `validateState(state, starter.questions)` before accepting a backup. The server recomputes practice outcomes against current keys. For a future correction to an existing key, add a migration and preserve a backup of earlier attempts.
+
+## Subtopic review in beta.2
+
+`GET /api/v1/syllabus/jee` includes `pdf`, `scope` and `nodes[].subtopics`. Substitute `advanced` or `neet` for the other exams. Scope rows include stable ID, area, subject, chapter, title, status, parent node, section, PDF pages and any limit. Only direct matches appear on nodes. Inapplicable subjects are omitted. The app uses the same data offline. See [review rules](SUBTOPICS.md).
+
+The optional `state.subtopics.jee` array contains unique self-checked direct IDs. In an existing planner configuration, set `target` to `current` and `focus` to `t22-04` for Wheatstone bridge on JEE Main. Clear focus with an empty string when changing parent. The normal state revision check applies. A scheduled focus task has `subtopicId`. A checked focus no longer generates that task. Parent goals remain independent.

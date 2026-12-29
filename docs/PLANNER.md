@@ -37,3 +37,7 @@ Each exam has independent settings. A day can have 15 to 180 minutes in 15-minut
 - On a local server, open a profile with `GET /api/v1/state` first. A request to `GET /api/v1/planner/jee` with the same profile cookie returns the plan and 30-day report. Use `advanced` or `neet` as appropriate.
 - The v1 backup accepts an optional `planner` object keyed by exam. Each entry carries `minutes`, `weekdays` (Sunday is 0), `target` (a topic ID or an empty string), `day` and `completed` for the most recent day with recorded work. Stale completion entries are ignored on later days. Call `validatePlanner(state, courses)` as well as the standard history and syllabus validators.
 - The exported plan contains question labels, session references, performance data and learner-provided reasons. Keep it private. The export cannot restore a profile. Use **Data & tools → Export backup** for recovery.
+
+## Choose a subtopic
+
+Choose **Planner → Edit plan → Target topic** and then a matched subtopic if available. You can also select **Set target** below the parent checklist. Reviews and prerequisite blocks retain priority. If the chosen block does not fit into seven days, allocate more study time or work through earlier topics. A checked focus no longer requests a focus block. Marking time, ticking a subtopic and completing a parent goal are independent actions. Imported exact subtopic names can link to a unique parent within the same exam and subject. No score is inferred from a self-check.

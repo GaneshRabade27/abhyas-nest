@@ -4,7 +4,9 @@ Abhyas Nest is an open-source syllabus explorer and practice app for JEE Main Pa
 
 [Student guide](START-HERE.md) · [Curriculum index](docs/SYLLABUS.md) · [Local API](docs/API.md) · [Contributing](CONTRIBUTING.md) · [Pilot plan](docs/PILOT.md)
 
-## Try v0.3.0-beta.1
+## Try v0.3.0-beta.2
+
+Open **Syllabus → Check syllabus coverage** to compare a study label with the exam reference. Search for **Wheatstone bridge** in JEE Main, choose **Open subtopic**, then **Set target**. [Review decisions, counts and sources](docs/SUBTOPICS.md).
 
 This branch previews mistake analysis and a seven-day study planner. The [published v0.2.0 release](https://github.com/GaneshRabade27/abhyas-nest/releases/tag/v0.2.0) remains available. Export a backup before trying the beta.
 
@@ -35,7 +37,7 @@ Open [the local app](http://127.0.0.1:3847). Keep the terminal open until you fi
 | JEE Advanced | [2026 reference](https://jeeadv.ac.in/documents/jee-advanced-2026-syllabus.pdf) · provisional | 53 | 93 | 365 | 108 |
 | NEET UG | [NMC 2026 via NTA](https://neet.nta.nic.in/document/syllabus-for-neet-ug-2026-examination/) · provisional | 50 | 97 | 391 | 120 |
 
-Each subject section in the selected sources has a map entry. Abhyas Nest groups material into study topics and summarises the skills to practise. The counts are per exam and include shared topics. The suggested learning order is editorial. Check the linked syllabus for exact scope, exceptions and updates. JEE Main architecture and planning papers are outside this edition. The 2027 syllabi for Advanced and NEET UG were unverified at the last check on 28 December 2026. Independent teacher review is pending.
+Each subject section in the selected sources has a map entry. Abhyas Nest groups material into study topics and summarises the skills to practise. The counts are per exam and include shared topics. The suggested learning order is editorial. Check the linked syllabus for exact scope, exceptions and updates. JEE Main architecture and planning papers are outside this edition. The 2027 syllabi for Advanced and NEET UG were unverified at the last check on 29 December 2026. Independent teacher review is pending.
 
 ### Practice and mock review
 

@@ -34,7 +34,10 @@ function courseMatch(course, item) {
     const matches = nodes.filter(n => n[field].toLowerCase() === q);
     if (matches.length) return matches.length === 1 ? matches[0] : null;
   }
-  return null;
+  const normal = x => x.toLowerCase().replace(/[’']/g,'').replace(/[^a-z0-9]+/g,' ').trim();
+  const key = normal(q);
+  const hits = nodes.filter(n=>(n.subtopics || []).some(t=>normal(t.title)===key));
+  return hits.length===1 ? hits[0] : null;
 }
 function medianSeconds(items) {
   const times = items.map(x => x.seconds).filter(x => x > 0).sort((a,b) => a-b);
@@ -95,6 +98,10 @@ export function validatePlanner(state, courses) {
     check(Array.isArray(p.weekdays) && p.weekdays.length && new Set(p.weekdays).size === p.weekdays.length &&
       p.weekdays.every(d=>Number.isInteger(d) && d>=0 && d<7), 'Select at least one study day.');
     check(p.target === '' || c.nodes.some(n => n.id === p.target), 'Choose a topic in this exam.');
+    if (p.focus !== undefined && p.focus !== '') {
+      check(c.nodes.find(n=>n.id===p.target)?.subtopics?.some(t=>t.id===p.focus),
+        'Choose a directly matched subtopic within your target.');
+    }
     check(Number.isInteger(p.day) && p.day >= 0 && p.day <= 100000000 && Array.isArray(p.completed) && p.completed.length <= 12, 'Invalid plan progress.');
     const keys = new Set();
     for (const row of p.completed) {
@@ -126,10 +133,16 @@ export function weeklyPlan(state, course, now) {
   function study(n, why) {
     if (added.has(n.id)) return;
     const status = topicStatus(state,course,n);
-    if (status.complete) return;
+    const done = state.subtopics?.[exam] || [];
+    const focus = n.id === p.target && p.focus
+      ? n.subtopics.find(t=>t.id===p.focus && !done.includes(t.id)) : null;
+    if (status.complete && !focus) return;
     added.add(n.id);
     const skill = n.skills.find(s=>!status.selected.includes(s));
-    candidates.push({key:'learn:'+n.id, kind:'learn', subject:n.subject, topic:n.name, nodeId:n.id, why, step:skill});
+    const key = focus ? 'focus:'+focus.id : 'learn:'+n.id;
+    candidates.push({key, kind:'learn', subject:n.subject, topic:n.name, nodeId:n.id, why,
+      step:focus ? 'Study '+focus.title+'. Explain it with one example.' : skill,
+      ...(focus ? {subtopicId:focus.id} : {})});
   }
   if (p.target) {
     const goal = nodes.get(p.target);

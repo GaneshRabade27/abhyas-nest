@@ -12,6 +12,7 @@ function plannerPage() {
   const data=mistakeReport(state,course,now,reportDays);
   const day=plan.dates[planOffset];
   const goal=course.nodes.find(n=>n.id===p.target);
+  const focus=goal?.subtopics.find(t=>t.id===p.focus);
   const count=day.tasks.filter(t=>t.done).length;
   const dates=plan.dates.map((d,i)=>`<button class="plan-date" data-act="plan-date" data-v="${i}" aria-pressed="${i===planOffset}" aria-label="${planDate(d.day)} · ${d.minutes} minutes">
     <span>${i===0?'Today':planWeek[(d.day+4)%7]}</span><b>${planDate(d.day,{day:'numeric'})}</b>
@@ -24,7 +25,7 @@ function plannerPage() {
       <div class="row"><h2>Next 7 days</h2>${btn('plan-config','Edit plan','SlidersHorizontal','outline compact')}</div>
       <p>${p.minutes} min/day · ${total} min planned · IST</p>
       <div class="plan-dates">${dates}</div>
-      <div class="plan-goal">${icon('Target',21)}<span>${goal?'Working towards <b>'+esc(goal.name)+'</b>':'<b>Balanced study</b> across all three subjects'}</span></div>
+      <div class="plan-goal">${icon('Target',21)}<span>${goal?'Working towards <b>'+esc(goal.name)+'</b>'+(focus?' · '+esc(focus.title)+((state.subtopics?.[exam]||[]).includes(focus.id)?' (checked)':''):''):'<b>Balanced study</b> across all three subjects'}</span></div>
     </section>
     <section class="card day-plan">
       <div class="row"><h2>${planOffset===0?'Today':planDate(day.day,{weekday:'long'})} · ${planDate(day.day,{day:'numeric',month:'short'})}</h2>
@@ -90,8 +91,18 @@ function planSettings() {
     <label>Daily study time<select id="plan-minutes">${options}</select></label>
     <fieldset class="study-days"><legend>Study days</legend>${[1,2,3,4,5,6,0].map(d=>`<label><input type="checkbox" name="study-days" value="${d}" ${p.weekdays.includes(d)?'checked':''}><span>${planWeek[d]}</span></label>`).join('')}</fieldset>
     <label>Target topic<select id="plan-target"><option value="">Balanced study</option>${topics}</select></label>
+    <label id="focus-label">Subtopic<select id="plan-focus"></select></label>
     <p>The plan includes earlier topics that lead to your target. Reviews due today still come first.</p>
     ${btn('plan-save','Save plan','Check','primary wide')}`);
+  const chooseFocus=()=>{
+    const node=courseNow().nodes.find(n=>n.id===$('#plan-target').value);
+    const list=node?.subtopics || [];
+    $('#focus-label').hidden=!list.length;
+    $('#plan-focus').innerHTML='<option value="">Next checklist item</option>'+list.map(t=>
+      '<option value="'+t.id+'" '+(t.id===p.focus?'selected':'')+'>'+esc(t.title)+((state.subtopics?.[exam]||[]).includes(t.id)?' (checked)':'')+'</option>').join('');
+  };
+  $('#plan-target').onchange=chooseFocus;
+  chooseFocus();
 }
 function finishBlock(profile,id,day,t) {
   const settings=(profile.planner ||= {})[id] ||= planDefaults();
@@ -115,7 +126,7 @@ async function plannerAction(a,v) {
   const now=Date.now();
   if (dayOf(now)!==planView.today) {dialog.close();planOffset=0;draw();toast('A new day has started. Your plan is up to date.');return;}
   if (a==='plan-save') {
-    const p={...planView.settings,minutes:Number($('#plan-minutes').value),target:$('#plan-target').value,
+    const p={...planView.settings,minutes:Number($('#plan-minutes').value),target:$('#plan-target').value,focus:$('#plan-focus').value,
       weekdays:[...dialog.querySelectorAll('input[name="study-days"]:checked')].map(el=>+el.value)};
     check(p.weekdays.length, 'Select at least one study day.');
     if(p.day===planView.today && p.completed.length) {

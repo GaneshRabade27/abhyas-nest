@@ -10,7 +10,7 @@ Regenerate this page after a curriculum change with `node tools/coverage.js`.
 
 ## JEE Main
 
-[NTA · Paper 1 (B.E. / B.Tech.) · 2027](https://jeemain.nta.nic.in/document/syllabus-2027/) · Paper 1 for B.E. and B.Tech. · Last checked 2026-12-28
+[NTA · Paper 1 (B.E. / B.Tech.) · 2027](https://jeemain.nta.nic.in/document/syllabus-2027/) · Paper 1 for B.E. and B.Tech. · Last checked 2026-12-29
 
 54 sections · 86 topics · 99 prerequisite links
 
@@ -85,7 +85,7 @@ Regenerate this page after a curriculum change with `node tools/coverage.js`.
 
 ## JEE Advanced
 
-[JEE Advanced · PCM · 2026](https://jeeadv.ac.in/documents/jee-advanced-2026-syllabus.pdf) · Provisional for 2027 · Last checked 2026-12-28
+[JEE Advanced · PCM · 2026](https://jeeadv.ac.in/documents/jee-advanced-2026-syllabus.pdf) · Provisional for 2027 · Last checked 2026-12-29
 
 53 sections · 93 topics · 108 prerequisite links
 
@@ -159,7 +159,7 @@ Regenerate this page after a curriculum change with `node tools/coverage.js`.
 
 ## NEET UG
 
-[NMC / NTA · Undergraduate · 2026](https://neet.nta.nic.in/document/syllabus-for-neet-ug-2026-examination/) · Provisional for 2027 · Last checked 2026-12-28
+[NMC / NTA · Undergraduate · 2026](https://neet.nta.nic.in/document/syllabus-for-neet-ug-2026-examination/) · Provisional for 2027 · Last checked 2026-12-29
 
 50 sections · 97 topics · 120 prerequisite links
 

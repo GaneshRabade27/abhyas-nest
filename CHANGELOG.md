@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.3.0-beta.2 · 29 December 2026
+
+- Compare 734 study labels against three dated exam references and open the relevant PDF pages.
+- Search direct matches, track independent self-checks and choose a planner subtopic.
+- Match exact subtopic names from mocks to unique parents. Keep original scores and checklist totals.
+- Export the exam comparison with `node tools/scope.js` and inspect scope through the existing API.
+
 ## 0.3.0-beta.1 · 29 December 2026
 
 - Compare accuracy over the latest 7 or 30 days with the previous period. Inspect repeat misses, reported reasons, median time and marks missed per topic.

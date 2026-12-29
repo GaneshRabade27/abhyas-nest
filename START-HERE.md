@@ -2,6 +2,10 @@
 
 Extract the release ZIP. Open `dist/index.html` in a current browser. Use the same file location and browser each time. The study map and included practice work offline. Opening an official syllabus link requires an internet connection.
 
+## Check a subtopic
+
+Select **Syllabus → Check syllabus coverage**. Choose the exam first. Search for a label or filter by status, then follow the page link to review the official section. Use **Open subtopic → Set target** for a direct match. Tick a subtopic to record a self-check separately from the parent checklist. Export a backup before switching builds. See the [review guide](docs/SUBTOPICS.md).
+
 ## Find a starting point
 
 1. In **Syllabus**, select your exam. Click the year beneath the title to check the source. For 2027 preparation, the JEE Advanced and NEET UG maps still use 2026 references.

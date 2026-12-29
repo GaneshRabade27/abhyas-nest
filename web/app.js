@@ -141,7 +141,7 @@ function navItem(name, glyph) {
 function header() {
   const tabs = [['Syllabus', 'Network'], ['Dashboard', 'House'], ['Planner','CalendarDays'], ['Mistake book', 'BookMarked'], ['History', 'History']];
   $('#header').innerHTML = `<div class="wrap bar">${logo}<nav>${tabs.map(([t,i]) => navItem(t,i)).join('')}</nav><div class="actions">${btn('import', 'Import mock', 'Upload', 'outline compact')}${ib('settings', 'Settings', 'Data and settings')}</div></div>`;
-  $('#foot').innerHTML = `<div class="wrap row"><span>Abhyas Nest · v0.3.0-beta.1</span><span>${storage ? hasApi ? 'Local SQLite storage' : 'Saved in this browser' : 'Temporary session · Export before closing'}</span>${btn('settings', 'Data & tools', 'Database', 'link')}</div>`;
+  $('#foot').innerHTML = `<div class="wrap row"><span>Abhyas Nest · v0.3.0-beta.2</span><span>${storage ? hasApi ? 'Local SQLite storage' : 'Saved in this browser' : 'Temporary session · Export before closing'}</span>${btn('settings', 'Data & tools', 'Database', 'link')}</div>`;
 }
 function draw() {
   if (session) return renderQuestion();
@@ -391,7 +391,7 @@ function settings() {
  <div class="buttons">${btn('pack', 'Import pack', 'FileUp')}${btn('packex', 'Template', 'FileJson', 'link')}${btn('bank', 'Starter bank', 'Download', 'link')}</div>
  ${state.packs.map(p => `<p>${esc(p.title)} · ${esc(p.creator)} · ${esc(p.license)}</p>`).join('')}
  <input id="jsonfile" type="file" accept=".json,application/json" hidden>
- <hr><h3>Abhyas Nest v0.3.0-beta.1</h3><p>Independent practice material, with selected topics only. Session dates use India time. The starter bank contains original practice questions with English solutions.</p>
+ <hr><h3>Abhyas Nest v0.3.0-beta.2</h3><p>Independent practice material, with selected topics only. Session dates use India time. The starter bank contains original practice questions with English solutions.</p>
  ${btn('reset', 'Clear all data', 'Trash2', 'link danger')}`);
 }
 function pickJSON(type) {
