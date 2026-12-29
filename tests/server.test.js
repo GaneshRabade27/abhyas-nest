@@ -136,3 +136,23 @@ test('saved syllabus progress is isolated and a stale tab cannot overwrite it', 
   assert.equal((await send(route, 'PUT', after, cookie)).status, 400);
   assert.equal((await (await send(route)).json()).state.syllabus, undefined);
 });
+
+test('profile planner validates writes and keeps recommendations private to each local profile',async t=>{
+  const {send}=await open(t);
+  const route='/api/v1/planner/jee';
+  assert.equal((await send(route)).status,401);
+  assert.equal((await send('/api/v1/planner/invalid')).status,404);
+  const initial=await send('/api/v1/state');
+  const cookie=initial.headers.get('set-cookie').split(';')[0];
+  const data=await initial.json();
+  const pref={minutes:17,target:'current',weekdays:[0,1,2,3,4,5,6],day:0,completed:[]};
+  data.state.planner={jee:pref};
+  assert.equal((await send('/api/v1/state','PUT',data,cookie)).status,400);
+  pref.minutes=75;
+  assert.equal((await send('/api/v1/state','PUT',data,cookie)).status,200);
+  const result=await (await send(route,'GET',null,cookie)).json();
+  assert.equal(result.plan.dates[0].minutes,75);
+  assert.equal(result.report.summary.n,0);
+  const other=(await send('/api/v1/state')).headers.get('set-cookie').split(';')[0];
+  assert.equal((await (await send(route,'GET',null,other)).json()).plan.settings.minutes,45);
+});

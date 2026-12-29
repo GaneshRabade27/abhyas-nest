@@ -4,7 +4,15 @@ Abhyas Nest is an open-source syllabus explorer and practice app for JEE Main Pa
 
 [Student guide](START-HERE.md) · [Curriculum index](docs/SYLLABUS.md) · [Local API](docs/API.md) · [Contributing](CONTRIBUTING.md) · [Pilot plan](docs/PILOT.md)
 
-## Try v0.2.0
+## Try v0.3.0-beta.1
+
+This branch previews mistake analysis and a seven-day study planner. The [published v0.2.0 release](https://github.com/GaneshRabade27/abhyas-nest/releases/tag/v0.2.0) remains available. Export a backup before trying the beta.
+
+**Try the planner** — Select **Planner → Edit plan**, choose your study days, daily time and a target topic. Save your preferences. You can open the suggested topic or see how a mock changes the next block. Select **Import mock → Preview example → Save results → See my study plan**. The sample has two wrong answers in Current electricity and one skip in Work, energy and power. Their gaps to a perfect practice score are 10 and 4 respectively. Delete the example in History after exploring it.
+
+[How priorities work](docs/PLANNER.md) · [Study data and HTTP API](docs/API.md)
+
+### Run the app
 
 **From the release ZIP** — Extract the files and open `dist/index.html` in your browser. Assets, fonts, data and logic are included. Use **Data & tools → Export backup** to keep a copy of your progress.
 
@@ -53,7 +61,7 @@ node tools/cli.js validate examples/teacher-pack.json
 node examples/report.js examples/mock.csv jee
 ```
 
-The graph export contains study data only. A developer can render a map, look up prerequisites or integrate a checklist into another app. The mock report runs against a synthetic CSV and omits question labels and notes. See [the API reference](docs/API.md) for validation, grading, study state and HTTP routes.
+The syllabus export contains curriculum data only. The plan export includes personal performance data. Keep it private. A developer can render a map, look up prerequisites or integrate a checklist into another app. The mock report runs against a synthetic CSV and omits question labels and notes. See [the API reference](docs/API.md) for validation, grading, study state and HTTP routes.
 
 ## Privacy and storage
 
@@ -62,7 +70,7 @@ The graph export contains study data only. A developer can render a map, look up
 | Browser, including the offline file | In-page grading and browser storage. Local file persistence varies by browser and file location. |
 | Local server | Local API and SQLite in `var/nest.sqlite`. A cookie identifies the browser profile. |
 
-There is no cloud sync or usage analytics. Clearing browser data can remove progress or the link to a local profile. A backup includes study records and imported packs for all exams. Restoring replaces your current profile. Closing a practice set before submission discards unfinished answers.
+There is no cloud sync or usage analytics. Clearing browser data can remove progress or the link to a local profile. A backup includes planner preferences, block progress, study records and imported packs for all exams. Restoring replaces your current profile. Closing a practice set before submission discards unfinished answers.
 
 Use the local service on a trusted machine. Anyone with access to the profile or database can read its history. The answer key is available by design. Keep the service off the public internet and use synthetic data in bug reports.
 

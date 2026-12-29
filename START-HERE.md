@@ -12,6 +12,14 @@ Extract the release ZIP. Open `dist/index.html` in a current browser. Use the sa
 
 Try **GOC** to find organic chemistry, or switch to **NEET UG** and search for **Hardy**. Search spans all subjects in your chosen exam.
 
+## Make a study plan
+
+1. Open **Planner → Edit plan**. Choose your available days and daily minutes. Leave **Balanced study** selected or choose a topic, such as Current electricity.
+2. Open today’s first block. A review from a practice set starts a retry. For an imported mock, use **View result** and redo the named questions on your own paper.
+3. Tick **Done** after a block of work. When you start a quiz from a plan, submitting it today automatically records the block. Use **Undo** to reopen a block. Scores and checklist progress have their own controls.
+4. The next six dates preview your suggested work. Only today’s blocks can be marked done. Check **Mistake analysis** for repeated topics and the latest question review. Choose a reason on a missed question to make the feedback more specific.
+5. **Export analysis & plan** includes personal results and labels. Keep this file private. Use **Export backup** for recovery.
+
 ## Review a mock
 
 Use **Import mock → Preview example** to try the sample. Selecting **Save results** adds it to your history. To remove it, use **History → View → Delete session**. For your own scores, follow the columns in [mock.csv](examples/mock.csv). Leave out names and student IDs. The import uses a practice score of +4 per correct answer, −1 per wrong answer and zero for a skip. Review your own paper for any question you imported.

@@ -440,6 +440,59 @@ input::file-selector-button{background:var(--pale);padding:6px 12px;color:var(--
  .small-progress div{height:5px;background:#dfe6f2;flex:1;border-radius:5px;overflow:hidden}
  .small-progress i{display:block;background:#109987;height:100%}
 }
+.plan-layout{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(345px,1fr);gap:22px;align-items:start}
+.plan-layout>div,.plan-task .grow{min-width:0}
+.plan-layout .row{flex-wrap:wrap;gap:8px}
+.plan-layout p{line-height:1.5}
+.plan-layout .card+.card{margin-top:20px}
+.plan-dates{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:7px;margin:20px 0}
+.plan-date{display:flex;flex-direction:column;gap:5px;min-width:0;padding:12px 1px;border:1px solid var(--line);border-radius:13px}
+.plan-date b{font-size:1.35rem}
+.plan-date span,.plan-date small{font-size:.84rem;color:#596c8b}
+.plan-date small{font-weight:400}
+.plan-date[aria-pressed=true],.plan-date[aria-pressed=true]:hover{background:var(--blue);color:#fff;border-color:var(--blue);box-shadow:0 3px 7px #294fcc22}
+.plan-date[aria-pressed=true] *{color:white}
+.plan-goal{display:flex;align-items:center;gap:10px;padding:13px;background:#edf7f6;color:#14695f;border-radius:12px;font-size:.92rem}
+.plan-task{display:flex;align-items:flex-start;gap:15px;padding:20px 0 15px;border-top:1px solid var(--line);margin-top:5px}
+.day-plan>p+.plan-task{margin-top:19px}
+.plan-task h3{font-size:1.14rem;margin-top:3px}
+.plan-task small{display:block;color:#43609c;margin-top:7px;overflow-wrap:anywhere}
+.plan-task.finished .stamp{background:#e9f9f1;color:#098967}
+.plan-task.finished h3{color:#47746c}
+.plan-task .plan-meta{color:var(--muted);font-size:.87rem;font-weight:700}
+.plan-links{display:flex;flex-wrap:wrap;align-items:center;gap:18px}
+.plan-links:not(:empty){margin-top:11px}
+.plan-range{display:flex;gap:4px;padding:4px;background:#f2f5fb;margin-top:17px;border-radius:10px}
+.plan-range button{flex:1;border-radius:8px;min-height:34px;font-size:.88rem}
+.plan-range [aria-pressed=true]{background:#fff;color:var(--blue);box-shadow:0 1px 3px #1230501a}
+.plan-metrics{display:flex;gap:10px;justify-content:space-between;margin:20px 0 15px}
+.plan-metrics b{font-size:1.5rem;letter-spacing:-.5px}
+.plan-metrics small{display:block;font-size:.84rem}
+.analysis h3{margin:24px 0 8px}
+.cause{padding:10px 0 5px;font-size:.91rem}
+.cause p,.cause span{font-size:.875rem;color:var(--muted)}
+.cause .progress{height:7px;margin:9px 0}
+.cause .progress i{background:#ef9964}
+.loss-topic,.explain-plan{padding:14px 0;border-top:1px solid var(--line);font-size:.92rem;overflow-wrap:anywhere}
+.loss-topic summary,.explain-plan summary{font-weight:700;cursor:pointer}
+.loss-topic summary b{float:right;color:#a75026}
+.loss-topic button{display:flex;text-align:left;justify-content:flex-start}
+.explain-plan{margin-top:11px;padding-bottom:4px;color:var(--muted)}
+.study-days{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;margin:0;border:none;padding:0;min-width:0}
+.study-days legend{font-weight:700;font-size:.91rem}
+.study-days label{margin:6px 0 0;text-align:center;cursor:pointer;position:relative}
+.study-days input{position:absolute;opacity:0;inset:0;cursor:pointer;margin:0}
+.study-days span{display:block;border:1px solid #ccd5e6;border-radius:9px;font-size:.84rem;padding:10px 0;color:#5b6d86}
+.study-days input:checked+span{background:var(--blue);border-color:var(--blue);color:white}
+.study-days input:focus-visible+span{outline:3px solid #87a4ef;outline-offset:2px}
+.short-nav{display:none}nav{gap:9px}
+@media(max-width:1130px){nav{gap:4px}nav button{padding:0 6px;gap:5px}nav svg{display:none}}
+@media(max-width:935px){.plan-layout{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:680px){nav{gap:4px}nav button{padding:0;font-size:.85rem}.week-plan.card,.day-plan.card,.analysis.card{padding:17px 14px}.plan-dates{gap:4px}.plan-date{border-radius:8px}.plan-date span,.plan-date small{font-size:.78rem}.plan-date b{font-size:1.16rem}.plan-task{gap:11px}.plan-task .stamp{width:36px;height:36px}.plan-task h3{font-size:1.04rem}.plan-task .plan-meta{font-size:.83rem}.week-plan .compact{padding:0 10px}}
+@media(max-width:440px){.short-nav{display:inline}.full-nav{display:none}nav{flex-wrap:nowrap;overflow-x:auto;justify-content:space-between;gap:5px}nav button{white-space:nowrap;flex:none;font-size:.875rem}.plan-task .stamp{display:none}.plan-date small{font-size:.75rem}.plan-date{gap:8px}}
+@media(max-width:365px){nav button{font-size:.78rem}.plan-dates{grid-template-columns:repeat(4,1fr)}.study-days{grid-template-columns:repeat(4,1fr)}}
+
+.cause b,.plan-labels{overflow-wrap:anywhere;min-width:0}
 </style>
 </head>
 <body>
@@ -898,6 +951,211 @@ function syllabusStats(state, course, subject = '') {
   };
 }
 
+
+
+
+const planTips = {
+  concept: 'Explain the rule in your own words, then solve a new example.',
+  calculation: 'Redo the arithmetic on paper. Check signs, powers of ten and units.',
+  misread: 'Underline what the question asks and circle any exception or negative.',
+  'time pressure': 'Retry once without a clock. Then time a similar question.',
+  guess: 'Justify each eliminated option before committing to an answer.',
+  other: 'Write one change you will make on the next attempt.',
+  unlabelled: 'Open the result and tag the reason for the miss.'
+};
+function planKey(r) {
+  return r.subject + '|' + r.topic.trim().toLowerCase();
+}
+function planReasons(items) {
+  const tags = new Map();
+  for (const r of items) {
+    if (r.status === 'correct') continue;
+    const name = r.reason?.trim() || 'Unlabelled';
+    const key = name.toLowerCase();
+    if (!tags.has(key)) tags.set(key, {name, count:0, gap:0, tip: Object.hasOwn(planTips, key) ? planTips[key] : planTips.other});
+    const tag = tags.get(key);
+    tag.count++;
+    tag.gap += r.status === 'wrong' ? 5 : 4;
+  }
+  return [...tags.values()].sort((a,b) => b.gap - a.gap || b.count - a.count || a.name.localeCompare(b.name));
+}
+function courseMatch(course, item) {
+  const nodes = course.nodes.filter(n => n.subject === item.subject);
+  const q = item.topic.trim().toLowerCase();
+  // An exact concept is safer than an arbitrary match within a broad unit.
+  for (const field of ['name', 'practice', 'unitName']) {
+    const matches = nodes.filter(n => n[field].toLowerCase() === q);
+    if (matches.length) return matches.length === 1 ? matches[0] : null;
+  }
+  return null;
+}
+function medianSeconds(items) {
+  const times = items.map(x => x.seconds).filter(x => x > 0).sort((a,b) => a-b);
+  const m = Math.floor(times.length / 2);
+  return times.length ? Math.round((times[m] + times[Math.floor((times.length-1)/2)]) / 2) : null;
+}
+function mistakeReport(state, course, now, days = 30) {
+  check([7,30].includes(days) && Number.isSafeInteger(now), 'Choose a 7 or 30 day window and a timestamp.');
+  const today = dayOf(now);
+  const current = [], previous = [], groups = new Map();
+  const sessions = state.history.filter(s => s.exam === course.exam && s.at <= now);
+  for (const s of sessions) {
+    const age = today - dayOf(s.at);
+    if (age >= days * 2) continue;
+    if (age >= days) { previous.push(...s.items); continue; }
+    for (const item of s.items) {
+      current.push(item);
+      const key = planKey(item);
+      if (!groups.has(key)) groups.set(key, {items:[], missed:new Set(), latest:null});
+      const group = groups.get(key);
+      group.items.push(item);
+      if (item.status !== 'correct') {
+        group.missed.add(s.uid);
+        if (!group.latest || s.at >= group.latest.at) group.latest = {uid:s.uid, at:s.at};
+      }
+    }
+  }
+  const earlier = summarize(previous);
+  const summary = summarize(current);
+  const topics = byTopic(current).filter(t => t.gap).map(t => {
+    const group = groups.get(planKey(t));
+    const node = courseMatch(course,t);
+    const path = node ? studyPath(course,node.id).slice(0,-1) : [];
+    const first = path.find(n => !topicStatus(state,course,n).complete);
+    const missed = group.items.filter(x => x.status !== 'correct');
+    return {...t, missedSessions:group.missed.size, lastMiss:group.latest,
+      medianSeconds: medianSeconds(missed), reasons:planReasons(missed),
+      nodeId:node?.id ?? null, firstStep:first?.id ?? null};
+  });
+  return {
+    exam:course.exam, days, today, summary, previous:earlier,
+    accuracyChange:summary.accuracy === null || earlier.accuracy === null ? null : summary.accuracy - earlier.accuracy,
+    reasons:planReasons(current), topics, repeated:topics.filter(t => t.missedSessions >= 2).length,
+    bySubject:course.subjects.map(subject => ({subject,...summarize(current.filter(r=>r.subject===subject))}))
+  };
+}
+function planDefaults() {
+  return { minutes:45, weekdays:[1,2,3,4,5,6,0], target:'', completed:[], day:0 };
+}
+function validatePlanner(state, courses) {
+  if (state.planner === undefined) return;
+  const obj = v => v && typeof v === 'object' && !Array.isArray(v);
+  check(obj(state.planner), 'Invalid planner data.');
+  for (const [exam,p] of Object.entries(state.planner)) {
+    check(Object.hasOwn(courses,exam) && obj(p), 'Unknown planner exam.');
+    const c = courses[exam];
+    check(Number.isInteger(p.minutes) && p.minutes >= 15 && p.minutes <= 180 && p.minutes % 15 === 0, 'Choose 15 to 180 minutes in 15-minute blocks.');
+    check(Array.isArray(p.weekdays) && p.weekdays.length && new Set(p.weekdays).size === p.weekdays.length &&
+      p.weekdays.every(d=>Number.isInteger(d) && d>=0 && d<7), 'Select at least one study day.');
+    check(p.target === '' || c.nodes.some(n => n.id === p.target), 'Choose a topic in this exam.');
+    check(Number.isInteger(p.day) && p.day >= 0 && p.day <= 100000000 && Array.isArray(p.completed) && p.completed.length <= 12, 'Invalid plan progress.');
+    const keys = new Set();
+    for (const row of p.completed) {
+      check(obj(row) && (!Object.hasOwn(row,'covered') || (Array.isArray(row.covered) && row.covered.length<=5 &&
+        row.covered.every(k=>typeof k==='string' && /^review:[a-z0-9-]{1,64}:[0-9]{1,3}$/.test(k)))) && c.subjects.includes(row.subject) && typeof row.topic === 'string' && row.topic.trim() && row.topic.length<=100 &&
+        typeof row.key === 'string' && /^[a-z0-9:._-]{1,110}$/.test(row.key) && !keys.has(row.key), 'Invalid or duplicate study block.');
+      keys.add(row.key);
+    }
+  }
+}
+// Future days are projections. They do not grant credit for a review or a skill.
+function weeklyPlan(state, course, now) {
+  const exam = course.exam;
+  if (state.planner !== undefined) {
+    check(state.planner && typeof state.planner === 'object' && !Array.isArray(state.planner), 'Invalid planner data.');
+    if (Object.hasOwn(state.planner, exam)) validatePlanner({planner:{[exam]:state.planner[exam]}},{[exam]:course});
+  }
+  const p = state.planner?.[exam] || planDefaults();
+  const today = dayOf(now);
+  const completed = p.day === today ? p.completed : [];
+  const used = new Set(completed.flatMap(t=>[t.key,...(t.covered||[])]));
+  const report = mistakeReport(state,course,now,30);
+  const history = state.history.filter(s => s.at <= now && s.exam === exam);
+  const queue = reviewQueue(history,exam,now);
+  const limit = p.minutes / 15;
+  const candidates = [];
+  const added = new Set();
+  const nodes = new Map(course.nodes.map(n=>[n.id,n]));
+  function study(n, why) {
+    if (added.has(n.id)) return;
+    const status = topicStatus(state,course,n);
+    if (status.complete) return;
+    added.add(n.id);
+    const skill = n.skills.find(s=>!status.selected.includes(s));
+    candidates.push({key:'learn:'+n.id, kind:'learn', subject:n.subject, topic:n.name, nodeId:n.id, why, step:skill});
+  }
+  if (p.target) {
+    const goal = nodes.get(p.target);
+    for (const n of studyPath(course,p.target)) study(n,n.id===goal.id?'Your chosen topic':'Foundation for '+goal.name);
+  }
+  const ranked = [...report.topics].sort((a,b)=>
+    b.gap + 3*(b.missedSessions-1) - a.gap - 3*(a.missedSessions-1));
+  for (const t of ranked.slice(0,3)) {
+    if (!t.nodeId) continue;
+    if (t.firstStep) study(nodes.get(t.firstStep),'Foundation for '+t.topic);
+    const n = nodes.get(t.nodeId);
+    const why = t.gap+' marks missed in '+t.missedSessions+(t.missedSessions===1?' session':' sessions');
+    candidates.push({key:'reflect:'+n.id, kind:'reflect', subject:n.subject, topic:n.name,
+      nodeId:n.id, why, step:t.reasons[0].tip, uid:t.lastMiss.uid});
+  }
+  const groups = course.subjects.map(subject => course.order.map(id=>nodes.get(id))
+    .filter(n=>n.subject===subject && !topicStatus(state,course,n).complete));
+  // Pick the first available concept per subject while respecting prerequisite order.
+  const scheduled = new Set([...added, ...course.nodes.filter(n=>topicStatus(state,course,n).complete).map(n=>n.id)]);
+  for (let round=0;round<course.nodes.length;round++) {
+    let progress=false;
+    for (const group of groups) {
+      const eligible = group.filter(n=> !scheduled.has(n.id) && n.requires.every(id=>scheduled.has(id)));
+      const started = eligible.find(n=>topicStatus(state,course,n).done);
+      const n = started || eligible[0];
+      if (!n) continue;
+      progress=true;
+      scheduled.add(n.id);
+      study(n, started?'Continue your checklist':n.requires.length?'Next in the study order':'Start with a foundation');
+    }
+    if (!progress) break;
+  }
+  let cursor=0;
+  const scheduledReviews = new Set();
+  const dates=[];
+  for (let offset=0;offset<7;offset++) {
+    const day = today+offset;
+    const active = p.weekdays.includes((day+4)%7);
+    const tasks = offset===0 ? completed.map(t=>({...t,kind:'done',done:true})) : [];
+    const budget = active ? limit : 0;
+    if (tasks.length < budget) {
+      const batches = new Map();
+      for (const r of queue) {
+        const key = 'review:'+r.uid+':'+r.i;
+        if (r.due>day || scheduledReviews.has(key) || used.has(key)) continue;
+        const group = planKey(r)+'|'+(r.id?'quiz':r.uid);
+        let batch=batches.get(group);
+        if (!batch || batch.refs.length===5) {
+          if (tasks.length>=budget) continue;
+          batch={key, kind:r.id?'retry':'mock', topic:r.topic, subject:r.subject, uid:r.uid, refs:[],
+            nodeId:courseMatch(course,r)?.id || null, why:r.due<today?'Overdue review':r.stage?'Spaced review':'Unresolved mistake',
+            step:r.id?'Retry these questions without looking at the solutions.':'Redo the marked questions on your own paper.'};
+          batches.set(group,batch);
+          tasks.push(batch);
+        }
+        batch.refs.push({uid:r.uid,i:r.i,id:r.id,label:r.label || ''});
+        scheduledReviews.add(key);
+      }
+    }
+    while (tasks.length<budget && cursor<candidates.length) {
+      const next=candidates[cursor++];
+      if (!used.has(next.key)) { tasks.push(next); used.add(next.key); }
+    }
+    if (tasks.length<budget) {
+      const subject=course.subjects[offset%course.subjects.length];
+      const key='mixed:'+day;
+      if (!used.has(key)) tasks.push({key,kind:'mixed',topic:'Mixed practice',subject,why:'Consolidate completed topics',step:'Try a short set, then review every miss.'});
+    }
+    dates.push({day,active,tasks,minutes:15*tasks.length});
+  }
+  return {exam,today,settings:p,dates,remainingReviews:queue.filter(r=>!used.has('review:'+r.uid+':'+r.i)).length-scheduledReviews.size};
+}
+
 // Data and actions are shared by the standalone file and the local API client.
 const courses = buildCourses(CONFIG.syllabus);
 let mapFocus = 'current',
@@ -1164,6 +1422,155 @@ async function mapAction(action, v) {
   });
 }
 
+let planOffset = 0;
+let reportDays = 30;
+let planView;
+const planDate = (day,options) => fmt(day*86400000, options);
+const planWeek = ['Sun','Mon','Tue','Wed','Thu','Fri','Sat'];
+
+function plannerPage() {
+  const course = courseNow();
+  const now = Date.now();
+  const plan = planView = weeklyPlan(state,course,now);
+  const p=plan.settings;
+  const data=mistakeReport(state,course,now,reportDays);
+  const day=plan.dates[planOffset];
+  const goal=course.nodes.find(n=>n.id===p.target);
+  const count=day.tasks.filter(t=>t.done).length;
+  const dates=plan.dates.map((d,i)=>`<button class="plan-date" data-act="plan-date" data-v="${i}" aria-pressed="${i===planOffset}" aria-label="${planDate(d.day)} · ${d.minutes} minutes">
+    <span>${i===0?'Today':planWeek[(d.day+4)%7]}</span><b>${planDate(d.day,{day:'numeric'})}</b>
+    <small>${d.active?d.minutes+'m':'Off'}</small></button>`).join('');
+  const first = plan.dates.findIndex(d=>d.active && d.day>day.day);
+  const nextDay = first===-1 ? plan.dates.findIndex(d=>d.active) : first;
+  const total = plan.dates.reduce((n,d)=>n+d.minutes,0);
+  return `<div class="plan-layout"><div>
+    <section class="card week-plan">
+      <div class="row"><h2>Next 7 days</h2>${btn('plan-config','Edit plan','SlidersHorizontal','outline compact')}</div>
+      <p>${p.minutes} min/day · ${total} min planned · IST</p>
+      <div class="plan-dates">${dates}</div>
+      <div class="plan-goal">${icon('Target',21)}<span>${goal?'Working towards <b>'+esc(goal.name)+'</b>':'<b>Balanced study</b> across all three subjects'}</span></div>
+    </section>
+    <section class="card day-plan">
+      <div class="row"><h2>${planOffset===0?'Today':planDate(day.day,{weekday:'long'})} · ${planDate(day.day,{day:'numeric',month:'short'})}</h2>
+        <span class="count">${planOffset===0?count+' / '+day.tasks.length+' done':day.minutes+' min'}</span></div>
+      <p>${planOffset===0?'Tick a block after you study. The plan adjusts as you work.':'Preview only. Your results can change this day’s plan.'}</p>
+      ${day.tasks.length?day.tasks.map(planCard).join(''):empty('Rest day','Your review queue will carry over to your next study day.','CalendarCheck')+btn('plan-date','View study day','','link wide',nextDay)}
+      ${plan.remainingReviews?'<p>'+plural(plan.remainingReviews,'review')+' outside this plan. Open the mistake book for the full queue.</p>':''}
+      <details class="explain-plan"><summary>How this plan works</summary><p>Each block is a 15-minute suggestion. Due questions come first, then your chosen topic and its foundations, recent mistakes and syllabus work. The plan uses the last 30 days for weak topics. It gives extra priority to misses across separate sessions.</p><p>Finishing a block records study time for today. Keep the syllabus checklist up to date separately. Quiz retries are graded on submission. Use Mark revised in the mistake book after redoing questions from an imported mock.</p></details>
+    </section>
+    </div><div id="analysis">${insightsPanel(data,course)}</div></div>`;
+}
+function planCard(t,i) {
+  const tag={retry:'Retry',mock:'Mock review',learn:'Study',reflect:'Correct',mixed:'Practice',done:'Completed'}[t.kind];
+  const action = t.kind==='retry'||t.kind==='mixed'
+    ? btn('plan-start',t.kind==='mixed'?'Start practice':'Retry '+plural(t.refs.length,'question'),'Play','soft',i)
+    : t.kind==='mock'||t.kind==='reflect'
+      ? btn('results','View result','BookOpenText','soft',t.uid)
+      : btn('map-node','Open topic','BookOpen','soft',t.nodeId);
+  const mock=t.kind==='mock'?'<p class="plan-labels">'+esc(t.refs.map(r=>r.label).join(', '))+'</p>':'';
+  const toggle=planOffset?'':btn('plan-tick',t.done?'Undo':'Done',t.done?'RotateCcw':'Check','link',i,'aria-label="'+esc((t.done?'Undo ':'Mark done ')+t.topic)+'"');
+  return `<article class="plan-task ${t.done?'finished':''}">
+    ${stamp(t.subject)}
+    <div class="grow"><div class="plan-meta">${t.subject} · ${tag} · 15 min</div><h3>${esc(t.topic)}</h3>
+      ${t.done?'':`<p>${esc(t.step)}</p>${mock}<small>${esc(t.why)}</small>`}
+      <div class="plan-links">${t.done||planOffset?'':action}${toggle}</div>
+    </div>
+    </article>`;
+}
+function insightsPanel(report,course) {
+  const s=report.summary;
+  const trend=report.accuracyChange;
+  const title=`<div class="row"><h2>Mistake analysis</h2>${icon('ChartNoAxesColumn',22)}</div>
+   <div class="plan-range">${[7,30].map(n=>btn('plan-window',n+' days','','',n,'aria-pressed="'+(reportDays===n)+'"')).join('')}</div>`;
+  if(!s.n) return `<section class="card analysis">${title}${empty('Find your patterns','Complete a set or save a mock result to see repeated mistakes and the topics costing you marks.','ChartSpline')}
+    ${btn('start','Try a mixed set','Play','primary wide')+btn('import','Import mock results','Upload','link wide')}</section>`;
+  const advice=report.reasons.map(r=>`<div class="cause"><div class="row"><b>${esc(r.name)}</b><span>${r.count+(r.count===1?' miss':' misses')} · ${r.gap} marks</span></div>
+    <div class="progress"><i style="width:${100*r.gap/s.gap}%"></i></div><p>${esc(r.tip)}</p></div>`).join('');
+  const topics=report.topics.map((t,i)=>{
+    const next=course.nodes.find(n=>n.id===t.firstStep);
+    return `<details class="loss-topic" ${i===0?'open':''}><summary>${esc(t.topic)} <b>${t.gap} marks</b></summary>
+      <p>${t.subject} · ${t.wrong} wrong · ${t.skipped} skipped</p>
+      <p>Missed in ${plural(t.missedSessions,'session')}. ${t.medianSeconds===null?'No times recorded for misses.':'Median time per timed miss was '+time(t.medianSeconds)+'.'}</p>
+      <p>${t.reasons.map(r=>esc(r.name)+' × '+r.count).join(' · ')}</p>
+      ${next?btn('map-node','Learn first · '+next.name,'Network','link',next.id):t.nodeId?btn('map-node','View study topic','Network','link',t.nodeId):''}
+      ${btn('results','Open latest miss','History','link',t.lastMiss.uid)}
+    </details>`;
+  }).join('');
+  return `<section class="card analysis">${title}
+    <div class="plan-metrics"><div><b>${percent(s.accuracy)}</b><small>Accuracy</small></div><div><b>${s.gap}</b><small>Marks missed</small></div><div><b>${report.repeated}</b><small>Repeat topics</small></div></div>
+    <p>${s.correct} correct · ${s.wrong} wrong · ${s.skipped} skipped</p>
+    <p>${trend===null?'A comparison needs attempts in both periods.':(trend>0?'+':'')+trend+' percentage points vs the previous '+reportDays+' days.'}</p>
+    ${s.gap?`<h3>Why marks were missed</h3>${advice} <h3>Review by topic</h3>${topics}`:'<p>Every recorded answer was correct in this period.</p>'}
+    <details class="explain-plan"><summary>Scoring and subject breakdown</summary><p>Each wrong answer costs 5 marks against a perfect score. A skip costs 4. Accuracy excludes skips. Repeat topics have misses in two or more sessions. Untagged misses stay unlabelled.</p>
+    ${report.bySubject.map(x=>`<p>${x.subject} · ${x.n?percent(x.accuracy)+' accuracy · '+x.gap+' marks missed':'No attempts'}</p>`).join('')}</details>
+    ${btn('plan-export','Export analysis & plan','Download','link wide')}
+  </section>`;
+}
+function planSettings() {
+  const p=planView.settings;
+  const options=Array.from({length:12},(_,i)=>15*(i+1)).map(t=>`<option value="${t}" ${p.minutes===t?'selected':''}>${t} minutes</option>`).join('');
+  const topics=courseNow().subjects.map(subject=>`<optgroup label="${subject}">${courseNow().nodes.filter(n=>n.subject===subject).map(n=>`<option value="${n.id}" ${n.id===p.target?'selected':''}>${esc(n.name)}</option>`).join('')}</optgroup>`).join('');
+  modal('Edit study plan',`<p>Choose a realistic routine for ${tracks[exam]}. Settings are saved separately for each exam.</p>
+    <label>Daily study time<select id="plan-minutes">${options}</select></label>
+    <fieldset class="study-days"><legend>Study days</legend>${[1,2,3,4,5,6,0].map(d=>`<label><input type="checkbox" name="study-days" value="${d}" ${p.weekdays.includes(d)?'checked':''}><span>${planWeek[d]}</span></label>`).join('')}</fieldset>
+    <label>Target topic<select id="plan-target"><option value="">Balanced study</option>${topics}</select></label>
+    <p>The plan includes earlier topics that lead to your target. Reviews due today still come first.</p>
+    ${btn('plan-save','Save plan','Check','primary wide')}`);
+}
+function finishBlock(profile,id,day,t) {
+  const settings=(profile.planner ||= {})[id] ||= planDefaults();
+  if(settings.day!==day) { settings.day=day; settings.completed=[]; }
+  if (settings.completed.some(x=>x.key===t.key) || settings.completed.length>=12) return;
+  settings.completed.push({key:t.key, topic:t.topic, subject:t.subject, covered:(t.refs||[]).map(r=>'review:'+r.uid+':'+r.i)});
+}
+async function plannerAction(a,v) {
+  if (a==='plan-report') {
+    navigate('Planner');
+    $('#analysis').scrollIntoView({block:'start'});
+    return;
+  }
+  if (a==='plan-config') return planSettings();
+  if (a==='plan-date') {planOffset=+v;draw();return;}
+  if (a==='plan-window') {
+    reportDays=+v;
+    $('#analysis').innerHTML=insightsPanel(mistakeReport(state,courseNow(),Date.now(),reportDays),courseNow());
+    return;
+  }
+  const now=Date.now();
+  if (dayOf(now)!==planView.today) {dialog.close();planOffset=0;draw();toast('A new day has started. Your plan is up to date.');return;}
+  if (a==='plan-save') {
+    const p={...planView.settings,minutes:Number($('#plan-minutes').value),target:$('#plan-target').value,
+      weekdays:[...dialog.querySelectorAll('input[name="study-days"]:checked')].map(el=>+el.value)};
+    check(p.weekdays.length, 'Select at least one study day.');
+    if(p.day===planView.today && p.completed.length) {
+      check(p.minutes>=15*p.completed.length,'Choose at least the time already completed today or undo the extra blocks first.');
+      check(p.weekdays.includes((p.day+4)%7),'Today already has completed blocks. Keep today selected or undo them first.');
+    }
+    await change(s=>{(s.planner ||= {})[exam]=p;});
+    dialog.close();
+    planOffset=0;
+    draw();
+    return;
+  }
+  if (a==='plan-export') return download('study-plan-'+exam+'.json',JSON.stringify({plan:planView,report:mistakeReport(state,courseNow(),now,reportDays)},null,2));
+  const t=planView.dates[0].tasks[+v];
+  check(!planOffset && t,'Select today’s plan.');
+  if (a==='plan-start') {
+    const qs=t.kind==='retry'?t.refs.map(r=>findQ(r.id)):selectSet(bank,exam,state.history,now,5,t.subject);
+    start(qs,t.topic+' · Plan');
+    session.block=t; session.planDay=planView.today;
+  } else if (a==='plan-tick') {
+    await change(s=>{
+      if(t.done) {
+        const p=s.planner[exam];
+        p.completed=p.completed.filter(x=>x.key!==t.key);
+      } else finishBlock(s,exam,planView.today,t);
+    });
+    draw();
+    toast(t.done?'Block reopened.':'Study block complete. Your grades and checklists are unchanged.');
+  }
+}
+
 // The build embeds the same public engine in the private and portable editions.
 const $ = s => document.querySelector(s),
   main = $('#app'),
@@ -1252,6 +1659,7 @@ async function api(path, obj, method = 'POST') {
 }
 async function commit(next) {
   validateProgress(next, courses);
+  validatePlanner(next, courses);
   const updated = validateState(next, base);
   check(new Blob([JSON.stringify(next)]).size <= 3800000, 'Profile is full. Export a backup and remove older sessions.');
   if (hasApi) revision = (await api('state', {
@@ -1290,24 +1698,31 @@ function modal(title, body) {
   dialog.scrollTop = 0;
 }
 function navigate(p) {
+  if(p === 'Planner' && page !== p) planOffset=0;
   page = p;
   query = '';
   filter = 'All';
   draw();
   window.scrollTo(0, 0);
 }
+function navItem(name, glyph) {
+  const short = {'Dashboard':'Home', 'Mistake book':'Mistakes'}[name];
+  const selected = page === name || (name === 'History' && page === 'Results');
+  const label = short ? `<span class="full-nav">${name}</span><span class="short-nav">${short}</span>` : name;
+  return `<button type="button" class="${selected ? 'active' : ''}" data-act="nav" data-v="${name}" aria-label="${name}" ${selected ? 'aria-current="page"' : ''}>${icon(glyph)}${label}</button>`;
+}
 function header() {
-  const tabs = [['Syllabus', 'Network'], ['Dashboard', 'House'], ['Mistake book', 'BookMarked'], ['History', 'History']];
-  $('#header').innerHTML = `<div class="wrap bar">${logo}<nav>${tabs.map(([t, i]) => btn('nav', t, i, page === t || t === 'History' && page === 'Results' ? 'active' : '', t)).join('')}</nav><div class="actions">${btn('import', 'Import mock', 'Upload', 'outline compact')}${ib('settings', 'Settings', 'Data and settings')}</div></div>`;
-  $('#foot').innerHTML = `<div class="wrap row"><span>Abhyas Nest · v0.2.0</span><span>${storage ? hasApi ? 'Local SQLite storage' : 'Saved in this browser' : 'Temporary session · Export before closing'}</span>${btn('settings', 'Data & tools', 'Database', 'link')}</div>`;
+  const tabs = [['Syllabus', 'Network'], ['Dashboard', 'House'], ['Planner','CalendarDays'], ['Mistake book', 'BookMarked'], ['History', 'History']];
+  $('#header').innerHTML = `<div class="wrap bar">${logo}<nav>${tabs.map(([t,i]) => navItem(t,i)).join('')}</nav><div class="actions">${btn('import', 'Import mock', 'Upload', 'outline compact')}${ib('settings', 'Settings', 'Data and settings')}</div></div>`;
+  $('#foot').innerHTML = `<div class="wrap row"><span>Abhyas Nest · v0.3.0-beta.1</span><span>${storage ? hasApi ? 'Local SQLite storage' : 'Saved in this browser' : 'Temporary session · Export before closing'}</span>${btn('settings', 'Data & tools', 'Database', 'link')}</div>`;
 }
 function draw() {
   if (session) return renderQuestion();
   header();
   if (page === 'Syllabus') return renderMap();
   graphResize?.disconnect();
-  const head = `<div class="row top"><h1>${page === 'Dashboard' ? 'Study dashboard' : page}</h1><div class="switch" role="group" aria-label="Exam">${Object.entries(tracks).map(([k, n]) => btn('exam', n, '', exam === k ? 'on' : '', k, 'aria-pressed="' + (exam === k) + '"')).join('')}</div></div>`;
-  main.innerHTML = head + (exam === 'advanced' ? '<p class="formatnote">Foundation practice only. The +4 / −1 model is a study aid. JEE Advanced paper formats and scoring vary.</p>' : '') + (page === 'Dashboard' ? home() : page === 'History' ? historyPage() : page === 'Results' ? results() : book());
+  const head = `<div class="row top"><h1>${page === 'Dashboard' ? 'Study dashboard' : page === 'Planner' ? 'Study planner' : page}</h1><div class="switch" role="group" aria-label="Exam">${Object.entries(tracks).map(([k, n]) => btn('exam', n, '', exam === k ? 'on' : '', k, 'aria-pressed="' + (exam === k) + '"')).join('')}</div></div>`;
+  main.innerHTML = head + (exam === 'advanced' ? '<p class="formatnote">Foundation practice only. The +4 / −1 model is a study aid. JEE Advanced paper formats and scoring vary.</p>' : '') + (page === 'Dashboard' ? home() : page === 'Planner' ? plannerPage() : page === 'History' ? historyPage() : page === 'Results' ? results() : book());
   if (page === 'Dashboard') showTopics();
 }
 function home() {
@@ -1449,7 +1864,10 @@ async function saveSession(name, kind, items) {
     at: Date.now(),
     uid: Date.now().toString(36) + '-' + Math.random().toString(36).slice(2)
   };
-  await change(x => x.history.push(s));
+  await change(x => {
+    x.history.push(s);
+    if (session?.block && session.planDay === dayOf(s.at)) finishBlock(x,exam,session.planDay,session.block);
+  });
   selected = s.uid;
   session = null;
   imported = null;
@@ -1486,6 +1904,7 @@ function results() {
  <aside><section class="card"><h2>${top ? 'Revise first' : 'Session complete'}</h2>${top ? `<div class="priority">${stamp(top.subject)}<div><h3>${esc(top.topic)}</h3><p>${top.wrong} wrong · ${top.skipped} skipped</p></div></div>
  ${ix >= 0 ? btn('topic', 'Practise this topic', 'Repeat2', 'primary wide', ix) : btn('nav', 'Open mistake book', 'BookMarked', 'outline wide', 'Mistake book')}` : '<p>Every answer was correct. Try a different mix next.</p>'}
  ${top ? mapLink(top) : ''}
+ ${btn('nav', 'See my study plan', 'CalendarDays', 'soft wide', 'Planner')}
  <h3 class="gap">Marks short of full score</h3>${rows.map(t => `<div class="row loss"><span>${esc(t.topic)}</span><b>${t.gap}</b></div>`).join('')}<p>5 per wrong answer and 4 per skip. This is the gap to a perfect score, not a prediction.</p>
  <div class="row gap">${btn('nav', 'All sessions', 'History', 'link', 'History')}${ib('delete', 'Trash2', 'Delete session', s.uid)}</div></section></aside></div>`;
 }
@@ -1493,6 +1912,7 @@ function book() {
   const q = queue(),
     n = Math.min(250, due().filter(r => r.id).length);
   return `<section class="card"><div class="row"><h2>Revision queue</h2>${n ? btn('retry', 'Retry due (' + n + ')', 'Repeat2', 'primary') : ''}</div>
+ ${btn('plan-report','Analyse my mistakes','ChartNoAxesColumn','soft wide')}
  <p>After a correct retry, review after 1, 3 and 7 days. A miss starts the cycle again. Review imported mistakes with your own paper.</p>
  ${q.map((r, i) => `<div class="topic book">${stamp(r.subject)}<div class="grow"><h3>${esc(r.topic)} <span class="count">${r.inDays > 0 ? 'In ' + plural(r.inDays, 'day') : 'Due now'}</span></h3><p>${esc(r.id ? findQ(r.id).prompt : r.label + ' · ' + hist().find(s => s.uid === r.uid).name)}</p><p>${esc(r.reason || r.status)} · ${r.id ? r.stage ? 'Review ' + r.stage + ' of 3' : 'Awaiting correct retry' : 'Imported mock'}</p></div><div class="bookbtn">${btn('results', 'Review', '', 'link', r.uid)}${r.id ? btn('one', 'Retry', '', 'soft', r.id) : btn('resolve', 'Mark revised', 'Check', 'soft', i)}</div></div>`).join('') || empty('No pending mistakes', 'Wrong and skipped questions from practice or imported mocks will appear here.')}
  ${!q.length ? btn('start', 'Start practice', 'Play', 'primary center') : ''}</section>`;
@@ -1538,13 +1958,13 @@ async function analyze() {
   });
 }
 function settings() {
-  modal('Data & tools', `<p>${!storage ? 'Storage is unavailable. Export before closing.' : hasApi ? 'Your local Node server stores this browser profile in SQLite.' : 'Progress stays in this browser. Clearing site data removes it.'} Backups include syllabus progress, all three exams, custom packs and practice history.</p>
+  modal('Data & tools', `<p>${!storage ? 'Storage is unavailable. Export before closing.' : hasApi ? 'Your local Node server stores this browser profile in SQLite.' : 'Progress stays in this browser. Clearing site data removes it.'} Backups include planner settings, syllabus progress, all three exams, custom packs and practice history.</p>
  <div class="buttons">${btn('export', 'Export backup', 'Download')}${btn('restore', 'Restore backup', 'Upload')}</div>
  <hr><h3>Question packs</h3><p>${bank.length} questions installed · ${pool().length} available for ${tracks[exam]}. Download the JSON template to make your own set.</p>
  <div class="buttons">${btn('pack', 'Import pack', 'FileUp')}${btn('packex', 'Template', 'FileJson', 'link')}${btn('bank', 'Starter bank', 'Download', 'link')}</div>
  ${state.packs.map(p => `<p>${esc(p.title)} · ${esc(p.creator)} · ${esc(p.license)}</p>`).join('')}
  <input id="jsonfile" type="file" accept=".json,application/json" hidden>
- <hr><h3>Abhyas Nest v0.2.0</h3><p>Independent practice material, with selected topics only. Session dates use India time. The starter bank contains original practice questions with English solutions.</p>
+ <hr><h3>Abhyas Nest v0.3.0-beta.1</h3><p>Independent practice material, with selected topics only. Session dates use India time. The starter bank contains original practice questions with English solutions.</p>
  ${btn('reset', 'Clear all data', 'Trash2', 'link danger')}`);
 }
 function pickJSON(type) {
@@ -1565,7 +1985,8 @@ function pickJSON(type) {
       } else {
         validateState(value, base);
         validateProgress(value, courses);
-        modal('Restore this backup?', `<p>This replaces your syllabus progress and all three exam histories with the backup, including the ${plural(value.history.length, 'session')} and ${plural(value.packs.length, 'pack')} in your backup.</p>${btn('replace', 'Replace current data', 'Database', 'primary wide')}`);
+        validatePlanner(value, courses);
+        modal('Restore this backup?', `<p>This replaces your planner settings, syllabus progress and all three exam histories with the backup, including the ${plural(value.history.length, 'session')} and ${plural(value.packs.length, 'pack')} in your backup.</p>${btn('replace', 'Replace current data', 'Database', 'primary wide')}`);
         $('#modal').restoreData = value;
       }
     } catch (err) {
@@ -1575,12 +1996,14 @@ function pickJSON(type) {
   input.click();
 }
 async function act(a, v) {
+  if (a.startsWith('plan-')) return plannerAction(a,v);
   if (a.startsWith('map-')) return mapAction(a, v);
   switch (a) {
     case 'nav':
       navigate(v);
       break;
     case 'exam':
+      planOffset=0;
       exam = v;
       resetMap();
       try {
@@ -1723,12 +2146,16 @@ async function act(a, v) {
       modal('Delete this session?', `<p>This will remove this result and recalculate the revision queue. You can export a backup first.</p><div class="buttons">${btn('export', 'Export backup', 'Download')}${btn('remove', 'Delete session', 'Trash2', 'outline danger', v)}</div>`);
       break;
     case 'remove':
-      await change(s => s.history = s.history.filter(h => h.uid !== v));
+      await change(s => {
+        s.history = s.history.filter(h => h.uid !== v);
+        const p = s.planner?.[exam];
+        if (p) p.completed = p.completed.filter(t => !t.key.startsWith('review:' + v + ':') && !t.covered?.some(key => key.startsWith('review:' + v + ':')));
+      });
       dialog.close();
       navigate('History');
       break;
     case 'reset':
-      modal('Clear all data?', `<p>This erases syllabus progress, history and imported packs for all three exams. Export a backup first if you need your records.</p><div class="buttons">${btn('export', 'Export backup', 'Download')}${btn('erase', 'Erase all data', 'Trash2', 'outline danger')}</div>`);
+      modal('Clear all data?', `<p>This erases planner settings, syllabus progress, history and imported packs for all three exams. Export a backup first if you need your records.</p><div class="buttons">${btn('export', 'Export backup', 'Download')}${btn('erase', 'Erase all data', 'Trash2', 'outline danger')}</div>`);
       break;
     case 'erase':
     case 'replace':
@@ -1793,6 +2220,7 @@ async function init() {
     }
     if (saved) {
       validateProgress(saved.state, courses);
+      validatePlanner(saved.state, courses);
       bank = validateState(saved.state, base);
       state = saved.state;
       revision = saved.revision;

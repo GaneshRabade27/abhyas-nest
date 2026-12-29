@@ -86,6 +86,7 @@ async function api(path, obj, method = 'POST') {
 }
 async function commit(next) {
   validateProgress(next, courses);
+  validatePlanner(next, courses);
   const updated = validateState(next, base);
   check(new Blob([JSON.stringify(next)]).size <= 3800000, 'Profile is full. Export a backup and remove older sessions.');
   if (hasApi) revision = (await api('state', {
@@ -124,24 +125,31 @@ function modal(title, body) {
   dialog.scrollTop = 0;
 }
 function navigate(p) {
+  if(p === 'Planner' && page !== p) planOffset=0;
   page = p;
   query = '';
   filter = 'All';
   draw();
   window.scrollTo(0, 0);
 }
+function navItem(name, glyph) {
+  const short = {'Dashboard':'Home', 'Mistake book':'Mistakes'}[name];
+  const selected = page === name || (name === 'History' && page === 'Results');
+  const label = short ? `<span class="full-nav">${name}</span><span class="short-nav">${short}</span>` : name;
+  return `<button type="button" class="${selected ? 'active' : ''}" data-act="nav" data-v="${name}" aria-label="${name}" ${selected ? 'aria-current="page"' : ''}>${icon(glyph)}${label}</button>`;
+}
 function header() {
-  const tabs = [['Syllabus', 'Network'], ['Dashboard', 'House'], ['Mistake book', 'BookMarked'], ['History', 'History']];
-  $('#header').innerHTML = `<div class="wrap bar">${logo}<nav>${tabs.map(([t, i]) => btn('nav', t, i, page === t || t === 'History' && page === 'Results' ? 'active' : '', t)).join('')}</nav><div class="actions">${btn('import', 'Import mock', 'Upload', 'outline compact')}${ib('settings', 'Settings', 'Data and settings')}</div></div>`;
-  $('#foot').innerHTML = `<div class="wrap row"><span>Abhyas Nest · v0.2.0</span><span>${storage ? hasApi ? 'Local SQLite storage' : 'Saved in this browser' : 'Temporary session · Export before closing'}</span>${btn('settings', 'Data & tools', 'Database', 'link')}</div>`;
+  const tabs = [['Syllabus', 'Network'], ['Dashboard', 'House'], ['Planner','CalendarDays'], ['Mistake book', 'BookMarked'], ['History', 'History']];
+  $('#header').innerHTML = `<div class="wrap bar">${logo}<nav>${tabs.map(([t,i]) => navItem(t,i)).join('')}</nav><div class="actions">${btn('import', 'Import mock', 'Upload', 'outline compact')}${ib('settings', 'Settings', 'Data and settings')}</div></div>`;
+  $('#foot').innerHTML = `<div class="wrap row"><span>Abhyas Nest · v0.3.0-beta.1</span><span>${storage ? hasApi ? 'Local SQLite storage' : 'Saved in this browser' : 'Temporary session · Export before closing'}</span>${btn('settings', 'Data & tools', 'Database', 'link')}</div>`;
 }
 function draw() {
   if (session) return renderQuestion();
   header();
   if (page === 'Syllabus') return renderMap();
   graphResize?.disconnect();
-  const head = `<div class="row top"><h1>${page === 'Dashboard' ? 'Study dashboard' : page}</h1><div class="switch" role="group" aria-label="Exam">${Object.entries(tracks).map(([k, n]) => btn('exam', n, '', exam === k ? 'on' : '', k, 'aria-pressed="' + (exam === k) + '"')).join('')}</div></div>`;
-  main.innerHTML = head + (exam === 'advanced' ? '<p class="formatnote">Foundation practice only. The +4 / −1 model is a study aid. JEE Advanced paper formats and scoring vary.</p>' : '') + (page === 'Dashboard' ? home() : page === 'History' ? historyPage() : page === 'Results' ? results() : book());
+  const head = `<div class="row top"><h1>${page === 'Dashboard' ? 'Study dashboard' : page === 'Planner' ? 'Study planner' : page}</h1><div class="switch" role="group" aria-label="Exam">${Object.entries(tracks).map(([k, n]) => btn('exam', n, '', exam === k ? 'on' : '', k, 'aria-pressed="' + (exam === k) + '"')).join('')}</div></div>`;
+  main.innerHTML = head + (exam === 'advanced' ? '<p class="formatnote">Foundation practice only. The +4 / −1 model is a study aid. JEE Advanced paper formats and scoring vary.</p>' : '') + (page === 'Dashboard' ? home() : page === 'Planner' ? plannerPage() : page === 'History' ? historyPage() : page === 'Results' ? results() : book());
   if (page === 'Dashboard') showTopics();
 }
 function home() {
@@ -283,7 +291,10 @@ async function saveSession(name, kind, items) {
     at: Date.now(),
     uid: Date.now().toString(36) + '-' + Math.random().toString(36).slice(2)
   };
-  await change(x => x.history.push(s));
+  await change(x => {
+    x.history.push(s);
+    if (session?.block && session.planDay === dayOf(s.at)) finishBlock(x,exam,session.planDay,session.block);
+  });
   selected = s.uid;
   session = null;
   imported = null;
@@ -320,6 +331,7 @@ function results() {
  <aside><section class="card"><h2>${top ? 'Revise first' : 'Session complete'}</h2>${top ? `<div class="priority">${stamp(top.subject)}<div><h3>${esc(top.topic)}</h3><p>${top.wrong} wrong · ${top.skipped} skipped</p></div></div>
  ${ix >= 0 ? btn('topic', 'Practise this topic', 'Repeat2', 'primary wide', ix) : btn('nav', 'Open mistake book', 'BookMarked', 'outline wide', 'Mistake book')}` : '<p>Every answer was correct. Try a different mix next.</p>'}
  ${top ? mapLink(top) : ''}
+ ${btn('nav', 'See my study plan', 'CalendarDays', 'soft wide', 'Planner')}
  <h3 class="gap">Marks short of full score</h3>${rows.map(t => `<div class="row loss"><span>${esc(t.topic)}</span><b>${t.gap}</b></div>`).join('')}<p>5 per wrong answer and 4 per skip. This is the gap to a perfect score, not a prediction.</p>
  <div class="row gap">${btn('nav', 'All sessions', 'History', 'link', 'History')}${ib('delete', 'Trash2', 'Delete session', s.uid)}</div></section></aside></div>`;
 }
@@ -327,6 +339,7 @@ function book() {
   const q = queue(),
     n = Math.min(250, due().filter(r => r.id).length);
   return `<section class="card"><div class="row"><h2>Revision queue</h2>${n ? btn('retry', 'Retry due (' + n + ')', 'Repeat2', 'primary') : ''}</div>
+ ${btn('plan-report','Analyse my mistakes','ChartNoAxesColumn','soft wide')}
  <p>After a correct retry, review after 1, 3 and 7 days. A miss starts the cycle again. Review imported mistakes with your own paper.</p>
  ${q.map((r, i) => `<div class="topic book">${stamp(r.subject)}<div class="grow"><h3>${esc(r.topic)} <span class="count">${r.inDays > 0 ? 'In ' + plural(r.inDays, 'day') : 'Due now'}</span></h3><p>${esc(r.id ? findQ(r.id).prompt : r.label + ' · ' + hist().find(s => s.uid === r.uid).name)}</p><p>${esc(r.reason || r.status)} · ${r.id ? r.stage ? 'Review ' + r.stage + ' of 3' : 'Awaiting correct retry' : 'Imported mock'}</p></div><div class="bookbtn">${btn('results', 'Review', '', 'link', r.uid)}${r.id ? btn('one', 'Retry', '', 'soft', r.id) : btn('resolve', 'Mark revised', 'Check', 'soft', i)}</div></div>`).join('') || empty('No pending mistakes', 'Wrong and skipped questions from practice or imported mocks will appear here.')}
  ${!q.length ? btn('start', 'Start practice', 'Play', 'primary center') : ''}</section>`;
@@ -372,13 +385,13 @@ async function analyze() {
   });
 }
 function settings() {
-  modal('Data & tools', `<p>${!storage ? 'Storage is unavailable. Export before closing.' : hasApi ? 'Your local Node server stores this browser profile in SQLite.' : 'Progress stays in this browser. Clearing site data removes it.'} Backups include syllabus progress, all three exams, custom packs and practice history.</p>
+  modal('Data & tools', `<p>${!storage ? 'Storage is unavailable. Export before closing.' : hasApi ? 'Your local Node server stores this browser profile in SQLite.' : 'Progress stays in this browser. Clearing site data removes it.'} Backups include planner settings, syllabus progress, all three exams, custom packs and practice history.</p>
  <div class="buttons">${btn('export', 'Export backup', 'Download')}${btn('restore', 'Restore backup', 'Upload')}</div>
  <hr><h3>Question packs</h3><p>${bank.length} questions installed · ${pool().length} available for ${tracks[exam]}. Download the JSON template to make your own set.</p>
  <div class="buttons">${btn('pack', 'Import pack', 'FileUp')}${btn('packex', 'Template', 'FileJson', 'link')}${btn('bank', 'Starter bank', 'Download', 'link')}</div>
  ${state.packs.map(p => `<p>${esc(p.title)} · ${esc(p.creator)} · ${esc(p.license)}</p>`).join('')}
  <input id="jsonfile" type="file" accept=".json,application/json" hidden>
- <hr><h3>Abhyas Nest v0.2.0</h3><p>Independent practice material, with selected topics only. Session dates use India time. The starter bank contains original practice questions with English solutions.</p>
+ <hr><h3>Abhyas Nest v0.3.0-beta.1</h3><p>Independent practice material, with selected topics only. Session dates use India time. The starter bank contains original practice questions with English solutions.</p>
  ${btn('reset', 'Clear all data', 'Trash2', 'link danger')}`);
 }
 function pickJSON(type) {
@@ -399,7 +412,8 @@ function pickJSON(type) {
       } else {
         validateState(value, base);
         validateProgress(value, courses);
-        modal('Restore this backup?', `<p>This replaces your syllabus progress and all three exam histories with the backup, including the ${plural(value.history.length, 'session')} and ${plural(value.packs.length, 'pack')} in your backup.</p>${btn('replace', 'Replace current data', 'Database', 'primary wide')}`);
+        validatePlanner(value, courses);
+        modal('Restore this backup?', `<p>This replaces your planner settings, syllabus progress and all three exam histories with the backup, including the ${plural(value.history.length, 'session')} and ${plural(value.packs.length, 'pack')} in your backup.</p>${btn('replace', 'Replace current data', 'Database', 'primary wide')}`);
         $('#modal').restoreData = value;
       }
     } catch (err) {
@@ -409,12 +423,14 @@ function pickJSON(type) {
   input.click();
 }
 async function act(a, v) {
+  if (a.startsWith('plan-')) return plannerAction(a,v);
   if (a.startsWith('map-')) return mapAction(a, v);
   switch (a) {
     case 'nav':
       navigate(v);
       break;
     case 'exam':
+      planOffset=0;
       exam = v;
       resetMap();
       try {
@@ -557,12 +573,16 @@ async function act(a, v) {
       modal('Delete this session?', `<p>This will remove this result and recalculate the revision queue. You can export a backup first.</p><div class="buttons">${btn('export', 'Export backup', 'Download')}${btn('remove', 'Delete session', 'Trash2', 'outline danger', v)}</div>`);
       break;
     case 'remove':
-      await change(s => s.history = s.history.filter(h => h.uid !== v));
+      await change(s => {
+        s.history = s.history.filter(h => h.uid !== v);
+        const p = s.planner?.[exam];
+        if (p) p.completed = p.completed.filter(t => !t.key.startsWith('review:' + v + ':') && !t.covered?.some(key => key.startsWith('review:' + v + ':')));
+      });
       dialog.close();
       navigate('History');
       break;
     case 'reset':
-      modal('Clear all data?', `<p>This erases syllabus progress, history and imported packs for all three exams. Export a backup first if you need your records.</p><div class="buttons">${btn('export', 'Export backup', 'Download')}${btn('erase', 'Erase all data', 'Trash2', 'outline danger')}</div>`);
+      modal('Clear all data?', `<p>This erases planner settings, syllabus progress, history and imported packs for all three exams. Export a backup first if you need your records.</p><div class="buttons">${btn('export', 'Export backup', 'Download')}${btn('erase', 'Erase all data', 'Trash2', 'outline danger')}</div>`);
       break;
     case 'erase':
     case 'replace':
@@ -627,6 +647,7 @@ async function init() {
     }
     if (saved) {
       validateProgress(saved.state, courses);
+      validatePlanner(saved.state, courses);
       bank = validateState(saved.state, base);
       state = saved.state;
       revision = saved.revision;

@@ -17,9 +17,9 @@ export function build(withApi = false) {
     icons: JSON.parse(read('web/icons.json')),
     art: read('web/peak.svg')
   };
-  const js = 'const CONFIG=' + JSON.stringify(config).replaceAll('<', '\\u003c') + ';\n' + ['core/index.js', 'core/syllabus.js'].map(file => read(file).replace(/^export /gm, '')).join('\n') + '\n' + read('web/map.js') + '\n' + read('web/app.js');
+  const js = 'const CONFIG=' + JSON.stringify(config).replaceAll('<', '\\u003c') + ';\n' + ['core/index.js', 'core/syllabus.js', 'core/planner.js'].map(file => read(file).replace(/^import .*?;$/gm, '').replace(/^export /gm, '')).join('\n') + '\n' + read('web/map.js') + '\n' + read('web/plan.js') + '\n' + read('web/app.js');
   const notice = ['LICENSE', 'vendor/DM-Sans-OFL.txt', 'vendor/Lucide-LICENSE.txt'].map(read).join('\n');
-  return read('web/index.html').replace('__CSS__', () => fonts + read('web/style.css') + read('web/map.css')).replace('__APP__', () => js).replace('__NOTICES__', () => notice.replaceAll('--', '- -'));
+  return read('web/index.html').replace('__CSS__', () => fonts + read('web/style.css') + read('web/map.css') + read('web/plan.css')).replace('__APP__', () => js).replace('__NOTICES__', () => notice.replaceAll('--', '- -'));
 }
 if (process.argv[1] === fileURLToPath(import.meta.url)) {
   mkdirSync(new URL('dist/', root), {

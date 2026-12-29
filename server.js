@@ -1,3 +1,4 @@
+import { validatePlanner, weeklyPlan, mistakeReport } from './core/planner.js';
 import { courses } from './core/catalog.js';
 import { studyPath, validateProgress } from './core/syllabus.js';
 import { createServer } from 'node:http';
@@ -47,11 +48,19 @@ export function makeServer(filename = ':memory:') {
       if (route === 'GET /health') return send(200, {
         ok: true
       });
-      if (!['GET /api/v1/state', 'PUT /api/v1/state', 'POST /api/v1/analyze', 'POST /api/v1/grade'].includes(route)) return send(404, {
+      const planRoute = /^GET \/api\/v1\/planner\/(jee|advanced|neet)$/.exec(route);
+      if (!planRoute && !['GET /api/v1/state', 'PUT /api/v1/state', 'POST /api/v1/analyze', 'POST /api/v1/grade'].includes(route)) return send(404, {
         error: 'Unknown route'
       });
       let id = (req.headers.cookie || '').match(/(?:^|;\s*)nest=([a-f0-9-]{36})(?:;|$)/)?.[1];
       let row = id && get.get(id);
+      if (planRoute) {
+        if (!row) return send(401, {error:'Open a profile first.'});
+        const state = JSON.parse(row.data);
+        const course = courses[planRoute[1]];
+        const now = Date.now();
+        return send(200,{plan:weeklyPlan(state,course,now), report:mistakeReport(state,course,now)});
+      }
       if (route === 'GET /api/v1/state') {
         if (!row) {
           id = randomUUID();
@@ -92,6 +101,7 @@ export function makeServer(filename = ':memory:') {
       check(Number.isSafeInteger(body.revision), 'Include revision.');
       validateState(body.state, starter.questions);
       validateProgress(body.state, courses);
+      validatePlanner(body.state, courses);
       if (!save.run(JSON.stringify(body.state), id, body.revision).changes) return send(409, {
         error: 'Another tab saved changes. Reload before continuing.'
       });

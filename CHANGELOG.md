@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.3.0-beta.1 · 29 December 2026
+
+- Compare accuracy over the latest 7 or 30 days with the previous period. Inspect repeat misses, reported reasons, median time and marks missed per topic.
+- Plan up to seven days using daily time, study days, scheduled reviews and a chosen syllabus target.
+- Open a study topic, original result or practice retry from today’s blocks.
+- Keep exam-specific settings and daily progress in the existing v1 backup format. Export a report or query the local planner endpoint.
+
 ## 0.2.0 · 28 December 2026
 
 - Added study maps for JEE Main Paper 1, JEE Advanced and NEET UG with source years, topic search, checklists, prerequisite links and study paths.
