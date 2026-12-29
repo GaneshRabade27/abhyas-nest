@@ -1,0 +1,57 @@
+name: Publish Abhyas Nest v0.2.0
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/publish-v0.2.0.yml']
+permissions:
+  contents: read
+jobs:
+  publish:
+    if: github.repository == 'GaneshRabade27/abhyas-nest' && github.event.before == '2e5ce25bebab8916cabb93064ccbe291e47ae8d1'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: '2e5ce25bebab8916cabb93064ccbe291e47ae8d1'
+          persist-credentials: false
+      - name: Package verified release commit
+        run: |
+          set -eu
+          test "$(git rev-parse HEAD)" = '2e5ce25bebab8916cabb93064ccbe291e47ae8d1'
+          git archive --format=zip --output="$RUNNER_TEMP/AbhyasNest_v0.2.0.zip" HEAD
+          unzip -tq "$RUNNER_TEMP/AbhyasNest_v0.2.0.zip"
+          test -s dist/index.html
+          cat > "$RUNNER_TEMP/release.md" <<'END'
+          ## Start studying
+
+          Download **AbhyasNest_v0.2.0.zip**, extract it and open `dist/index.html` in your browser. No account or installation is needed. In **Syllabus**, select **Current electricity** and choose **View study path** to see what to learn first.
+
+          ## What's included
+
+          - Searchable maps for JEE Main Paper 1, JEE Advanced and NEET UG, with separate progress checklists.
+          - Interactive prerequisite diagrams and ordered paths to a target topic.
+          - Syllabus JSON exports, CLI commands and a local Node.js and SQLite API.
+          - 64 original English practice questions across selected topics, mock CSV import and scheduled reviews.
+
+          ## Syllabus and scoring
+
+          JEE Main Paper 1 uses the 2027 syllabus. JEE Advanced and NEET UG use provisional 2026 references for 2027 preparation. The study sequence is an editorial suggestion. Independent subject review is pending. The practice score uses +4, −1 and 0, including for Advanced.
+
+          Export a backup before switching devices or restoring a profile. The v0.1 backup format is supported.
+
+          [Curriculum index](https://github.com/GaneshRabade27/abhyas-nest/blob/v0.2.0/docs/SYLLABUS.md) · [API guide](https://github.com/GaneshRabade27/abhyas-nest/blob/v0.2.0/docs/API.md) · [Test results](https://github.com/GaneshRabade27/abhyas-nest/actions/runs/52516207085)
+          END
+      - name: Create the release and attach the offline ZIP
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: GaneshRabade27/abhyas-nest
+        run: |
+          set -eu
+          test -z "$(git ls-remote --tags https://github.com/GaneshRabade27/abhyas-nest.git refs/tags/v0.2.0)"
+          gh release create v0.2.0 "$RUNNER_TEMP/AbhyasNest_v0.2.0.zip" \
+            --target '2e5ce25bebab8916cabb93064ccbe291e47ae8d1' \
+            --title 'Abhyas Nest v0.2.0 – Syllabus Mapping and Prerequisite Knowledge Graph' \
+            --notes-file "$RUNNER_TEMP/release.md"
