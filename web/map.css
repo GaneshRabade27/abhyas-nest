@@ -215,6 +215,7 @@
 .physics-drafts{border-block:1px solid #dee7f1;background:#f7faff;min-width:0}
 .physics-drafts h3{margin:0}
 .physics-drafts p{font-size:.86rem;line-height:1.45;color:#516888}
+.physics-drafts .practice-review{color:var(--blue);margin:6px 0 0;text-wrap:balance}
 .physics-drafts select{width:100%;min-width:0;max-width:100%;display:block;text-overflow:ellipsis;margin:6px 0 12px}
 .physics-levels{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
 .physics-levels button{padding:8px 4px;font-size:.87rem}

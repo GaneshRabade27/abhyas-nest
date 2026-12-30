@@ -275,7 +275,7 @@ function renderQuestion() {
     done = answers.filter(a => a.answer !== null).length;
   $('#header').innerHTML = `<div class="wrap bar"><strong class="testname">${esc(name)}</strong><div class="actions"><span class="clock">${icon('Timer')}<span id="clock"></span></span>${btn('quit', 'Exit', 'X', 'outline compact')}</div></div>`;
   $('#foot').innerHTML = '';
-  main.innerHTML = `<div class="testgrid"><section class="card problem"><div class="row"><span class="kicker">${q.subject} · ${esc(drafts.byId.get(q.id)?.paths[exam]?.title || q.topic)}${drafts.byId.has(q.id)?' · '+q.difficulty+' · AI reviewed · Teacher review pending':''}</span><strong>${i + 1} / ${n}</strong></div>
+  main.innerHTML = `<div class="testgrid"><section class="card problem"><div class="row"><span class="kicker">${q.subject} · ${esc(drafts.byId.get(q.id)?.paths[exam]?.title || q.topic)}${drafts.byId.has(q.id)?' · '+q.difficulty:''}</span><strong>${i + 1} / ${n}</strong></div>
  <div class="progress"><i style="width:${100 * (i + 1) / n}%"></i></div><h2>${q.subject==='Chemistry' ? esc(q.prompt).replace(/ +(?=\(\d\) )/g,'<br>') : esc(q.prompt)}</h2>
  <div class="options">${session.orders[i].map((j, position) => `<button data-act="answer" data-v="${j}" aria-pressed="${ans === j}" class="${ans === j ? 'picked' : ''}"><i>${'ABCD'[position]}</i><span>${esc(q.options[j])}</span></button>`).join('')}</div>
  <div class="row tools">${btn('clear', 'Clear answer', '', 'link', '', ans === null ? 'disabled' : '')}<span>+4 correct · −1 wrong · 0 skipped</span></div>
@@ -319,7 +319,7 @@ function solution(r, i, s) {
   const label = q ? esc(q.prompt) : esc(r.label);
   return `<details class="review"><summary><span class="badge ${r.status}">${r.status}</span><span>${label}</span></summary>
  <p>${r.subject} · ${esc(r.topic)}${r.seconds ? ' · ' + time(r.seconds) : ''}</p>
- ${q ? `<p>Your answer <b>${r.answer === null ? 'Skipped' : esc(q.options[r.answer])}</b></p><p>${archived?'Earlier key':'Correct answer'} <b class="green">${esc(q.options[q.key])}</b></p><div class="explain">${archived ? `<b>Earlier draft · Original score preserved</b><p>This version has been revised. Use the updated question for study.</p><b>Updated question</b><p>${esc(latest.prompt)}</p><b>Updated answer</b><p>${esc(latest.options[latest.key])}</p>` : ''}${drafts.byId.has(q.id)?'<b>'+q.difficulty+' · AI reviewed · Teacher review pending</b><br>':''}${esc(latest.solution)}</div>` : '<p>Refer to your original question paper and answer key.</p>'}
+ ${q ? `<p>Your answer <b>${r.answer === null ? 'Skipped' : esc(q.options[r.answer])}</b></p><p>${archived?'Earlier key':'Correct answer'} <b class="green">${esc(q.options[q.key])}</b></p><div class="explain">${archived ? `<b>Earlier draft · Original score preserved</b><p>This version has been revised. Use the updated question for study.</p><b>Updated question</b><p>${esc(latest.prompt)}</p><b>Updated answer</b><p>${esc(latest.options[latest.key])}</p>` : ''}${drafts.byId.has(q.id)?'<b>'+q.difficulty+'</b><br>':''}${esc(latest.solution)}</div>` : '<p>Refer to your original question paper and answer key.</p>'}
  ${r.status !== 'correct' ? `<label>Why did you miss this?<select data-reason="${i}" data-uid="${s.uid}">${[...new Set(['', ...reasons, r.reason || ''])].map(t => `<option value="${esc(t)}" ${t === (r.reason || '') ? 'selected' : ''}>${esc(t || 'Choose a reason')}</option>`).join('')}</select></label>` : ''}</details>`;
 }
 function results() {
@@ -395,7 +395,7 @@ function settings() {
  <div class="buttons">${btn('pack', 'Import pack', 'FileUp')}${btn('packex', 'Template', 'FileJson', 'link')}${btn('bank', 'Starter bank', 'Download', 'link')}</div>
  ${state.packs.map(p => `<p>${esc(p.title)} · ${esc(p.creator)} · ${esc(p.license)}</p>`).join('')}
  <input id="jsonfile" type="file" accept=".json,application/json" hidden>
- <hr><h3>Abhyas Nest ${esc(CONFIG.version)}</h3><p>Independent practice material, with selected topics only. Session dates use India time. The starter bank contains original practice questions with English solutions. The 6,150 Physics and Chemistry drafts have had an AI review. Teacher review is pending.</p>
+ <hr><h3>Abhyas Nest ${esc(CONFIG.version)}</h3><p>Independent practice material, with selected topics only. Session dates use India time. The starter bank contains original practice questions with English solutions.</p>
  ${btn('reset', 'Clear all data', 'Trash2', 'link danger')}`);
 }
 function pickJSON(type) {

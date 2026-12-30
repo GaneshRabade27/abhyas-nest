@@ -321,8 +321,9 @@ function subjectPanel(n) {
   const attempted=new Set(hist().flatMap(s=>s.items.filter(r=>r.id && r.status!=='skipped').map(r=>r.id)));
   const tried=id=>practiceBanks[n.subject].index.get(id).questions.filter(q=>attempted.has(q.id)).length;
   return `<section class="map-inner physics-drafts" aria-labelledby="${kind}-title">
-    <div class="row"><h3 id="${kind}-title">${n.subject} practice</h3><span class="count">AI reviewed</span></div>
-    <p>Choose a set of 10 or practise one level. Teacher review pending. The questions are AI-generated and the levels are estimates.</p>
+    <h3 id="${kind}-title">${n.subject} practice</h3>
+    <p class="practice-review"><strong>AI Reviewed · Teacher Review Pending</strong></p>
+    <p>Choose all 10 questions or one level. These questions are AI-generated and the difficulty levels are estimates.</p>
     <label>Topic or subtopic<select id="${kind}-target">
       ${labels.map(t=>`<option value="${t.id}" ${t.id===selected?'selected':''}>${esc(t.title)} · ${tried(t.id)}/10 tried</option>`).join('')}
     </select></label>

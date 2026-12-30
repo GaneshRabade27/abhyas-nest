@@ -4,7 +4,7 @@ Extract the release ZIP. Open `dist/index.html` in a current browser. Use the sa
 
 ## Using the reviewed questions
 
-Choose **Syllabus → Physics** or **Syllabus → Chemistry**. The subject practice panel shows **AI reviewed**. Teacher review of the material and difficulty is pending. The separate 64-question starter pack is outside this review.
+Choose **Syllabus → Physics** or **Syllabus → Chemistry**. The subject practice panel shows **AI Reviewed · Teacher Review Pending** once, before you start a set. The separate 64-question starter pack is outside this review.
 
 Before changing files, use **Export backup** in your old app. Use **Restore backup** in this copy if your history does not appear. In an older result, **Earlier draft** marks the original question and score. Read the updated answer below it. A new attempt uses the revised question.
 

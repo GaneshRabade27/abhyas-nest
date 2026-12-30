@@ -3,9 +3,21 @@ import assert from 'node:assert/strict';
 import {createHash} from 'node:crypto';
 import {audit,solveOne,auditCsv} from '../tools/verify-practice.js';
 import {referenceSteps} from '../tools/review-formulas.js';
-import {physics,chemistry,drafts,starter} from '../tools/build.js';
+import {build,physics,chemistry,drafts,starter} from '../tools/build.js';
 import {asAttempted,previousEditions} from '../core/previous-editions.js';
 import {grade,newState,validateState} from '../core/index.js';
+
+test('the student app shows review status only when choosing subject practice',()=>{
+  for(const withApi of [false,true]){
+    const html=build(withApi);
+    const notice='AI Reviewed · Teacher Review Pending';
+    assert.equal(html.match(/AI reviewed/gi)?.length,1);
+    assert.equal(html.match(/teacher review/gi)?.length,1);
+    const start=html.indexOf('<section class="map-inner physics-drafts"');
+    const end=html.indexOf('</section>',start);
+    assert.ok(start>=0 && end>start && html.slice(start,end).includes(notice));
+  }
+});
 
 const all=[...physics.questions,...chemistry.questions];
 const rows=audit();
