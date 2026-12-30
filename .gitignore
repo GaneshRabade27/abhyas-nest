@@ -1,7 +1,0 @@
-node_modules/
-var/
-*.sqlite*
-.env*
-.DS_Store
-dist/
-*.log
