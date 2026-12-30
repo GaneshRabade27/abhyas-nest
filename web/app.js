@@ -56,7 +56,7 @@ function toast(t) {
 }
 const hist = () => state.history.filter(h => h.exam === exam);
 const pool = () => bank.filter(q => subjects[exam].includes(q.subject));
-const findQ = id => bank.find(q => q.id === id);
+const findQ = id => physics.byId.get(id) || bank.find(q => q.id === id);
 const queue = () => reviewQueue(state.history, exam, Date.now());
 const due = () => queue().filter(r => r.inDays <= 0);
 function topics() {
@@ -87,7 +87,7 @@ async function api(path, obj, method = 'POST') {
 async function commit(next) {
   validateProgress(next, courses);
   validatePlanner(next, courses);
-  const updated = validateState(next, base);
+  const updated = validateState(next, base, physics);
   check(new Blob([JSON.stringify(next)]).size <= 3800000, 'Profile is full. Export a backup and remove older sessions.');
   if (hasApi) revision = (await api('state', {
     revision,
@@ -198,7 +198,7 @@ function showTopics() {
     gaps: 0
   }]));
   for (const q of pool()) buckets.get(key(q)).n++;
-  for (const r of seen) if (r.id && r.status !== 'skipped') buckets.get(key(r)).tried.add(r.id);
+  for (const r of seen) if (r.id && !physics.byId.has(r.id) && r.status !== 'skipped') buckets.get(key(r))?.tried.add(r.id);
   for (const r of errors) if (buckets.has(key(r))) buckets.get(key(r)).gaps++;
   $('#topics').innerHTML = list.map((t, i) => {
     if (filter !== 'All' && filter !== t.subject || !t.topic.toLowerCase().includes(query.trim().toLowerCase())) return '';
@@ -274,7 +274,7 @@ function renderQuestion() {
     done = answers.filter(a => a.answer !== null).length;
   $('#header').innerHTML = `<div class="wrap bar"><strong class="testname">${esc(name)}</strong><div class="actions"><span class="clock">${icon('Timer')}<span id="clock"></span></span>${btn('quit', 'Exit', 'X', 'outline compact')}</div></div>`;
   $('#foot').innerHTML = '';
-  main.innerHTML = `<div class="testgrid"><section class="card problem"><div class="row"><span class="kicker">${q.subject} · ${esc(q.topic)}</span><strong>${i + 1} / ${n}</strong></div>
+  main.innerHTML = `<div class="testgrid"><section class="card problem"><div class="row"><span class="kicker">${q.subject} · ${esc(physics.byId.get(q.id)?.paths[exam]?.title || q.topic)}${physics.byId.has(q.id)?' · '+q.difficulty+' · Draft':''}</span><strong>${i + 1} / ${n}</strong></div>
  <div class="progress"><i style="width:${100 * (i + 1) / n}%"></i></div><h2>${esc(q.prompt)}</h2>
  <div class="options">${session.orders[i].map((j, position) => `<button data-act="answer" data-v="${j}" aria-pressed="${ans === j}" class="${ans === j ? 'picked' : ''}"><i>${'ABCD'[position]}</i><span>${esc(q.options[j])}</span></button>`).join('')}</div>
  <div class="row tools">${btn('clear', 'Clear answer', '', 'link', '', ans === null ? 'disabled' : '')}<span>+4 correct · −1 wrong · 0 skipped</span></div>
@@ -315,7 +315,7 @@ function solution(r, i, s) {
   const label = q ? esc(q.prompt) : esc(r.label);
   return `<details class="review"><summary><span class="badge ${r.status}">${r.status}</span><span>${label}</span></summary>
  <p>${r.subject} · ${esc(r.topic)}${r.seconds ? ' · ' + time(r.seconds) : ''}</p>
- ${q ? `<p>Your answer <b>${r.answer === null ? 'Skipped' : esc(q.options[r.answer])}</b></p><p>Correct answer <b class="green">${esc(q.options[q.key])}</b></p><div class="explain">${esc(q.solution)}</div>` : '<p>Refer to your original question paper and answer key.</p>'}
+ ${q ? `<p>Your answer <b>${r.answer === null ? 'Skipped' : esc(q.options[r.answer])}</b></p><p>Correct answer <b class="green">${esc(q.options[q.key])}</b></p><div class="explain">${physics.byId.has(q.id)?'<b>'+q.difficulty+' · Pending subject review</b><br>':''}${esc(q.solution)}</div>` : '<p>Refer to your original question paper and answer key.</p>'}
  ${r.status !== 'correct' ? `<label>Why did you miss this?<select data-reason="${i}" data-uid="${s.uid}">${[...new Set(['', ...reasons, r.reason || ''])].map(t => `<option value="${esc(t)}" ${t === (r.reason || '') ? 'selected' : ''}>${esc(t || 'Choose a reason')}</option>`).join('')}</select></label>` : ''}</details>`;
 }
 function results() {
@@ -391,7 +391,7 @@ function settings() {
  <div class="buttons">${btn('pack', 'Import pack', 'FileUp')}${btn('packex', 'Template', 'FileJson', 'link')}${btn('bank', 'Starter bank', 'Download', 'link')}</div>
  ${state.packs.map(p => `<p>${esc(p.title)} · ${esc(p.creator)} · ${esc(p.license)}</p>`).join('')}
  <input id="jsonfile" type="file" accept=".json,application/json" hidden>
- <hr><h3>Abhyas Nest ${esc(CONFIG.version)}</h3><p>Independent practice material, with selected topics only. Session dates use India time. The starter bank contains original practice questions with English solutions.</p>
+ <hr><h3>Abhyas Nest ${esc(CONFIG.version)}</h3><p>Independent practice material, with selected topics only. Session dates use India time. The starter bank contains original practice questions with English solutions. Physics drafts are separate and await independent review.</p>
  ${btn('reset', 'Clear all data', 'Trash2', 'link danger')}`);
 }
 function pickJSON(type) {
@@ -410,7 +410,7 @@ function pickJSON(type) {
         navigate('Dashboard');
         toast('Added ' + plural(value.questions.length, 'question') + '.');
       } else {
-        validateState(value, base);
+        validateState(value, base, physics);
         upgradeNeet(value, courses.neet);
         validateProgress(value, courses);
         validatePlanner(value, courses);
@@ -510,7 +510,7 @@ async function act(a, v) {
         const items = hasApi ? (await api('grade', {
           exam,
           answers
-        })).items : grade(bank, exam, answers);
+        })).items : grade(bank, exam, answers, physics);
         await saveSession(session.name, 'practice', items);
         break;
       }
@@ -650,7 +650,7 @@ async function init() {
       upgradeNeet(saved.state, courses.neet);
       validateProgress(saved.state, courses);
       validatePlanner(saved.state, courses);
-      bank = validateState(saved.state, base);
+      bank = validateState(saved.state, base, physics);
       state = saved.state;
       revision = saved.revision;
     }

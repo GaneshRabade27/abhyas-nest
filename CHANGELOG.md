@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.4.0-beta.1 · Unreleased
+
+- Add 279 Physics practice sets across the three exam maps. Each has four Easy, three Medium and three Hard questions pending teacher review.
+- Grade draft attempts in the browser and local API, include them in history and mistake review, and show attempts by syllabus target.
+- Export a review sheet with exam paths, keys and explanations using `node tools/physics-export.js`.
+
 ## 0.3.0 · 30 December 2026
 
 - Review mistakes across sessions and plan seven days of study around a time budget and selected study days.

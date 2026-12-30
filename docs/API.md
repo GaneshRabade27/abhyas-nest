@@ -2,6 +2,12 @@
 
 Use `jee` (JEE Main Paper 1), `advanced` (JEE Advanced) or `neet` (NEET UG). All examples use UTF-8. An application can import `core/index.js` directly, including from a browser module. No DOM or server is required for the engine.
 
+## Physics practice preview
+
+`GET /api/v1/physics/:exam/:target` returns a draft set with exam, id, nodeId, title and ten questions. Try `/api/v1/physics/jee/current`, `/api/v1/physics/advanced/t22-03` or `/api/v1/physics/neet/n-fluid-08`. Unknown or out-of-track targets return 404. Find the target IDs in the [review export](PHYSICS.md). The NEET electromagnetic X-ray target uses `em-t32-04`.
+
+Questions include a zero-based key, solution, difficulty, paths and pending review status. This is a local self-study resource with visible answers. Submit their IDs to `POST /api/v1/grade` with the matching exam. `GET /api/v1/bank` continues to return only the starter pack.
+
 ## Syllabus graphs
 
 [The section index](SYLLABUS.md) lists topic IDs. The app, CLI, API and module use the same data. From a local checkout run the following commands.

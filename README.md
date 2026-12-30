@@ -4,7 +4,11 @@ Abhyas Nest is an open-source syllabus explorer and practice app for JEE Main Pa
 
 [Student guide](START-HERE.md) · [Curriculum index](docs/SYLLABUS.md) · [Local API](docs/API.md) · [Contributing](CONTRIBUTING.md) · [Pilot plan](docs/PILOT.md)
 
-## Abhyas Nest v0.3.0
+## v0.4.0 beta 1 · Physics preview
+
+Open `dist/index.html` and choose **Syllabus → Current electricity → Physics practice**. Each mapped Physics topic and subtopic offers 4 Easy, 3 Medium and 3 Hard questions. The 2,790 English drafts use shared sets across exams and await teacher review. See the [coverage, limitations and review export](docs/PHYSICS.md).
+
+## Stable release · Abhyas Nest v0.3.0
 
 [Download the offline ZIP](https://github.com/GaneshRabade27/abhyas-nest/releases/download/v0.3.0/AbhyasNest_v0.3.0.zip) · [Release notes](https://github.com/GaneshRabade27/abhyas-nest/releases/tag/v0.3.0)
 

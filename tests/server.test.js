@@ -189,3 +189,17 @@ test('NEET API exposes Biology and schedules a selected unit with independent ch
   const {plan}=await (await send('/api/v1/planner/neet','GET',null,cookie)).json();
   assert.equal(plan.dates[0].tasks[0].subtopicId,'n-living-03');
 });
+
+test('Physics practice endpoints keep exam-specific paths separate', async t => {
+  const {send}=await open(t);
+  const set=await (await send('/api/v1/physics/neet/n-fluid-08')).json();
+  assert.equal(set.questions.length,10);
+  assert.equal(set.questions[0].reviewStatus,'pending');
+  const {id,key}=set.questions[0];
+  const answers=[{id,answer:key,seconds:12}];
+  const graded=await (await send('/api/v1/grade','POST',{exam:'neet',answers})).json();
+  assert.equal(graded.items[0].status,'correct');
+  assert.equal(graded.items[0].topic,set.title);
+  assert.equal((await send('/api/v1/grade','POST',{exam:'jee',answers})).status,400);
+  assert.equal((await send('/api/v1/physics/jee/n-fluid-08')).status,404);
+});

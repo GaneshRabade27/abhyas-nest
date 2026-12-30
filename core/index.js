@@ -38,13 +38,15 @@ export function validatePack(pack, existing = []) {
   }
   return pack.questions;
 }
-export function grade(bank, exam, answers) {
+export function grade(bank, exam, answers, physics) {
   const allowed = track(exam),
     index = new Map(bank.map(q => [q.id, q])),
     seen = new Set();
   check(Array.isArray(answers) && answers.length && answers.length <= 250, 'Choose 1–250 questions.');
   return answers.map(a => {
-    const q = index.get(a?.id);
+    const draft=physics?.byId.get(a?.id);
+    if (draft) check(Object.hasOwn(draft.paths,exam),'Physics question outside this exam.');
+    const q = draft || index.get(a?.id);
     check(q && allowed.includes(q.subject) && !seen.has(a.id), 'Unknown, repeated or out-of-track question.');
     seen.add(a.id);
     check(a.answer === null || [0, 1, 2, 3].includes(a.answer), 'Use null or an option index from 0 to 3.');
@@ -53,7 +55,7 @@ export function grade(bank, exam, answers) {
     return {
       id: q.id,
       subject: q.subject,
-      topic: q.topic,
+      topic: draft ? draft.paths[exam].title : q.topic,
       answer: a.answer,
       seconds,
       status: a.answer === null ? 'skipped' : a.answer === q.key ? 'correct' : 'wrong'
@@ -254,13 +256,15 @@ export function newState() {
     packs: []
   };
 }
-export function validateState(state, base) {
+export function validateState(state, base, physics) {
   check(state?.version === 1 && Array.isArray(state.history) && Array.isArray(state.packs), 'Invalid backup. Expected Abhyas Nest v1.');
   const bank = [...base],
     ids = new Set();
   check(state.packs.length <= 100, 'A profile supports at most 100 packs.');
   for (const pack of state.packs) {
-    bank.push(...validatePack(pack, bank));
+    const validated=validatePack(pack, bank);
+    check(!physics || !validated.some(q=>physics.byId.has(q.id)), 'Question ID already used by Physics practice.');
+    bank.push(...validated);
     check(bank.length <= 5000, 'A profile supports up to 5000 questions.');
   }
   for (const s of state.history) {
@@ -269,7 +273,7 @@ export function validateState(state, base) {
     check(small(s.name) && Number.isSafeInteger(s.at) && s.at > 0 && s.at < 8640000000000000 && ['practice', 'mock'].includes(s.kind), 'Invalid session metadata.');
     const allowed = track(s.exam);
     check(Array.isArray(s.items) && s.items.length > 0 && s.items.length <= 250, 'Invalid session length.');
-    const verified = s.kind === 'practice' ? grade(bank, s.exam, s.items) : null;
+    const verified = s.kind === 'practice' ? grade(bank, s.exam, s.items, physics) : null;
     for (const [i, r] of s.items.entries()) {
       check(typeof r === 'object' && r && allowed.includes(r.subject) && small(r.topic, 80) && Number.isInteger(r.seconds) && r.seconds >= 0 && r.seconds <= 86400 && (!r.reason || small(r.reason, 80)), 'Invalid answer metadata.');
       check(['wrong', 'skipped', 'correct'].includes(r.status), 'Invalid result.');

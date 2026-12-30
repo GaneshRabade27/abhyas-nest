@@ -7,7 +7,7 @@ import { DatabaseSync } from 'node:sqlite';
 import { randomUUID } from 'node:crypto';
 import { mkdirSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
-import { build, starter } from './tools/build.js';
+import { build, starter, physics } from './tools/build.js';
 import { grade, summarize, analyzeMock, newState, validateState, check } from './core/index.js';
 
 // Loopback only. A browser cookie separates profiles on the local machine.
@@ -37,6 +37,13 @@ export function makeServer(filename = ':memory:') {
       });
       const route = req.method + ' ' + req.url;
       if (route === 'GET /') return send(200, html, true);
+      const physicsPath=/^GET \/api\/v1\/physics\/(jee|advanced|neet)\/([a-z0-9-]+)$/.exec(route);
+      if (physicsPath) {
+        const [,exam,id]=physicsPath;
+        const set=physics.index.get(id);
+        if (!set?.paths[exam]) return send(404,{error:'Unknown Physics target for this exam.'});
+        return send(200,{exam,id,...set.paths[exam],questions:set.questions.map(q=>({...q,topic:q.paths[exam].title}))});
+      }
       if (route === 'GET /api/v1/bank') return send(200, starter);
       if (route.startsWith('GET /api/v1/syllabus/')) {
         const [, , , , exam, action, id, ...extra] = req.url.split('/');
@@ -89,8 +96,8 @@ export function makeServer(filename = ':memory:') {
       const body = JSON.parse(Buffer.concat(chunks).toString());
       if (route === 'POST /api/v1/analyze') return send(200, analyzeMock(body.csv, body.exam));
       if (route === 'POST /api/v1/grade') {
-        const bank = row ? validateState(JSON.parse(row.data), starter.questions) : starter.questions;
-        const items = grade(bank, body.exam, body.answers);
+        const bank = row ? validateState(JSON.parse(row.data), starter.questions, physics) : starter.questions;
+        const items = grade(bank, body.exam, body.answers, physics);
         return send(200, {
           items,
           summary: summarize(items)
@@ -100,7 +107,7 @@ export function makeServer(filename = ':memory:') {
         error: 'Reload to open your local profile.'
       });
       check(Number.isSafeInteger(body.revision), 'Include revision.');
-      validateState(body.state, starter.questions);
+      validateState(body.state, starter.questions, physics);
       upgradeNeet(body.state, courses.neet);
       validateProgress(body.state, courses);
       validatePlanner(body.state, courses);
