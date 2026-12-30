@@ -193,3 +193,22 @@
  .small-progress div{height:5px;background:#dfe6f2;flex:1;border-radius:5px;overflow:hidden}
  .small-progress i{display:block;background:#109987;height:100%}
 }
+.directory .scope-btn{padding:0;justify-content:flex-start;font-size:.85rem;min-height:34px;margin:0 17px 5px}
+.sub-panel{border-top:1px solid #dee7f1}
+.sub-panel p,#scope-note{font-size:.86rem;line-height:1.45;color:#516888}
+.sub-row{display:flex;align-items:center;gap:8px;border-top:1px solid #edf0f6}
+.sub-row .skill{flex:1;min-width:0;overflow-wrap:anywhere}
+.sub-row .link{font-size:.82rem;white-space:nowrap;padding:4px 0}
+.sub-row .skill:focus{outline:2px solid var(--blue);outline-offset:-2px}
+.scope-fields{display:grid;gap:9px}
+.scope-fields>*{width:100%;min-width:0}
+#scope-list{max-height:42vh;overflow:auto;overscroll-behavior:contain;border-block:1px solid #dce5ef;margin:12px 0;padding-right:6px}
+#scope-list article{display:grid;justify-items:start;gap:6px;padding:14px 0;overflow-wrap:anywhere}
+#scope-list article+article{border-top:1px solid #dce5ef}
+#scope-list small,#scope-list article p{color:#546885;margin:0;font-size:.84rem}
+#scope-list a,#scope-list button{font-size:.84rem;padding:2px 0}
+.scope-label{padding:4px 9px;background:#eff3fa;color:#425578;font-size:.78rem;font-weight:bold;border-radius:6px}
+.scope-label.direct{color:#086655;background:#def7ee}
+.scope-label.partial,.scope-label.review{color:#875007;background:#fff3d8}
+.scope-label.excluded{color:#983e2a;background:#ffebe7}
+#focus-label[hidden]{display:none}

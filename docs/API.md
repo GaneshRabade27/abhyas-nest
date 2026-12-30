@@ -36,6 +36,22 @@ The package exports `abhyas-nest/courses` for the ready-to-use graphs, `abhyas-n
 - `updateProgress(state, course, id, index)` toggles one zero-based goal in place. Omit the index to toggle the full topic. `syllabusStats(state, course)` counts completion and returns unfinished topic IDs with all immediate prerequisites complete in `ready`. A student can study in any order.
 - A v1 backup may include `syllabus[exam][topicId]` containing an array of checked goal strings. Earlier backups omit the field. Run `validateProgress(state, courses)` in addition to `validateState(state, starter.questions)` before persisting imported state. A syllabus export contains no user state.
 
+## Planner and mistake report
+
+See [Planner rules](PLANNER.md) for a worked example, time windows, task selection and backup validation. These pure functions are exported from `abhyas-nest/planner`.
+
+```js
+import { weeklyPlan, mistakeReport, validatePlanner } from './core/planner.js'
+import { courses } from './core/catalog.js'
+import { newState } from './core/index.js'
+
+const state = newState()
+const now = Date.now()
+validatePlanner(state, courses)
+console.log(weeklyPlan(state, courses.jee, now).dates[0].tasks)
+console.log(mistakeReport(state, courses.jee, now, 7).summary)
+```
+
 ## Question pack v1
 
 See the [sample](../examples/teacher-pack.json) and [structural JSON Schema](question-pack.schema.json). Run the CLI validator as well. It checks trimmed options, single-line text, unique IDs and unique prompts. The app additionally checks against already installed packs. A pack has 1–1,000 single-correct questions, title, creator and license. A profile holds at most 100 imported packs, 5,000 total questions and 3.8 MB of JSON in the UI.
@@ -78,6 +94,7 @@ JSON requests require Content-Type application/json. Keep the returned cookie fo
 | GET /api/v1/bank | Returns the starter question pack with solutions and keys. |
 | POST /api/v1/grade | Supply exam and answers, each with id, answer (0–3 or null) and optional seconds. Returns items and summary. |
 | POST /api/v1/analyze | Supply exam and csv as a string. Returns items, summary and topics. |
+| GET /api/v1/planner/{exam} | Read the current profile’s seven-day plan and 30-day report. Supply the cookie from GET /api/v1/state. Unknown exams return 404. Missing profiles return 401. |
 | GET /api/v1/state | Opens a local profile and returns revision and state. |
 | PUT /api/v1/state | Supply the last revision and complete state. Returns a new revision. A stale revision produces HTTP 409. Reload instead of overwriting. |
 
@@ -88,3 +105,13 @@ node examples/client.js
 ```
 
 History is an append-ordered array. Each session contains uid, at (epoch milliseconds), exam, name, kind (practice or mock), and items. The state contains version, history, packs and optional syllabus progress. Call `newState()` to initialise, and `validateState(state, starter.questions)` before accepting a backup. The server recomputes practice outcomes against current keys. For a future correction to an existing key, add a migration and preserve a backup of earlier attempts.
+
+## Subtopic review in v0.3.0
+
+For NEET, use `GET /api/v1/syllabus/neet`. The `syllabusTopics` array contains the 672 study entries derived from the NMC reference. Each includes the ID, subject, unit, nodeId, section, chapter, title, pages and note. Use `nodes[].subtopics` for the same targets grouped by parent. The separate `scope` array keeps the comparison of 505 earlier labels. The `faq` URL identifies the Biology clarification. Other exams use their own scope records.
+
+When loading an old profile directly, run `upgradeNeet(state,courses.neet)` from `core/subtopics.js` before progress and planner validation. This idempotent migration archives retired checks and focus IDs in `state.neetArchive`, preserves the parent goal for retired targets and moves retained targets to their correct parent. The app and local server apply it automatically.
+
+`GET /api/v1/syllabus/jee` includes `pdf`, `scope` and `nodes[].subtopics`. Substitute `advanced` or `neet` for the other exams. Scope rows include stable ID, area, subject, chapter, title, status, parent node, section, PDF pages and any limit. Only direct matches appear on nodes. Inapplicable subjects are omitted. The app uses the same data offline. See [review rules](SUBTOPICS.md).
+
+The optional `state.subtopics.jee` array contains unique self-checked direct IDs. In an existing planner configuration, set `target` to `current` and `focus` to `t22-04` for Wheatstone bridge on JEE Main. Clear focus with an empty string when changing parent. The normal state revision check applies. A scheduled focus task has `subtopicId`. A checked focus no longer generates that task. Parent goals remain independent.

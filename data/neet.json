@@ -1,0 +1,1617 @@
+{
+  "year": 2026,
+  "checked": "2026-12-30",
+  "pdf": "https://cdnbbsr.s3waas.gov.in/s37bc1ec1d9c3426357e69acd5bf320061/uploads/2026/01/202601081066816297.pdf",
+  "faq": "https://cdnbbsr.s3waas.gov.in/s37bc1ec1d9c3426357e69acd5bf320061/uploads/2026/02/202602231394640855.pdf#page=81",
+  "legacy": {
+    "t03-02": "motion",
+    "t03-04": "motion",
+    "t04-01": "motion",
+    "t06-01": "forces",
+    "t11-05": "spin",
+    "t12-03": "shm",
+    "t17-03": "wave",
+    "t18-05": "gravity",
+    "t24-06": "magnet",
+    "t29-01": "ray",
+    "t32-02": "atom",
+    "t67-06": "mole",
+    "t67-14": "solution",
+    "t70-01": "enthalpy",
+    "t72-03": "eq",
+    "t72-07": "eq",
+    "t76-03": "electro",
+    "t77-12": "period",
+    "t78-03": "bond",
+    "t78-10": "bond",
+    "t78-13": "bond",
+    "t82-03": "coord",
+    "t86-02": "organic",
+    "t86-07": "organic",
+    "t86-09": "organic",
+    "t87-04": "mechanism",
+    "t92-01": "alkane",
+    "t92-03": "alkene",
+    "t92-08": "alkene",
+    "t97-01": "carbonyl"
+  },
+  "groups": [
+    {
+      "subject": "Physics",
+      "unit": 1,
+      "node": "measure",
+      "pages": "4",
+      "topics": {
+        "t01-01": "Physical quantities and their units",
+        "t01-02": "Systems of units and SI conventions",
+        "n-measure-03": "Base and derived units",
+        "n-measure-04": "Least count",
+        "n-measure-05": "Significant figures",
+        "n-measure-06": "Measurement errors",
+        "t01-03": "Dimensions of physical quantities",
+        "t01-05": "Dimensional analysis and its applications"
+      }
+    },
+    {
+      "subject": "Physics",
+      "unit": 2,
+      "node": "motion",
+      "pages": "4",
+      "topics": {
+        "n-motion-01": "Reference frames",
+        "n-motion-02": "Position in straight-line motion",
+        "t04-02": "Speed and velocity",
+        "n-motion-04": "Uniform and non-uniform motion",
+        "t04-03": "Acceleration in straight-line motion",
+        "n-motion-06": "Average speed and instantaneous velocity",
+        "t04-04": "Position–time and velocity–time graphs",
+        "t04-05": "Equations for uniform acceleration",
+        "n-motion-09": "Scalars and vectors",
+        "t03-03": "Vector addition and subtraction",
+        "t03-08": "Scalar product",
+        "n-motion-12": "Vector product",
+        "t03-05": "Unit vectors and vector resolution",
+        "t05-02": "Relative velocity",
+        "n-motion-15": "Motion in a plane",
+        "t05-01": "Projectile motion",
+        "n-motion-17": "Uniform circular motion"
+      }
+    },
+    {
+      "subject": "Physics",
+      "unit": 3,
+      "node": "forces",
+      "pages": "4",
+      "topics": {
+        "n-forces-01": "Force, inertia and Newton's first law",
+        "n-forces-02": "Momentum, impulse and Newton's second law",
+        "n-forces-03": "Newton's third law",
+        "n-forces-04": "Conservation of linear momentum and applications",
+        "n-forces-05": "Equilibrium under concurrent forces",
+        "t07-01": "Static and kinetic friction",
+        "n-forces-07": "Friction laws and rolling friction",
+        "t08-03": "Centripetal force in uniform circular motion",
+        "n-forces-09": "Vehicles on level circular roads",
+        "t08-04": "Banking of roads"
+      }
+    },
+    {
+      "subject": "Physics",
+      "unit": 4,
+      "node": "work",
+      "pages": "4",
+      "topics": {
+        "t09-01": "Work by constant and variable forces",
+        "t09-02": "Kinetic and potential energy",
+        "n-work-03": "Work–energy theorem",
+        "t09-03": "Power",
+        "n-work-05": "Spring potential energy",
+        "n-work-06": "Conservation of mechanical energy",
+        "n-work-07": "Conservative and non-conservative forces",
+        "n-work-08": "Motion in a vertical circle",
+        "t10-02": "Elastic and inelastic collisions in one and two dimensions"
+      }
+    },
+    {
+      "subject": "Physics",
+      "unit": 5,
+      "node": "spin",
+      "pages": "4",
+      "topics": {
+        "t10-01": "Centre of mass for two particles and rigid bodies",
+        "t11-01": "Rotational motion fundamentals",
+        "t11-03": "Torque and the moment of a force",
+        "t11-06": "Angular momentum, conservation and applications",
+        "t11-02": "Moment of inertia of simple shapes",
+        "n-spin-06": "Radius of gyration",
+        "n-spin-07": "Parallel and perpendicular axis theorems and applications"
+      }
+    },
+    {
+      "subject": "Physics",
+      "unit": 5,
+      "node": "spin",
+      "pages": "4",
+      "topics": {
+        "n-spin-08": "Rigid body equilibrium",
+        "n-spin-09": "Equations of rigid body rotation",
+        "n-spin-10": "Linear and angular motion compared"
+      }
+    },
+    {
+      "subject": "Physics",
+      "unit": 6,
+      "node": "gravity",
+      "pages": "5",
+      "topics": {
+        "n-gravity-01": "Universal law of gravitation",
+        "t18-03": "Gravity at altitude and at depth",
+        "t18-06": "Kepler's laws",
+        "t18-02": "Gravitational potential and potential energy",
+        "t18-04": "Escape velocity",
+        "n-gravity-06": "Satellite motion and orbital velocity",
+        "n-gravity-07": "Satellite period and energy"
+      }
+    },
+    {
+      "subject": "Physics",
+      "unit": 7,
+      "node": "elastic",
+      "pages": "5",
+      "topics": {
+        "t14-01": "Elastic response, stress and strain",
+        "t14-03": "Stress–strain relationship",
+        "t14-02": "Hooke's law",
+        "t14-04": "Young's modulus, bulk modulus and shear modulus"
+      }
+    },
+    {
+      "subject": "Physics",
+      "unit": 7,
+      "node": "fluid",
+      "pages": "5",
+      "topics": {
+        "t15-01": "Gravity and pressure in a fluid column",
+        "t15-05": "Pascal's law and applications",
+        "n-fluid-03": "Viscosity, Stokes' law and terminal velocity",
+        "t15-07": "Streamline flow",
+        "n-fluid-05": "Turbulent flow and critical velocity",
+        "t15-08": "Bernoulli's principle and applications",
+        "t15-09": "Surface tension and surface energy",
+        "n-fluid-08": "Contact angle and excess pressure on curved surfaces",
+        "n-fluid-09": "Drops, bubbles and capillary rise"
+      }
+    },
+    {
+      "subject": "Physics",
+      "unit": 7,
+      "node": "heat",
+      "pages": "5",
+      "topics": {
+        "n-heat-01": "Heat and temperature",
+        "t13-01": "Thermal expansion",
+        "t13-02": "Specific heat capacity and calorimetry",
+        "n-heat-04": "Phase changes and latent heat",
+        "t13-03": "Heat conduction",
+        "n-heat-06": "Convection and radiation"
+      }
+    },
+    {
+      "subject": "Physics",
+      "unit": 8,
+      "node": "therm",
+      "pages": "5",
+      "topics": {
+        "n-therm-01": "Thermal equilibrium, temperature and the zeroth law",
+        "n-therm-02": "Heat, work and internal energy",
+        "t16-03": "First law of thermodynamics",
+        "n-therm-04": "Isothermal and adiabatic changes",
+        "t16-04": "Second law of thermodynamics",
+        "t16-02": "Reversible and irreversible processes"
+      }
+    },
+    {
+      "subject": "Physics",
+      "unit": 9,
+      "node": "gas",
+      "pages": "5",
+      "topics": {
+        "n-gas-01": "Ideal gas equation of state",
+        "n-gas-02": "Work of gas compression",
+        "n-gas-03": "Kinetic theory assumptions and gas pressure",
+        "n-gas-04": "Temperature and molecular RMS speed",
+        "n-gas-05": "Degrees of freedom",
+        "n-gas-06": "Equipartition and gas heat capacities",
+        "n-gas-07": "Mean free path",
+        "n-gas-08": "Avogadro's number"
+      }
+    },
+    {
+      "subject": "Physics",
+      "unit": 10,
+      "node": "shm",
+      "pages": "5",
+      "topics": {
+        "n-shm-01": "Period, frequency and displacement over time",
+        "n-shm-02": "Periodic functions",
+        "t12-01": "Simple harmonic motion (SHM) equation and phase",
+        "t12-04": "Spring oscillations, restoring force and spring constant",
+        "t12-02": "Kinetic and potential energy in SHM",
+        "n-shm-06": "Simple pendulum period derivation"
+      }
+    },
+    {
+      "subject": "Physics",
+      "unit": 10,
+      "node": "wave",
+      "pages": "5",
+      "topics": {
+        "n-wave-01": "Longitudinal and transverse waves",
+        "t17-01": "Travelling waves and wave speed",
+        "t17-02": "Progressive wave displacement equation",
+        "n-wave-04": "Wave superposition",
+        "t17-04": "Reflection of waves",
+        "t17-05": "Standing waves on strings and in organ pipes",
+        "n-wave-07": "Fundamental mode and harmonics",
+        "n-wave-08": "Beats"
+      }
+    },
+    {
+      "subject": "Physics",
+      "unit": 11,
+      "node": "field",
+      "pages": "5",
+      "topics": {
+        "t20-01": "Electric charge and its conservation",
+        "t20-02": "Coulomb's law for point charges",
+        "n-field-03": "Superposition of forces for multiple charges",
+        "t20-05": "Continuous charge distributions",
+        "t20-03": "Point charge fields and field lines",
+        "n-field-06": "Electric dipoles and their fields",
+        "n-field-07": "Dipole torque in a uniform electric field"
+      }
+    },
+    {
+      "subject": "Physics",
+      "unit": 11,
+      "node": "field",
+      "pages": "6",
+      "topics": {
+        "t20-07": "Electric flux",
+        "t20-08": "Gauss's law for an infinite line, infinite sheet and thin spherical shell"
+      }
+    },
+    {
+      "subject": "Physics",
+      "unit": 11,
+      "node": "potential",
+      "pages": "6",
+      "topics": {
+        "n-potential-01": "Point charge potential and potential difference",
+        "t21-04": "Electric dipole potential",
+        "n-potential-03": "Potential from multiple charges",
+        "t21-03": "Equipotential surfaces",
+        "t21-01": "Potential energy of two point charges",
+        "n-potential-06": "Dipole potential energy in an electrostatic field"
+      }
+    },
+    {
+      "subject": "Physics",
+      "unit": 11,
+      "node": "field",
+      "pages": "6",
+      "topics": {
+        "t20-04": "Conductors and insulators"
+      }
+    },
+    {
+      "subject": "Physics",
+      "unit": 11,
+      "node": "cap",
+      "pages": "6",
+      "topics": {
+        "t23-03": "Dielectrics and polarisation",
+        "t23-01": "Capacitors and capacitance",
+        "t23-02": "Series and parallel capacitors",
+        "t23-06": "Parallel plate capacitance with and without a dielectric",
+        "n-cap-05": "Energy stored in a capacitor"
+      }
+    },
+    {
+      "subject": "Physics",
+      "unit": 12,
+      "node": "current",
+      "pages": "6",
+      "topics": {
+        "t22-01": "Electric current",
+        "n-current-02": "Drift velocity, mobility and current",
+        "n-current-03": "Ohm's law and resistance",
+        "n-current-04": "Ohmic and non-ohmic voltage–current curves",
+        "n-current-05": "Electrical energy and power",
+        "n-current-06": "Resistivity and conductivity",
+        "t22-03": "Series and parallel resistors",
+        "n-current-08": "Resistance and temperature",
+        "n-current-09": "Cell EMF, terminal voltage and internal resistance",
+        "t22-07": "Series and parallel cells",
+        "t22-02": "Kirchhoff's laws and applications",
+        "t22-04": "Wheatstone bridge",
+        "n-current-13": "Metre bridge"
+      }
+    },
+    {
+      "subject": "Physics",
+      "unit": 13,
+      "node": "magnet",
+      "pages": "6",
+      "topics": {
+        "t24-02": "Biot–Savart law for a circular loop",
+        "t24-04": "Ampere's law for a long straight wire and solenoid",
+        "t24-05": "Magnetic force on a moving charge in a uniform field",
+        "n-magnet-04": "Force on charges in uniform electric and magnetic fields",
+        "t24-07": "Force on a current-carrying wire in a uniform field",
+        "n-magnet-06": "Parallel currents and the definition of the ampere",
+        "t24-09": "Current loop torque in a uniform field",
+        "n-magnet-08": "Moving coil galvanometer sensitivity",
+        "n-magnet-09": "Galvanometer conversion to ammeter and voltmeter",
+        "n-magnet-10": "Magnetic dipole moment of a current loop",
+        "t25-01": "Bar magnet as a solenoid and its field lines",
+        "n-magnet-12": "Axial and equatorial fields of a bar magnet",
+        "n-magnet-13": "Magnetic dipole torque in a uniform field",
+        "t25-03": "Paramagnetic, diamagnetic and ferromagnetic examples",
+        "n-magnet-15": "Temperature and magnetic properties"
+      }
+    },
+    {
+      "subject": "Physics",
+      "unit": 14,
+      "node": "induction",
+      "pages": "6",
+      "topics": {
+        "t26-03": "Faraday's law of induction",
+        "t26-04": "Induced EMF and current",
+        "t26-02": "Lenz's law",
+        "n-induction-04": "Eddy currents",
+        "t26-05": "Self-inductance",
+        "t26-06": "Mutual inductance"
+      }
+    },
+    {
+      "subject": "Physics",
+      "unit": 14,
+      "node": "ac",
+      "pages": "6",
+      "topics": {
+        "t27-02": "Alternating currents and circuits",
+        "n-ac-02": "Peak and RMS current and voltage",
+        "n-ac-03": "Reactance and impedance",
+        "t27-05": "Series LCR resonance",
+        "n-ac-05": "AC power and wattless current",
+        "n-ac-06": "AC generator",
+        "t27-07": "Transformers"
+      }
+    },
+    {
+      "subject": "Physics",
+      "unit": 15,
+      "node": "em",
+      "pages": "6",
+      "topics": {
+        "n-em-01": "Displacement current",
+        "t28-01": "Transverse electromagnetic waves and their properties",
+        "n-em-03": "Spectrum from radio waves through microwaves, infrared and visible light",
+        "n-em-04": "Ultraviolet and gamma rays",
+        "t32-04": "X-rays in the electromagnetic spectrum",
+        "n-em-06": "Applications of electromagnetic waves"
+      }
+    },
+    {
+      "subject": "Physics",
+      "unit": 16,
+      "node": "ray",
+      "pages": "6",
+      "topics": {
+        "n-ray-01": "Reflection of light",
+        "t29-02": "Spherical mirrors and the mirror formula",
+        "t29-03": "Refraction at plane surfaces",
+        "t29-06": "Refraction at spherical surfaces",
+        "t29-07": "Thin lens and lens maker equations",
+        "t29-05": "Total internal reflection and applications"
+      }
+    },
+    {
+      "subject": "Physics",
+      "unit": 16,
+      "node": "ray",
+      "pages": "7",
+      "topics": {
+        "n-ray-07": "Magnification",
+        "n-ray-08": "Lens power and thin lenses in contact",
+        "t29-04": "Prism refraction",
+        "n-ray-10": "Microscope magnifying power",
+        "n-ray-11": "Reflecting and refracting astronomical telescopes and magnifying power"
+      }
+    },
+    {
+      "subject": "Physics",
+      "unit": 16,
+      "node": "optwave",
+      "pages": "7",
+      "topics": {
+        "t30-01": "Wavefronts and Huygens' principle",
+        "n-optwave-02": "Huygens' construction for reflection and refraction",
+        "t30-02": "Coherent sources and sustained light interference",
+        "n-optwave-04": "Young's double slit and fringe width",
+        "n-optwave-05": "Single slit diffraction and central maximum width",
+        "t30-09": "Plane polarisation and Brewster's law",
+        "n-optwave-07": "Applications of polarised light and Polaroids"
+      }
+    },
+    {
+      "subject": "Physics",
+      "unit": 17,
+      "node": "dual",
+      "pages": "7",
+      "topics": {
+        "t31-01": "Wave–particle duality of radiation",
+        "t31-02": "Photoelectric effect",
+        "n-dual-03": "Observations by Hertz and Lenard",
+        "n-dual-04": "Einstein's photoelectric equation and photons",
+        "n-dual-05": "Matter waves and the de Broglie relation"
+      }
+    },
+    {
+      "subject": "Physics",
+      "unit": 18,
+      "node": "atom",
+      "pages": "7",
+      "topics": {
+        "n-atom-01": "Alpha scattering and Rutherford's model",
+        "n-atom-02": "Bohr model and energy levels",
+        "n-atom-03": "Hydrogen spectrum"
+      }
+    },
+    {
+      "subject": "Physics",
+      "unit": 18,
+      "node": "nucleus",
+      "pages": "7",
+      "topics": {
+        "t33-01": "Nuclear constituents and size",
+        "n-nucleus-02": "Atomic masses and mass–energy equivalence",
+        "n-nucleus-03": "Mass defect and binding energy per nucleon versus mass number",
+        "n-nucleus-04": "Nuclear fission and fusion"
+      }
+    },
+    {
+      "subject": "Physics",
+      "unit": 19,
+      "node": "devices",
+      "pages": "7",
+      "topics": {
+        "n-devices-01": "Semiconductors",
+        "t34-02": "Diode current–voltage curves in both bias directions and rectification",
+        "n-devices-03": "LED, photodiode and solar cell characteristics",
+        "n-devices-04": "Zener diode characteristics and voltage regulation",
+        "t34-04": "OR, AND, NOT, NAND and NOR gates"
+      }
+    },
+    {
+      "subject": "Physics",
+      "unit": 20,
+      "node": "lengthlab",
+      "pages": "7",
+      "topics": {
+        "t19-01": "Vernier callipers for inner and outer diameter and depth",
+        "t19-02": "Screw gauge for sheet thickness and wire diameter"
+      }
+    },
+    {
+      "subject": "Physics",
+      "unit": 20,
+      "node": "mechlab",
+      "pages": "7",
+      "topics": {
+        "n-mechlab-01": "Pendulum energy loss from amplitude squared versus time",
+        "n-mechlab-02": "Metre scale and moments to measure mass",
+        "n-mechlab-03": "Young's modulus of a metal wire",
+        "n-mechlab-04": "Water surface tension, capillary rise and detergent effects",
+        "n-mechlab-05": "Viscosity from terminal speed of a sphere"
+      }
+    },
+    {
+      "subject": "Physics",
+      "unit": 20,
+      "node": "thermallab",
+      "pages": "7",
+      "topics": {
+        "n-thermallab-01": "Sound speed in air with a resonance tube at room temperature",
+        "n-thermallab-02": "Specific heat of solids and liquids by mixtures"
+      }
+    },
+    {
+      "subject": "Physics",
+      "unit": 20,
+      "node": "electriclab",
+      "pages": "7",
+      "topics": {
+        "n-electriclab-01": "Wire resistivity with a metre bridge",
+        "n-electriclab-02": "Wire resistance from Ohm's law",
+        "n-electriclab-03": "Galvanometer resistance and figure of merit by half deflection"
+      }
+    },
+    {
+      "subject": "Physics",
+      "unit": 20,
+      "node": "lightlab",
+      "pages": "7",
+      "topics": {
+        "n-lightlab-01": "Parallax focal lengths of convex and concave mirrors and a convex lens",
+        "n-lightlab-02": "Triangular prism deviation versus incidence angle"
+      }
+    },
+    {
+      "subject": "Physics",
+      "unit": 20,
+      "node": "lightlab",
+      "pages": "8",
+      "topics": {
+        "n-lightlab-03": "Glass slab refractive index using a travelling microscope"
+      }
+    },
+    {
+      "subject": "Physics",
+      "unit": 20,
+      "node": "diodelab",
+      "pages": "8",
+      "topics": {
+        "n-diodelab-01": "Forward and reverse characteristics of a p-n junction",
+        "n-diodelab-02": "Zener curve and reverse breakdown voltage",
+        "n-diodelab-03": "Identification of diodes, LEDs, resistors and capacitors"
+      }
+    },
+    {
+      "subject": "Chemistry",
+      "unit": 1,
+      "node": "mole",
+      "pages": "9",
+      "topics": {
+        "t67-01": "Nature of matter, elements and compounds",
+        "t67-05": "Dalton's atomic theory, atoms and molecules",
+        "t67-04": "Laws of chemical combination",
+        "n-mole-04": "Atomic and molecular masses",
+        "t67-11": "Mole concept and molar mass",
+        "t67-09": "Percentage composition",
+        "t67-10": "Empirical and molecular formulae",
+        "t67-13": "Chemical equations and stoichiometry"
+      }
+    },
+    {
+      "subject": "Chemistry",
+      "unit": 2,
+      "node": "structure",
+      "pages": "9",
+      "topics": {
+        "n-structure-01": "Electromagnetic radiation and the photoelectric effect",
+        "n-structure-02": "Hydrogen line spectrum",
+        "t68-05": "Hydrogen atom, Bohr postulates and limitations",
+        "n-structure-04": "Deriving electron energies and orbital radii",
+        "n-structure-05": "Matter duality and de Broglie wavelength",
+        "n-structure-06": "Heisenberg uncertainty principle",
+        "t68-08": "Quantum mechanics and the atomic model",
+        "n-structure-08": "Orbitals as one-electron wave functions",
+        "n-structure-09": "Radial variation of wave function and its square for 1s and 2s",
+        "t68-09": "Principal, angular and magnetic quantum numbers",
+        "n-structure-11": "Shapes of s, p and d orbitals",
+        "n-structure-12": "Electron spin and spin quantum number",
+        "t68-10": "Aufbau principle, Pauli exclusion and Hund's rule",
+        "n-structure-14": "Electron configuration and stability of half and fully filled orbitals"
+      }
+    },
+    {
+      "subject": "Chemistry",
+      "unit": 3,
+      "node": "bond",
+      "pages": "9",
+      "topics": {
+        "t78-02": "Kossel–Lewis model of ionic and covalent bonds",
+        "t78-01": "Factors in ionic bond formation and lattice enthalpy calculations",
+        "n-bond-03": "Electronegativity and Fajans' rule",
+        "t78-08": "Dipole moment",
+        "t78-04": "VSEPR and simple molecular shapes",
+        "t78-05": "Valence bond theory",
+        "t78-06": "Hybridisation of s, p and d orbitals",
+        "n-bond-08": "Resonance",
+        "n-bond-09": "Molecular orbital model and bonding versus antibonding orbitals",
+        "t78-11": "Linear combination of atomic orbitals",
+        "t86-02": "Hybridisation and sigma and pi bonds",
+        "n-bond-12": "Homonuclear diatomic orbital configurations",
+        "t78-14": "Bond order, length and energy",
+        "n-bond-14": "Metallic bonding basics",
+        "n-bond-15": "Hydrogen bonding and applications"
+      }
+    },
+    {
+      "subject": "Chemistry",
+      "unit": 4,
+      "node": "enthalpy",
+      "pages": "9",
+      "topics": {
+        "n-enthalpy-01": "System and surroundings",
+        "t70-02": "Intensive and extensive properties, state functions and processes",
+        "t70-04": "First law of thermodynamics",
+        "t70-03": "Work, heat and internal energy",
+        "t70-05": "Enthalpy, heat capacity and molar heat capacity",
+        "n-enthalpy-06": "Hess's law"
+      }
+    },
+    {
+      "subject": "Chemistry",
+      "unit": 4,
+      "node": "enthalpy",
+      "pages": "10",
+      "topics": {
+        "t78-13": "Bond dissociation enthalpy",
+        "n-enthalpy-08": "Enthalpies of combustion, formation and atomisation",
+        "n-enthalpy-09": "Sublimation and phase change enthalpies",
+        "n-enthalpy-10": "Hydration, ionisation and solution enthalpies",
+        "t70-09": "Spontaneity and the second law",
+        "t70-10": "Entropy change of the universe",
+        "t70-14": "System Gibbs energy change as a spontaneity criterion",
+        "n-enthalpy-14": "Standard Gibbs energy change and the equilibrium constant"
+      }
+    },
+    {
+      "subject": "Chemistry",
+      "unit": 5,
+      "node": "solution",
+      "pages": "10",
+      "topics": {
+        "t74-02": "Molality, molarity, mole fraction and mass and volume percentages",
+        "n-solution-02": "Vapour pressure and Raoult's law",
+        "t74-05": "Ideal and non-ideal solutions and pressure–composition plots",
+        "t74-06": "Colligative properties of dilute solutions",
+        "n-solution-05": "Relative lowering of vapour pressure",
+        "n-solution-06": "Freezing point depression and boiling point elevation",
+        "n-solution-07": "Osmotic pressure",
+        "n-solution-08": "Molecular mass from colligative properties",
+        "t74-08": "Abnormal molar mass and van 't Hoff factor"
+      }
+    },
+    {
+      "subject": "Chemistry",
+      "unit": 6,
+      "node": "eq",
+      "pages": "10",
+      "topics": {
+        "t72-01": "Dynamic equilibrium",
+        "t72-09": "Solid–liquid, gas–liquid and solid–gas equilibria",
+        "n-eq-03": "Henry's law",
+        "n-eq-04": "Law of chemical equilibrium",
+        "n-eq-05": "Equilibrium constants Kp and Kc and their meaning",
+        "t72-08": "Gibbs energy and standard Gibbs energy in equilibrium",
+        "n-eq-07": "Concentration, pressure, temperature and catalyst effects",
+        "t72-06": "Le Chatelier's principle"
+      }
+    },
+    {
+      "subject": "Chemistry",
+      "unit": 6,
+      "node": "ions",
+      "pages": "10",
+      "topics": {
+        "t73-01": "Weak and strong electrolytes",
+        "t73-05": "Electrolyte ionisation",
+        "t73-02": "Arrhenius, Brønsted–Lowry and Lewis acids and bases",
+        "n-ions-04": "Acid–base equilibria, multistage ionisation and constants",
+        "t73-03": "Ionisation of water",
+        "t73-04": "pH scale",
+        "n-ions-07": "Common ion effect",
+        "t73-08": "Salt hydrolysis and pH",
+        "t73-10": "Sparingly soluble salts and solubility product",
+        "t73-07": "Buffer solutions"
+      }
+    },
+    {
+      "subject": "Chemistry",
+      "unit": 7,
+      "node": "redox",
+      "pages": "10",
+      "topics": {
+        "n-redox-01": "Electron transfer in oxidation and reduction",
+        "n-redox-02": "Oxidation number assignment",
+        "t71-02": "Balancing redox reactions"
+      }
+    },
+    {
+      "subject": "Chemistry",
+      "unit": 7,
+      "node": "electro",
+      "pages": "10",
+      "topics": {
+        "t76-01": "Metallic and electrolytic conduction",
+        "n-electro-02": "Electrolyte conductance",
+        "t76-05": "Molar conductivity and concentration",
+        "t76-06": "Kohlrausch's law and applications",
+        "n-electro-05": "Electrolytic cells",
+        "t76-12": "Galvanic cells",
+        "t76-14": "Electrode types and standard electrode potentials",
+        "n-electro-08": "Half-cell and overall cell reactions",
+        "n-electro-09": "Galvanic EMF measurement",
+        "t76-16": "Nernst equation and applications",
+        "n-electro-11": "Cell potential and Gibbs energy change",
+        "t76-09": "Dry cell, lead accumulator and fuel cells"
+      }
+    },
+    {
+      "subject": "Chemistry",
+      "unit": 8,
+      "node": "rate",
+      "pages": "10",
+      "note": "Collision theory needs no derivation. Integrated forms cover zero and first order.",
+      "topics": {
+        "t75-01": "Reaction rate and rate law",
+        "t75-03": "Rate effects of concentration, temperature, pressure and catalysts",
+        "n-rate-03": "Elementary and complex reactions",
+        "t75-04": "Order and molecularity",
+        "t75-02": "Rate constant and units",
+        "n-rate-06": "Zero and first order differential and integrated rate laws"
+      }
+    },
+    {
+      "subject": "Chemistry",
+      "unit": 8,
+      "node": "rate",
+      "pages": "11",
+      "note": "Collision theory needs no derivation. Integrated forms cover zero and first order.",
+      "topics": {
+        "n-rate-07": "Zero and first order characteristics and half-lives",
+        "t75-11": "Temperature dependence and Arrhenius theory",
+        "n-rate-09": "Activation energy calculations",
+        "t75-09": "Bimolecular gas collision theory without derivation"
+      }
+    },
+    {
+      "subject": "Chemistry",
+      "unit": 9,
+      "node": "period",
+      "pages": "11",
+      "topics": {
+        "t77-02": "Modern periodic law and the current periodic table",
+        "t77-05": "The s, p, d and f blocks",
+        "n-period-03": "Atomic and ionic radius trends",
+        "n-period-04": "Ionisation and electron gain enthalpies",
+        "n-period-05": "Trends in valence, oxidation states and reactivity"
+      }
+    },
+    {
+      "subject": "Chemistry",
+      "unit": 10,
+      "node": "pblock",
+      "pages": "11",
+      "note": "General trends across periods and down groups, including first-element behaviour.",
+      "topics": {
+        "n-pblock-01": "Groups 13–18 electron configurations",
+        "n-pblock-02": "Physical and chemical trends across periods and down groups",
+        "t79-01": "Group 13 trends",
+        "t79-04": "Group 14 trends",
+        "t83-01": "Group 15 trends",
+        "t83-05": "Group 16 trends",
+        "t83-08": "Group 17 trends and the distinctive behaviour of fluorine",
+        "n-pblock-08": "Group 18 trends",
+        "n-pblock-09": "Distinctive properties of boron",
+        "t79-05": "Distinctive properties of carbon",
+        "t83-02": "Distinctive properties of nitrogen",
+        "n-pblock-12": "Distinctive properties of oxygen and helium"
+      }
+    },
+    {
+      "subject": "Chemistry",
+      "unit": 11,
+      "node": "dblock",
+      "pages": "11",
+      "topics": {
+        "t84-02": "Transition element occurrence and electronic configuration",
+        "t84-03": "First row physical properties, ionisation enthalpy, oxidation states and radii",
+        "n-dblock-03": "First row colour, catalysis and magnetism",
+        "n-dblock-04": "Complexes, interstitial compounds and alloys",
+        "n-dblock-05": "Potassium dichromate (K2Cr2O7) preparation, properties and uses",
+        "n-dblock-06": "Potassium permanganate (KMnO4) preparation, properties and uses"
+      }
+    },
+    {
+      "subject": "Chemistry",
+      "unit": 11,
+      "node": "fblock",
+      "pages": "11",
+      "topics": {
+        "t84-05": "Lanthanoid configurations, oxidation states and contraction",
+        "n-fblock-02": "Actinoid configurations and oxidation states"
+      }
+    },
+    {
+      "subject": "Chemistry",
+      "unit": 12,
+      "node": "coord",
+      "pages": "11",
+      "topics": {
+        "t82-05": "Coordination compounds and Werner's theory",
+        "t82-04": "Ligands, coordination number, denticity and chelation",
+        "t82-07": "IUPAC names of mononuclear complexes",
+        "t82-11": "Isomerism in complexes",
+        "t82-08": "Valence bond approach to complexes",
+        "t82-09": "Crystal field theory basics",
+        "n-coord-07": "Colour and magnetism of complexes",
+        "t82-13": "Complexes in qualitative analysis, metallurgy and biology"
+      }
+    },
+    {
+      "subject": "Chemistry",
+      "unit": 13,
+      "node": "purify",
+      "pages": "11",
+      "topics": {
+        "t93-01": "Crystallisation and sublimation principles and uses",
+        "t93-02": "Distillation principles and uses",
+        "t93-03": "Differential extraction principles and uses",
+        "t93-04": "Chromatography principles and uses",
+        "t93-05": "Detection of nitrogen, sulphur, phosphorus and halogens"
+      }
+    },
+    {
+      "subject": "Chemistry",
+      "unit": 13,
+      "node": "purify",
+      "pages": "12",
+      "topics": {
+        "n-purify-06": "Basic estimation of carbon, hydrogen, nitrogen, halogens, sulphur and phosphorus",
+        "n-purify-07": "Quantitative analysis problems with empirical and molecular formulae"
+      }
+    },
+    {
+      "subject": "Chemistry",
+      "unit": 14,
+      "node": "organic",
+      "pages": "12",
+      "topics": {
+        "t86-01": "Carbon tetravalency and molecular geometry",
+        "n-organic-02": "Hybridisation with s and p orbitals",
+        "t86-03": "Functional groups containing halogens, oxygen, nitrogen and sulphur",
+        "t86-04": "Homologous series",
+        "t88-01": "Structural isomerism and stereoisomerism",
+        "t86-11": "Trivial names",
+        "n-organic-07": "IUPAC nomenclature of organic compounds"
+      }
+    },
+    {
+      "subject": "Chemistry",
+      "unit": 14,
+      "node": "mechanism",
+      "pages": "12",
+      "topics": {
+        "t87-01": "Homolytic and heterolytic cleavage",
+        "n-mechanism-02": "Carbanions, carbocations and free radicals",
+        "n-mechanism-03": "Carbocation and free radical stability",
+        "t87-11": "Electrophiles and nucleophiles",
+        "t87-02": "Inductive effect",
+        "n-mechanism-06": "Electromeric effect",
+        "n-mechanism-07": "Resonance in organic molecules",
+        "t87-03": "Hyperconjugation",
+        "t87-12": "Substitution, addition, elimination and rearrangement"
+      }
+    },
+    {
+      "subject": "Chemistry",
+      "unit": 15,
+      "node": "alkane",
+      "pages": "12",
+      "topics": {
+        "n-alkane-01": "Hydrocarbon classification, isomerism and IUPAC names",
+        "n-alkane-02": "Alkane preparation, properties and reactions",
+        "t89-01": "Ethane conformations in Sawhorse and Newman projections",
+        "t92-02": "Alkane halogenation mechanism"
+      }
+    },
+    {
+      "subject": "Chemistry",
+      "unit": 15,
+      "node": "alkene",
+      "pages": "12",
+      "topics": {
+        "n-alkene-01": "Alkene preparation, properties and reactions",
+        "t90-01": "Geometrical isomerism in alkenes",
+        "t92-04": "Electrophilic addition mechanism",
+        "n-alkene-04": "Alkene addition of hydrogen, halogens, water and hydrogen halides",
+        "t92-05": "Markovnikov's rule and peroxide effect",
+        "t92-06": "Alkene ozonolysis and polymerisation",
+        "n-alkene-07": "Alkyne preparation and properties",
+        "t92-09": "Alkyne acidity and addition of hydrogen, halogens, water and hydrogen halides",
+        "n-alkene-09": "Alkyne polymerisation"
+      }
+    },
+    {
+      "subject": "Chemistry",
+      "unit": 15,
+      "node": "benzene",
+      "pages": "12",
+      "topics": {
+        "t86-09": "Aromatic hydrocarbon nomenclature",
+        "n-benzene-02": "Aromatic hydrocarbons, preparation, properties and reactions",
+        "n-benzene-03": "Benzene structure and aromaticity",
+        "t92-12": "Electrophilic aromatic substitution mechanism",
+        "t92-13": "Halogenation and nitration of benzene",
+        "t92-14": "Friedel–Crafts alkylation and acylation",
+        "t92-15": "Directing effects in monosubstituted benzene"
+      }
+    },
+    {
+      "subject": "Chemistry",
+      "unit": 16,
+      "node": "halide",
+      "pages": "12",
+      "topics": {
+        "t95-03": "Preparation, properties, reactions and uses of organic halides",
+        "t95-02": "Carbon–halogen bond",
+        "n-halide-03": "Substitution mechanisms",
+        "n-halide-04": "Uses and environmental effects of chloroform, iodoform, freons and DDT"
+      }
+    },
+    {
+      "subject": "Chemistry",
+      "unit": 16,
+      "node": "haloar",
+      "pages": "12",
+      "note": "The unit covers organic halides as a class. This is a study grouping.",
+      "topics": {
+        "t95-07": "Aromatic halides within general halide preparation, properties and reactions"
+      }
+    },
+    {
+      "subject": "Chemistry",
+      "unit": 17,
+      "node": "alcohol",
+      "pages": "12",
+      "topics": {
+        "n-alcohol-01": "Oxygen compounds including alcohols, preparation, properties, reactions and uses"
+      }
+    },
+    {
+      "subject": "Chemistry",
+      "unit": 17,
+      "node": "alcohol",
+      "pages": "13",
+      "topics": {
+        "n-alcohol-02": "Identifying primary, secondary and tertiary alcohols",
+        "n-alcohol-03": "Alcohol dehydration mechanism"
+      }
+    },
+    {
+      "subject": "Chemistry",
+      "unit": 17,
+      "node": "phenol",
+      "pages": "13",
+      "topics": {
+        "n-phenol-01": "Phenol acidity",
+        "n-phenol-02": "Electrophilic halogenation, nitration and sulphonation of phenol",
+        "n-phenol-03": "Reimer–Tiemann reaction"
+      }
+    },
+    {
+      "subject": "Chemistry",
+      "unit": 17,
+      "node": "ether",
+      "pages": "13",
+      "topics": {
+        "n-ether-01": "Ether structure"
+      }
+    },
+    {
+      "subject": "Chemistry",
+      "unit": 17,
+      "node": "carbonyl",
+      "pages": "12",
+      "topics": {
+        "t97-02": "General preparation and properties of aldehydes and ketones",
+        "t97-15": "Uses of aldehydes and ketones"
+      }
+    },
+    {
+      "subject": "Chemistry",
+      "unit": 17,
+      "node": "carbonyl",
+      "pages": "13",
+      "topics": {
+        "n-carbonyl-03": "Carbonyl group structure",
+        "t97-03": "Nucleophilic addition and comparative reactivity",
+        "n-carbonyl-05": "Carbonyl addition of HCN, ammonia and ammonia derivatives",
+        "t95-06": "Grignard reagent in carbonyl reactions",
+        "n-carbonyl-07": "Aldehyde and ketone oxidation",
+        "t97-13": "Wolff–Kishner and Clemmensen reduction",
+        "n-carbonyl-09": "Acidity of alpha hydrogen",
+        "t97-04": "Aldol condensation",
+        "t97-08": "Cannizzaro reaction",
+        "n-carbonyl-12": "Haloform reaction",
+        "t97-14": "Distinguishing aldehydes from ketones"
+      }
+    },
+    {
+      "subject": "Chemistry",
+      "unit": 17,
+      "node": "acid",
+      "pages": "12",
+      "topics": {
+        "t97-16": "General reactions of carboxylic acids"
+      }
+    },
+    {
+      "subject": "Chemistry",
+      "unit": 17,
+      "node": "acid",
+      "pages": "13",
+      "topics": {
+        "n-acid-02": "Carboxylic acid strength and influencing factors"
+      }
+    },
+    {
+      "subject": "Chemistry",
+      "unit": 18,
+      "node": "amine",
+      "pages": "13",
+      "topics": {
+        "n-amine-01": "Preparation, reactions and uses of nitrogen compounds",
+        "t98-01": "Properties of amines",
+        "n-amine-03": "Amine names, classes, structure and basicity",
+        "n-amine-04": "Identifying primary, secondary and tertiary amines",
+        "n-amine-05": "Diazonium salts in organic synthesis"
+      }
+    },
+    {
+      "subject": "Chemistry",
+      "unit": 19,
+      "node": "bio",
+      "pages": "13",
+      "topics": {
+        "n-bio-01": "Roles of biomolecules",
+        "t99-01": "Carbohydrate classes, aldoses, ketoses and monosaccharides",
+        "n-bio-03": "Glucose and fructose",
+        "t99-04": "Monosaccharide components of sucrose, lactose and maltose",
+        "t99-06": "Alpha amino acids, peptide bonds and polypeptides",
+        "t99-07": "Four levels of protein structure and denaturation (qualitative)",
+        "n-bio-07": "Enzymes",
+        "n-bio-08": "Vitamin classes and functions",
+        "t99-09": "Chemical composition and functions of DNA and RNA",
+        "n-bio-10": "Introduction to hormones"
+      }
+    },
+    {
+      "subject": "Chemistry",
+      "unit": 20,
+      "node": "orglab",
+      "pages": "13",
+      "topics": {
+        "n-orglab-01": "Detection of nitrogen, sulphur and halogens",
+        "n-orglab-02": "Tests for alcoholic and phenolic hydroxyl groups",
+        "n-orglab-03": "Tests for aldehydes, ketones, carboxyl and amino groups",
+        "n-orglab-04": "Preparation chemistry of acetanilide and p-nitroacetanilide",
+        "n-orglab-05": "Preparation chemistry of aniline yellow and iodoform"
+      }
+    },
+    {
+      "subject": "Chemistry",
+      "unit": 20,
+      "node": "chemlab",
+      "pages": "13",
+      "note": "Salt analysis is limited to the listed ions. Insoluble salts are excluded.",
+      "topics": {
+        "n-chemlab-01": "Preparation chemistry of Mohr's salt and potash alum"
+      }
+    },
+    {
+      "subject": "Chemistry",
+      "unit": 20,
+      "node": "chemlab",
+      "pages": "14",
+      "note": "Salt analysis is limited to the listed ions. Insoluble salts are excluded.",
+      "topics": {
+        "t73-09": "Acid–base titration and indicators",
+        "n-chemlab-03": "Permanganate titrations with oxalic acid and Mohr's salt",
+        "n-chemlab-04": "Cations Pb2+, Cu2+, Al3+, Fe3+, Zn2+, Ni2+, Ca2+, Ba2+, Mg2+ and NH4+",
+        "n-chemlab-05": "Anions carbonate, sulphide, sulphate, nitrate and nitrite",
+        "n-chemlab-06": "Anions chloride, bromide and iodide",
+        "n-chemlab-07": "Enthalpy of solution of copper sulphate",
+        "n-chemlab-08": "Neutralisation enthalpy of a strong acid and strong base",
+        "n-chemlab-09": "Lyophilic and lyophobic sol preparation",
+        "n-chemlab-10": "Kinetics of iodide with hydrogen peroxide at room temperature"
+      }
+    },
+    {
+      "subject": "Biology",
+      "unit": 1,
+      "node": "living",
+      "pages": "15",
+      "topics": {
+        "n-living-01": "Defining life",
+        "n-living-02": "Biodiversity and the need for classification",
+        "n-living-03": "Taxonomy and systematics",
+        "n-living-04": "Species and taxonomic hierarchy",
+        "n-living-05": "Binomial nomenclature"
+      }
+    },
+    {
+      "subject": "Biology",
+      "unit": 1,
+      "node": "kingdom",
+      "pages": "15",
+      "topics": {
+        "n-kingdom-01": "Five kingdom classification",
+        "n-kingdom-02": "Monera features and major groups",
+        "n-kingdom-03": "Protista features and major groups",
+        "n-kingdom-04": "Fungi features and major groups",
+        "n-kingdom-05": "Lichens",
+        "n-kingdom-06": "Viruses and viroids"
+      }
+    },
+    {
+      "subject": "Biology",
+      "unit": 1,
+      "node": "plants",
+      "pages": "15",
+      "note": "For each group, study 3–5 distinguishing features and at least two examples.",
+      "topics": {
+        "n-plants-01": "Algae",
+        "n-plants-02": "Bryophytes",
+        "n-plants-03": "Pteridophytes",
+        "n-plants-04": "Gymnosperms"
+      }
+    },
+    {
+      "subject": "Biology",
+      "unit": 1,
+      "node": "animals",
+      "pages": "15",
+      "note": "Study 3–5 key features and at least two examples per group.",
+      "topics": {
+        "n-animals-01": "Non-chordate classification up to phyla",
+        "n-animals-02": "Chordate classification up to classes"
+      }
+    },
+    {
+      "subject": "Biology",
+      "unit": 2,
+      "node": "morph",
+      "pages": "15",
+      "note": "Include the associated practical work.",
+      "topics": {
+        "n-morph-01": "Flowering plant morphology and modifications",
+        "n-morph-02": "Root, stem and leaf modifications",
+        "n-morph-03": "Cymose and racemose inflorescences",
+        "n-morph-04": "Flower, fruit and seed morphology",
+        "n-morph-05": "Malvaceae (mallow)",
+        "n-morph-06": "Cruciferae (Brassicaceae, mustard)",
+        "n-morph-07": "Leguminosae (Fabaceae, pea)",
+        "n-morph-08": "Compositae (Asteraceae, sunflower)",
+        "n-morph-09": "Gramineae (Poaceae, grass)"
+      }
+    },
+    {
+      "subject": "Biology",
+      "unit": 2,
+      "node": "anatomy",
+      "pages": "15",
+      "note": "Include the associated practical work.",
+      "topics": {
+        "n-anatomy-01": "Plant tissues",
+        "n-anatomy-02": "Anatomy and functions of roots, stems and leaves",
+        "n-anatomy-03": "Inflorescences, flowers, fruits and seeds in practical anatomy and function"
+      }
+    },
+    {
+      "subject": "Biology",
+      "unit": 2,
+      "node": "organ",
+      "pages": "15",
+      "note": "Brief coverage. NTA clarifies that both an insect and a frog are included.",
+      "topics": {
+        "n-organ-01": "Animal tissues",
+        "n-organ-02": "Insect morphology and anatomy",
+        "n-organ-03": "Insect digestion, circulation and respiration",
+        "n-organ-04": "Insect nervous and reproductive systems",
+        "n-organ-05": "Frog morphology and anatomy",
+        "n-organ-06": "Frog digestion, circulation and respiration",
+        "n-organ-07": "Frog nervous and reproductive systems"
+      }
+    },
+    {
+      "subject": "Biology",
+      "unit": 3,
+      "node": "cells",
+      "pages": "15",
+      "topics": {
+        "n-cells-01": "Cell theory and the unit of life",
+        "n-cells-02": "Prokaryotic and eukaryotic structure",
+        "n-cells-03": "Plant and animal cells",
+        "n-cells-04": "Cell envelope, membrane and wall",
+        "n-cells-05": "Endomembrane system, endoplasmic reticulum and Golgi apparatus",
+        "n-cells-06": "Lysosomes and vacuoles",
+        "n-cells-07": "Mitochondria and plastids",
+        "n-cells-08": "Ribosomes and microbodies",
+        "n-cells-09": "Cytoskeleton, cilia, flagella and centrioles",
+        "n-cells-10": "Nuclear membrane, chromatin and nucleolus"
+      }
+    },
+    {
+      "subject": "Biology",
+      "unit": 3,
+      "node": "molecules",
+      "pages": "15",
+      "topics": {
+        "n-molecules-01": "Cell composition and protein structure and function",
+        "n-molecules-02": "Carbohydrate structure and function",
+        "n-molecules-03": "Lipid structure and function",
+        "n-molecules-04": "Nucleic acid structure and function",
+        "n-molecules-05": "Enzyme types, properties and action",
+        "n-molecules-06": "Enzyme classification and nomenclature"
+      }
+    },
+    {
+      "subject": "Biology",
+      "unit": 3,
+      "node": "division",
+      "pages": "15",
+      "topics": {
+        "n-division-01": "Cell cycle",
+        "n-division-02": "Mitosis and its significance",
+        "n-division-03": "Meiosis and its significance"
+      }
+    },
+    {
+      "subject": "Biology",
+      "unit": 4,
+      "node": "photo",
+      "pages": "15",
+      "topics": {
+        "n-photo-01": "Autotrophic nutrition and sites of photosynthesis",
+        "n-photo-02": "Photosynthetic pigments (basics)",
+        "n-photo-03": "Photochemical and biosynthetic phases"
+      }
+    },
+    {
+      "subject": "Biology",
+      "unit": 4,
+      "node": "photo",
+      "pages": "15-16",
+      "topics": {
+        "n-photo-04": "Cyclic and non-cyclic photophosphorylation"
+      }
+    },
+    {
+      "subject": "Biology",
+      "unit": 4,
+      "node": "photo",
+      "pages": "16",
+      "topics": {
+        "n-photo-05": "Chemiosmotic hypothesis",
+        "n-photo-06": "Photorespiration",
+        "n-photo-07": "C3 and C4 pathways",
+        "n-photo-08": "Factors affecting photosynthesis"
+      }
+    },
+    {
+      "subject": "Biology",
+      "unit": 4,
+      "node": "resp",
+      "pages": "16",
+      "topics": {
+        "n-resp-01": "Gas exchange in plants",
+        "n-resp-02": "Glycolysis",
+        "n-resp-03": "Anaerobic fermentation",
+        "n-resp-04": "Aerobic TCA cycle and electron transport system",
+        "n-resp-05": "ATP yield in respiration",
+        "n-resp-06": "Amphibolic pathways",
+        "n-resp-07": "Respiratory quotient"
+      }
+    },
+    {
+      "subject": "Biology",
+      "unit": 4,
+      "node": "growth",
+      "pages": "16",
+      "topics": {
+        "n-growth-01": "Seed germination",
+        "n-growth-02": "Growth phases, rates and conditions",
+        "n-growth-03": "Differentiation, dedifferentiation and redifferentiation",
+        "n-growth-04": "Sequence of plant cell development",
+        "n-growth-05": "Auxin, gibberellin and cytokinin",
+        "n-growth-06": "Ethylene and abscisic acid (ABA)"
+      }
+    },
+    {
+      "subject": "Biology",
+      "unit": 5,
+      "node": "breath",
+      "pages": "16",
+      "note": "Cover named diseases and disorders briefly.",
+      "topics": {
+        "n-breath-01": "Animal respiratory organs (recall)",
+        "n-breath-02": "Human respiratory system",
+        "n-breath-03": "Breathing mechanism and regulation",
+        "n-breath-04": "Gas exchange and transport",
+        "n-breath-05": "Respiratory volumes",
+        "n-breath-06": "Asthma, emphysema and occupational respiratory disorders"
+      }
+    },
+    {
+      "subject": "Biology",
+      "unit": 5,
+      "node": "heart",
+      "pages": "16",
+      "note": "Cover named diseases and disorders briefly.",
+      "topics": {
+        "n-heart-01": "Blood composition and blood groups",
+        "n-heart-02": "Blood coagulation",
+        "n-heart-03": "Lymph composition and functions",
+        "n-heart-04": "Structure of the heart and blood vessels",
+        "n-heart-05": "Cardiac cycle and cardiac output",
+        "n-heart-06": "Electrocardiogram (ECG)",
+        "n-heart-07": "Double circulation",
+        "n-heart-08": "Regulation of heart activity",
+        "n-heart-09": "Hypertension and coronary artery disease",
+        "n-heart-10": "Angina pectoris and heart failure"
+      }
+    },
+    {
+      "subject": "Biology",
+      "unit": 5,
+      "node": "kidney",
+      "pages": "16",
+      "note": "Cover named diseases and disorders briefly.",
+      "topics": {
+        "n-kidney-01": "Ammonotelism, ureotelism and uricotelism",
+        "n-kidney-02": "Human excretory structures and functions",
+        "n-kidney-03": "Urine formation",
+        "n-kidney-04": "Osmoregulation",
+        "n-kidney-05": "Renin–angiotensin system and atrial natriuretic factor",
+        "n-kidney-06": "ADH and diabetes insipidus",
+        "n-kidney-07": "Other organs of excretion",
+        "n-kidney-08": "Uraemia, renal failure, renal calculi and nephritis",
+        "n-kidney-09": "Dialysis and artificial kidney"
+      }
+    },
+    {
+      "subject": "Biology",
+      "unit": 5,
+      "node": "muscle",
+      "pages": "16",
+      "note": "Cover named diseases and disorders briefly.",
+      "topics": {
+        "n-muscle-01": "Ciliary, flagellar and muscular movement",
+        "n-muscle-02": "Skeletal muscle proteins and contraction",
+        "n-muscle-03": "Skeleton and its functions with practical study",
+        "n-muscle-04": "Joints",
+        "n-muscle-05": "Myasthenia gravis, tetany and muscular dystrophy",
+        "n-muscle-06": "Arthritis, osteoporosis and gout"
+      }
+    },
+    {
+      "subject": "Biology",
+      "unit": 5,
+      "node": "neuron",
+      "pages": "16",
+      "note": "Cover named diseases and disorders briefly.",
+      "topics": {
+        "n-neuron-01": "Neurons and nerves",
+        "n-neuron-02": "Central, peripheral and visceral nervous systems",
+        "n-neuron-03": "Nerve impulse generation and conduction"
+      }
+    },
+    {
+      "subject": "Biology",
+      "unit": 5,
+      "node": "hormone",
+      "pages": "16",
+      "note": "Cover named diseases and disorders briefly.",
+      "topics": {
+        "n-hormone-01": "Endocrine glands and hormonal signals",
+        "n-hormone-02": "Hypothalamus, pituitary and pineal gland",
+        "n-hormone-03": "Thyroid and parathyroid glands",
+        "n-hormone-04": "Adrenals, pancreas and gonads",
+        "n-hormone-05": "Hormone action and regulation (basics)",
+        "n-hormone-06": "Underactivity and overactivity of glands",
+        "n-hormone-07": "Dwarfism and acromegaly",
+        "n-hormone-08": "Cretinism, goitre and exophthalmic goitre",
+        "n-hormone-09": "Diabetes and Addison's disease"
+      }
+    },
+    {
+      "subject": "Biology",
+      "unit": 6,
+      "node": "flower",
+      "pages": "17",
+      "topics": {
+        "n-flower-01": "Reproductive structures of a flower",
+        "n-flower-02": "Male and female gametophyte development",
+        "n-flower-03": "Pollination types, agents and examples",
+        "n-flower-04": "Outbreeding mechanisms",
+        "n-flower-05": "Pollen–pistil interaction",
+        "n-flower-06": "Double fertilisation",
+        "n-flower-07": "Endosperm and embryo development",
+        "n-flower-08": "Seed and fruit formation and significance",
+        "n-flower-09": "Apomixis, parthenocarpy and polyembryony"
+      }
+    },
+    {
+      "subject": "Biology",
+      "unit": 6,
+      "node": "human",
+      "pages": "17",
+      "topics": {
+        "n-human-01": "Male and female reproductive systems",
+        "n-human-02": "Microscopic anatomy of testes and ovaries",
+        "n-human-03": "Spermatogenesis and oogenesis",
+        "n-human-04": "Menstrual cycle",
+        "n-human-05": "Fertilisation and development to the blastocyst",
+        "n-human-06": "Implantation",
+        "n-human-07": "Pregnancy and placenta formation (basics)",
+        "n-human-08": "Parturition and lactation (basics)"
+      }
+    },
+    {
+      "subject": "Biology",
+      "unit": 6,
+      "node": "rhealth",
+      "pages": "17",
+      "topics": {
+        "n-rhealth-01": "Reproductive health and prevention of sexually transmitted diseases",
+        "n-rhealth-02": "Birth control and contraception",
+        "n-rhealth-03": "Medical termination of pregnancy (MTP)",
+        "n-rhealth-04": "Amniocentesis",
+        "n-rhealth-05": "Infertility and assisted reproduction (IVF, ZIFT, GIFT overview)"
+      }
+    },
+    {
+      "subject": "Biology",
+      "unit": 7,
+      "node": "genetics",
+      "pages": "17",
+      "topics": {
+        "n-genetics-01": "Mendelian inheritance and variation",
+        "n-genetics-02": "Incomplete dominance and codominance",
+        "n-genetics-03": "Multiple alleles and blood group inheritance",
+        "n-genetics-04": "Pleiotropy",
+        "n-genetics-05": "Polygenic inheritance (basics)",
+        "n-genetics-06": "Genes, chromosomes and the chromosomal theory",
+        "n-genetics-07": "Sex determination in humans, birds and honeybees",
+        "n-genetics-08": "Linkage and crossing over",
+        "n-genetics-09": "Sex-linked haemophilia and colour blindness",
+        "n-genetics-10": "Thalassaemia and Mendelian disorders",
+        "n-genetics-11": "Down, Turner and Klinefelter syndromes"
+      }
+    },
+    {
+      "subject": "Biology",
+      "unit": 7,
+      "node": "dna",
+      "pages": "17",
+      "topics": {
+        "n-dna-01": "Evidence for DNA as genetic material",
+        "n-dna-02": "DNA and RNA structure",
+        "n-dna-03": "DNA packaging",
+        "n-dna-04": "DNA replication",
+        "n-dna-05": "Central dogma",
+        "n-dna-06": "Transcription",
+        "n-dna-07": "Genetic code",
+        "n-dna-08": "Translation and protein biosynthesis",
+        "n-dna-09": "Gene expression and regulation by the lac operon",
+        "n-dna-10": "Genomes and the Human Genome Project",
+        "n-dna-11": "DNA fingerprinting"
+      }
+    },
+    {
+      "subject": "Biology",
+      "unit": 7,
+      "node": "evolution",
+      "pages": "17",
+      "topics": {
+        "n-evolution-01": "Origin of life",
+        "n-evolution-02": "Fossils, comparative anatomy, embryology and molecular evidence",
+        "n-evolution-03": "Darwin and modern evolutionary synthesis",
+        "n-evolution-04": "Variation by mutation and recombination",
+        "n-evolution-05": "Types and examples of natural selection",
+        "n-evolution-06": "Gene flow and genetic drift",
+        "n-evolution-07": "Hardy–Weinberg principle",
+        "n-evolution-08": "Adaptive radiation",
+        "n-evolution-09": "Human evolution"
+      }
+    },
+    {
+      "subject": "Biology",
+      "unit": 8,
+      "node": "health",
+      "pages": "17",
+      "topics": {
+        "n-health-01": "Health, disease, pathogens and parasites",
+        "n-health-02": "Malaria, filariasis and ascariasis",
+        "n-health-03": "Typhoid, pneumonia and common cold",
+        "n-health-04": "Amoebiasis and ringworm",
+        "n-health-05": "Dengue and chikungunya",
+        "n-health-06": "Immunology basics and vaccines",
+        "n-health-07": "Cancer",
+        "n-health-08": "HIV and AIDS",
+        "n-health-09": "Adolescence and misuse of drugs, alcohol and tobacco"
+      }
+    },
+    {
+      "subject": "Biology",
+      "unit": 8,
+      "node": "microbe",
+      "pages": "18",
+      "topics": {
+        "n-microbe-01": "Microbes in household food processing",
+        "n-microbe-02": "Industrial uses of microbes",
+        "n-microbe-03": "Sewage treatment and energy generation",
+        "n-microbe-04": "Biocontrol and biofertilisers"
+      }
+    },
+    {
+      "subject": "Biology",
+      "unit": 9,
+      "node": "biotech",
+      "pages": "18",
+      "topics": {
+        "n-biotech-01": "Genetic engineering and recombinant DNA technology"
+      }
+    },
+    {
+      "subject": "Biology",
+      "unit": 9,
+      "node": "biouse",
+      "pages": "18",
+      "topics": {
+        "n-biouse-01": "Human insulin and vaccines in biotechnology",
+        "n-biouse-02": "Gene therapy",
+        "n-biouse-03": "Genetically modified organisms and Bt crops",
+        "n-biouse-04": "Transgenic animals",
+        "n-biouse-05": "Biosafety, biopiracy and patents"
+      }
+    },
+    {
+      "subject": "Biology",
+      "unit": 10,
+      "node": "population",
+      "pages": "18",
+      "topics": {
+        "n-population-01": "Organisms and environment",
+        "n-population-02": "Mutualism and competition",
+        "n-population-03": "Predation and parasitism",
+        "n-population-04": "Population growth, birth and death rates",
+        "n-population-05": "Age distribution"
+      }
+    },
+    {
+      "subject": "Biology",
+      "unit": 10,
+      "node": "ecology",
+      "pages": "18",
+      "topics": {
+        "n-ecology-01": "Ecosystem patterns and components",
+        "n-ecology-02": "Productivity and decomposition",
+        "n-ecology-03": "Energy flow",
+        "n-ecology-04": "Pyramids of numbers, biomass and energy"
+      }
+    },
+    {
+      "subject": "Biology",
+      "unit": 10,
+      "node": "conservation",
+      "pages": "18",
+      "topics": {
+        "n-conservation-01": "Biodiversity patterns and importance",
+        "n-conservation-02": "Biodiversity loss and conservation",
+        "n-conservation-03": "Biodiversity hotspots",
+        "n-conservation-04": "Endangered organisms and extinction",
+        "n-conservation-05": "Red Data Book",
+        "n-conservation-06": "Biosphere reserves, national parks and sanctuaries",
+        "n-conservation-07": "Sacred groves"
+      }
+    }
+  ]
+}

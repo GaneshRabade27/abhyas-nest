@@ -1,3 +1,4 @@
+import { readFileSync } from 'node:fs';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { execFileSync } from 'node:child_process';
@@ -130,7 +131,7 @@ test('portable build contains all three courses and English-only materials', () 
   assert.doesNotMatch(html, /[\u0900-\u097f]/);
   for (const c of Object.values(courses)) assert.ok(html.includes(c.url));
   assert.ok(html.includes('View study path'));
-  assert.ok(html.includes('v0.2.0'));
+  assert.ok(html.includes('v' + JSON.parse(readFileSync('package.json', 'utf8')).version));
 });
 test('CLI returns the same route as the library', () => {
   const result = execFileSync(process.execPath, ['tools/cli.js', 'path', 'advanced', 'spin'], {

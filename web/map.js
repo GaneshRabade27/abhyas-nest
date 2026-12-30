@@ -1,5 +1,5 @@
 // Data and actions are shared by the standalone file and the local API client.
-const courses = buildCourses(CONFIG.syllabus);
+const courses = attachSubtopics(buildCourses(CONFIG.syllabus),CONFIG.subtopics,CONFIG.neet);
 let mapFocus = 'current',
   mapSearch = '',
   mapMode = 'All';
@@ -83,6 +83,7 @@ function renderMap() {
       <div class="card directory">
         <div class="row directory-title"><h2>${n.subject}</h2><span class="unit-count">${course.units.filter(u => u.subject === n.subject).length} ${group.toLowerCase()}s</span></div>
         <div class="search-wrap">${icon('Search', 17)}<input type="search" id="map-search" aria-label="Search across all subjects" placeholder="Search all subjects" value="${esc(mapSearch)}" autocomplete="off"></div>
+        ${btn('map-scope','Check syllabus coverage','BookOpen','link scope-btn')}
         <div class="map-filters" role="group" aria-label="Topic progress">${['All', 'Ready', 'Started', 'Done'].map(f => btn('map-filter', f, '', f === mapMode ? 'chosen' : '', f, 'aria-pressed="' + (f === mapMode) + '"')).join('')}</div>
         <div id="topic-list"></div>
       </div>
@@ -186,7 +187,8 @@ function fillDetail() {
      <div class="row"><div class="check-count"><h3>Study checklist</h3><span class="count">${p.done} / ${p.total}</span></div>${btn('map-toggle', p.complete ? 'Clear checks' : 'Mark all done', p.complete ? 'RotateCcw' : 'CheckCheck', 'link', 'all')}</div>
      <div class="checklist-items">${n.skills.map((item, i) => `<button class="skill ${p.selected.includes(item) ? 'checked' : ''}" data-act="map-toggle" role="checkbox" aria-checked="${p.selected.includes(item)}" data-v="${i}"><i>${p.selected.includes(item) ? icon('Check', 14) : ''}</i><span>${esc(item)}</span></button>`).join('')}</div>
      ${index >= 0 && related ? `<p class="map-fine">Related practice covers the broader topic of ${esc(n.practice)}.</p>` : ''}
-   </div>`;
+   </div>
+   ${subtopicPanel(n,c)}`;
   graphResize?.disconnect();
   graphResize?.observe($('.graph-space'));
   redrawEdges();
@@ -210,6 +212,33 @@ function sourceDialog() {
 }
 async function mapAction(action, v) {
   const c = courseNow();
+  if (action === 'map-scope') return openScope();
+  if (action === 'map-subcheck') {
+    await change(s=>toggleSubtopic(s,c,v));
+    fillDetail();
+    document.querySelector('[data-act="map-subcheck"][data-v="'+v+'"]')?.focus({preventScroll:true});
+    return;
+  }
+  if (action === 'map-open-sub' || action === 'map-focus') {
+    const row=(c.syllabusTopics || c.scope).find(t=>t.id===v && t.status==='direct');
+    check(row,'No direct match for this exam.');
+    if (action==='map-open-sub') {
+      await mapAction('map-node',row.nodeId);
+      const target=document.querySelector('[data-act="map-subcheck"][data-v="'+v+'"]');
+      target?.focus({preventScroll:true});
+      target?.scrollIntoView({block:'center'});
+      return;
+    }
+    if (state.planner?.[exam]?.focus!==v) {
+      await change(s=>{
+        const plan=(s.planner ||= {})[exam] ||= planDefaults();
+        plan.target=row.nodeId;
+        plan.focus=v;
+      });
+    }
+    navigate('Planner');
+    return;
+  }
   if (action === 'map-path') return studyDialog();
   if (action === 'map-source') return sourceDialog();
   if (action === 'map-download') return download('abhyas-' + exam + '-' + c.sourceYear + '.json', JSON.stringify(c, null, 2));
@@ -262,4 +291,76 @@ async function mapAction(action, v) {
   });else if (within) $('#topic-list .highlight')?.focus({
     preventScroll: true
   });
+}
+
+// Extra practice detail is kept separate from the original checklist and scores.
+function subtopicPanel(n,c) {
+  if (!n.subtopics.length) return '';
+  const done=state.subtopics?.[exam] || [];
+  const count=n.subtopics.filter(t=>done.includes(t.id)).length;
+  const pages=[...new Set(n.subtopics.map(t=>t.pages))];
+  const note=n.subtopics.find(t=>t.note)?.note;
+  return `<section class="map-inner sub-panel" id="sub-panel">
+    <div class="row"><h3>${c.syllabusTopics?'NEET syllabus':'Matched subtopics'}</h3><span class="count">${count} / ${n.subtopics.length}</span></div>
+    <p>Separate self-checks for this topic. ${c.sourceYear} PDF · ${pages.map(p=>
+      `<a class="source-url" href="${c.pdf}#page=${parseInt(p)}" target="_blank" rel="noopener noreferrer">p. ${p}</a>`).join(' · ')}</p>
+    ${note?`<p>${esc(note)} ${n.id==='organ'?`<a class="source-url" href="${c.faq}" target="_blank" rel="noopener noreferrer">NTA FAQ</a>`:''}</p>`:''}
+    ${n.subtopics.map(t=>{
+      const tick=done.includes(t.id);
+      const chosen=state.planner?.[exam]?.focus===t.id;
+      return `<div class="sub-row"><button class="skill ${tick?'checked':''}" data-act="map-subcheck" role="checkbox" aria-checked="${tick}" data-v="${t.id}"><i>${tick?icon('Check',14):''}</i><span>${esc(t.title)}</span></button>
+        ${chosen?btn('map-focus','View plan','','link',t.id):tick?'':btn('map-focus','Set target','','link',t.id,'aria-label="Set target for '+esc(t.title)+'"')}</div>`;
+    }).join('')}
+  </section>`;
+}
+function openScope() {
+  const c=courseNow();
+  const syllabus=c.syllabusTopics;
+  const counts=new Map();
+  for (const t of c.scope) counts.set(t.status,(counts.get(t.status)||0)+1);
+  const descriptions={
+    direct:'The selected reference names this concept or a clear equivalent. Check its limits in the PDF.',
+    partial:'Only part of each entry matches. Read the limits before studying.',
+    related:'These examples or methods support a unit but are not independently specified.',
+    unlisted:'No clear match was found in this subject. This does not establish an explicit exclusion.',
+    excluded:'The reference specifically excludes this material.',
+    review:'The source label is unclear. These entries need review.'
+  };
+  modal('Check syllabus coverage',`<p>${tracks[exam]} · ${c.sourceYear}${c.provisional?' reference (provisional for 2027)':''} · Checked ${c.checked}</p>
+    ${syllabus?`<p>${syllabus.length} study entries grouped by Abhyas Nest across ${c.units.length} NMC units. Follow each page link for the exact wording.</p>
+      ${state.neetArchive?'<p>Some earlier checks or targets are archived in your backup. Choose a new focus for those topics.</p>':''}`:''}
+    <div class="scope-fields">
+    ${syllabus?`<select id="scope-view" aria-label="Choose syllabus or comparison">
+      <option value="">All NEET subjects (${syllabus.length})</option>
+      ${c.subjects.map(s=>`<option value="${s}">${s} (${syllabus.filter(t=>t.subject===s).length})</option>`).join('')}
+      <option value="compare">Study list comparison (${c.scope.length})</option></select>`:''}
+    <input type="search" id="scope-text" aria-label="Search entries" placeholder="Find a chapter or subtopic">
+    <select id="scope-status" aria-label="Filter by match"><option value="">All entries (${c.scope.length})</option>
+      ${Object.keys(descriptions).filter(k=>counts.has(k)).map(k=>`<option value="${k}">${scopeLabels[k]} (${counts.get(k)})</option>`).join('')}</select>
+    </div><p id="scope-note"></p><div id="scope-list" tabindex="0" aria-label="Matching entries"></div>
+    <a class="source-url" href="${c.pdf}" target="_blank" rel="noopener noreferrer">Official PDF · ${c.sourceYear}</a>`);
+  function refresh() {
+    const view=$('#scope-view')?.value;
+    const primary=syllabus && view!=='compare';
+    $('#scope-status').hidden=!!primary;
+    const status=primary?'':$('#scope-status').value;
+    const words=$('#scope-text').value.toLowerCase().replace(/[’']/g,'').trim().split(/\s+/);
+    const hits=(primary?syllabus:c.scope).filter(t=>(!primary || !view || view===t.subject) && (!status || t.status===status) && words.every(w=>
+      [t.area,t.chapter,t.title,t.alias,t.section,'unit '+t.unit].join(' ').toLowerCase().replace(/[’']/g,'').includes(w)));
+    $('#scope-note').textContent=hits.length+(hits.length===1?' result. ':' results. ')+(primary?'Select a study entry to check it or set a target.':
+      descriptions[status] || 'Only direct matches from the study lists can be set as targets.');
+    const list=$('#scope-list');
+    list.innerHTML=hits.map(t=>`<article>
+      <small>${esc(t.area)} · ${primary?'Unit '+t.unit+' · ':''}${esc(t.chapter)}</small>
+      <b>${esc(t.title)}</b>
+      ${primary?'':`<span class="scope-label ${t.status}">${scopeLabels[t.status]}</span>`}
+      ${t.note?'<p>'+esc(t.note)+'</p>':''}
+      ${t.pages?`<a class="source-url" href="${c.pdf}#page=${parseInt(t.pages)}" target="_blank" rel="noopener noreferrer">${esc(t.section)} · p. ${t.pages}</a>`:''}
+      ${t.status==='direct'?btn('map-open-sub','Open subtopic','BookOpen','link',t.id):''}</article>`).join('') || '<p>No matches. Try a shorter phrase or change the filter.</p>';
+    list.scrollTop=0;
+  }
+  if (syllabus) $('#scope-view').onchange=refresh;
+  $('#scope-status').onchange=refresh;
+  $('#scope-text').oninput=refresh;
+  refresh();
 }

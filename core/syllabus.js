@@ -1,3 +1,4 @@
+import {validateSubtopics} from './subtopics.js';
 // A curriculum is checked once, then projected into independent exam graphs.
 // The order of the official source is separate from the suggested learning order.
 function requireMap(value, message) {
@@ -74,7 +75,7 @@ export function buildCourse(data, exam) {
     provisional: source.sourceYear !== data.targetYear,
     source: source.source,
     url: source.url,
-    checked: data.checked,
+    checked: source.checked || data.checked,
     subjects,
     units,
     nodes,
@@ -111,13 +112,14 @@ export function matchingNodes(course, text) {
   const normalise = s => s.toLowerCase().replace(/[’']/g, '').replace(/[^a-z0-9]+/g, ' ').trim();
   const words = normalise(text).split(/\s+/);
   return course.nodes.filter(n => {
-    const fields = normalise([n.subject, n.name, n.unitName, n.practice, n.keywords, ...n.skills].join(' '));
+    const fields = normalise([n.subject, n.name, n.unitName, n.practice, n.keywords, ...n.skills, ...(n.subtopics || []).map(t=>[t.title,t.alias].join(" "))].join(' '));
     return words.every(w => fields.includes(w));
   });
 }
 // Older profiles have no syllabus property. Store checked skills by text to avoid
 // assigning credit to the wrong skill if a checklist is reordered.
 export function validateProgress(state, courses) {
+  validateSubtopics(state,courses);
   if (state.syllabus === undefined) return;
   const record = r => r && typeof r === 'object' && !Array.isArray(r);
   requireMap(record(state.syllabus), 'Invalid syllabus progress.');

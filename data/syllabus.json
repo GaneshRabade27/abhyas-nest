@@ -1,7 +1,7 @@
 {
   "version": 1,
   "targetYear": 2027,
-  "checked": "2026-12-28",
+  "checked": "2026-12-29",
   "exams": {
     "jee": {
       "sourceYear": 2027,
@@ -137,6 +137,7 @@
       }
     },
     "neet": {
+      "checked": "2026-12-30",
       "sourceYear": 2026,
       "source": "NMC / NTA · Undergraduate",
       "url": "https://neet.nta.nic.in/document/syllabus-for-neet-ug-2026-examination/",

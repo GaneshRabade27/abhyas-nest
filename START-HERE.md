@@ -2,6 +2,12 @@
 
 Extract the release ZIP. Open `dist/index.html` in a current browser. Use the same file location and browser each time. The study map and included practice work offline. Opening an official syllabus link requires an internet connection.
 
+## Check a subtopic
+
+For NEET UG, choose **Syllabus → Check syllabus coverage** and select Physics, Chemistry or Biology. Try **Eddy currents**, **Haloform reaction** or **Double fertilisation**. Open a result, then select **Set target** to put it in your plan. The optional **Study list comparison** shows the earlier Physics and Chemistry labels and their limits. The app works offline. The PDF links need internet access.
+
+Select **Syllabus → Check syllabus coverage**. Choose the exam first. Search for a label or filter by status, then follow the page link to review the official section. Use **Open subtopic → Set target** for a direct match. Tick a subtopic to record a self-check separately from the parent checklist. Export a backup before switching builds. See the [review guide](docs/SUBTOPICS.md).
+
 ## Find a starting point
 
 1. In **Syllabus**, select your exam. Click the year beneath the title to check the source. For 2027 preparation, the JEE Advanced and NEET UG maps still use 2026 references.
@@ -11,6 +17,14 @@ Extract the release ZIP. Open `dist/index.html` in a current browser. Use the sa
 5. Select **Practice** when offered. **Related practice** opens a broader question set. Some topics have a checklist only. The **Dashboard** also offers mixed practice.
 
 Try **GOC** to find organic chemistry, or switch to **NEET UG** and search for **Hardy**. Search spans all subjects in your chosen exam.
+
+## Make a study plan
+
+1. Open **Planner → Edit plan**. Choose your available days and daily minutes. Leave **Balanced study** selected or choose a topic, such as Current electricity.
+2. Open today’s first block. A review from a practice set starts a retry. For an imported mock, use **View result** and redo the named questions on your own paper.
+3. Tick **Done** after a block of work. When you start a quiz from a plan, submitting it today automatically records the block. Use **Undo** to reopen a block. Scores and checklist progress have their own controls.
+4. The next six dates preview your suggested work. Only today’s blocks can be marked done. Check **Mistake analysis** for repeated topics and the latest question review. Choose a reason on a missed question to make the feedback more specific.
+5. **Export analysis & plan** includes personal results and labels. Keep this file private. Use **Export backup** for recovery.
 
 ## Review a mock
 
