@@ -2,9 +2,13 @@
 
 Extract the release ZIP. Open `dist/index.html` in a current browser. Use the same file location and browser each time. The study map and included practice work offline. Opening an official syllabus link requires an internet connection.
 
+## Try Mathematics
+
+Select JEE Main or JEE Advanced and choose **Dashboard → Maths practice**. Under the graph, select a whole topic or subtopic. Start with Easy (4), Medium (3), Hard (3) or All (10). Submit the set to see the worked steps. Use **Mistake book** to retry missed questions. JEE Main offers 740 Mathematics questions and JEE Advanced offers 1,030. The two exams share 660 of them.
+
 ## Using the reviewed questions
 
-Choose **Syllabus → Physics** or **Syllabus → Chemistry**. The subject practice panel shows **AI Reviewed · Teacher Review Pending** once, before you start a set. The separate 64-question starter pack is outside this review.
+Choose **Syllabus** and open Physics, Chemistry or Mathematics. The subject practice panel shows **AI Reviewed · Teacher Review Pending** once, before you start a set. The separate 64-question starter pack is outside this review.
 
 Before changing files, use **Export backup** in your old app. Use **Restore backup** in this copy if your history does not appear. In an older result, **Earlier draft** marks the original question and score. Read the updated answer below it. A new attempt uses the revised question.
 

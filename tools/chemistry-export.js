@@ -3,7 +3,7 @@ import {courses} from '../core/catalog.js';
 import {tracks} from '../core/index.js';
 
 if (process.argv.includes('--json')) {
-  process.stdout.write(JSON.stringify({subject:'Chemistry',version:'0.4.0-beta.3',aiReviewStatus:'ai_reviewed',reviewStatus:'pending',sets:[...chemistry.index.values()]},null,2)+'\n');
+  process.stdout.write(JSON.stringify({subject:'Chemistry',version:'0.4.0-beta.4',aiReviewStatus:'ai_reviewed',reviewStatus:'pending',sets:[...chemistry.index.values()]},null,2)+'\n');
 } else {
   // Preserve the fixed option order in the review sheet. The app shuffles options.
   const cell = value => {

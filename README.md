@@ -4,6 +4,10 @@ Abhyas Nest is an open-source syllabus explorer and practice app for JEE Main Pa
 
 [Student guide](START-HERE.md) · [Curriculum index](docs/SYLLABUS.md) · [Local API](docs/API.md) · [Contributing](CONTRIBUTING.md) · [Pilot plan](docs/PILOT.md)
 
+## v0.4.0 beta 4 · Mathematics practice
+
+Open `dist/index.html` in a browser and choose JEE Main or JEE Advanced. Select **Dashboard → Maths practice**. The 111 Mathematics sets add 1,110 English questions to Physics and Chemistry for a total of 7,260 subject practice items. Each set contains 4 Easy, 3 Medium and 3 Hard questions. All have had an AI review. Teacher review is pending. See [Mathematics coverage, verification and report commands](docs/MATHEMATICS.md).
+
 ## v0.4.0 beta 3 · Physics and Chemistry review
 
 The 615 sets contain 6,150 English questions. All have had an AI review. Teacher review is pending. [Read the review methods, corrections and limitations](docs/AI-REVIEW.md). Run `node tools/verify-practice.js > review.csv` to reproduce the question-by-question report.

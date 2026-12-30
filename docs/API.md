@@ -2,6 +2,12 @@
 
 Use `jee` (JEE Main Paper 1), `advanced` (JEE Advanced) or `neet` (NEET UG). All examples use UTF-8. An application can import `core/index.js` directly, including from a browser module. No DOM or server is required for the engine.
 
+## Mathematics practice in beta 4
+
+`GET /api/v1/maths/:exam/:target` returns ten questions, their zero-based keys, solutions, levels, exam paths and separate AI and teacher review statuses. The spelling `/api/v1/mathematics/` also works. Try `/api/v1/maths/jee/sets` or `/api/v1/maths/advanced/t47-05`. NEET UG and unsupported target paths return 404. Use the existing grade endpoint to submit answers.
+
+New sessions store `practiceEdition: 4`. Physics and Chemistry keep their beta 3 question IDs and keys. The Mathematics module is exported as `./maths`. See [Mathematics practice](MATHEMATICS.md).
+
 ## Beta 3 practice editions
 
 Physics and Chemistry items expose `aiReviewStatus: "ai_reviewed"` alongside `reviewStatus: "pending"` for teacher review. See [review methods](AI-REVIEW.md). The browser records `practiceEdition: 3` on new sessions. If a historical session lacks this field, `asAttempted(question, session)` from `core/previous-editions.js` retrieves the older text for changed items. All option indices used for grading are stable across these editions.

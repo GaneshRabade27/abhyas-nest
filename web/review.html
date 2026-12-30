@@ -47,12 +47,27 @@ const data=__REVIEW_DATA__;
 const el=id=>document.getElementById(id);
 const escapeText=s=>String(s).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;');
 const number=n=>n.toLocaleString('en-US');
-const groups=[
+const mathsOnly=data[0].subject==='Mathematics';
+if(mathsOnly){
+  document.title='Abhyas Nest · Mathematics review';
+  document.querySelector('.logo').textContent='ABHYAS NEST   /   v0.4.0 beta 4';
+  document.querySelector('h1').textContent='Mathematics review';
+  document.querySelector('header p').textContent='1,110 questions across 22 topics and 89 subtopics. Each set includes 4 Easy, 3 Medium and 3 Hard questions.';
+  document.querySelector('header small').textContent='All answer checks passed. Choices appear in export order. The practice app shuffles them.';
+  const selector=el('subject');
+  selector.parentElement.firstChild.textContent='Exam';
+  selector.replaceChildren(new Option('Both exams',''),new Option('JEE Main','0'),new Option('JEE Advanced','1'));
+  document.querySelector('footer').textContent='Nine exercises in each set share a setting. The final problem stands alone. Checks use separate reference calculations, including numerical approximations for some calculus problems. Difficulty levels are estimates. Independent teacher review is pending.';
+}
+const groups=mathsOnly?[
+  ['All questions',()=>true],['Whole topics',q=>q.change==='Topic'],['Subtopics',q=>q.change==='Subtopic'],
+  ['Joint constraints',q=>q.mode==='Intersect constraints and sum'],['Individual challenges',q=>q.mode==='Individual challenge']
+]:[
   ['All questions',()=>true],['All revisions',q=>!!q.old],['Answer changes',q=>q.change==='Answer text or value'],
   ['Other choices',q=>q.change==='Other options'],['Question or solution',q=>q.change==='Question or explanation']
 ];
 const pageSize=12;
-let filter=2,page=0;
+let filter=mathsOnly?0:2,page=0;
 const textIndex=data.map(q=>[q.id,q.topic,...q.paths,q.prompt,q.note,...q.options].join(' ').toLowerCase());
 function choices(q) {
   return '<ol type="A">'+q.options.map((o,i)=>'<li class="'+(i===q.key?'correct':'')+'">'+escapeText(o)+(i===q.key?' ✓':'')+'</li>').join('')+'</ol>';
@@ -72,7 +87,7 @@ function card(q,index) {
 }
 function draw() {
   const term=el('search').value.trim().toLowerCase(),subject=el('subject').value,level=el('level').value;
-  const selected=data.filter((q,i)=>(!subject||q.subject===subject)&&(!level||q.level===level)&&textIndex[i].includes(term));
+  const selected=data.filter((q,i)=>(!subject||(mathsOnly?q.paths[Number(subject)]:q.subject===subject))&&(!level||q.level===level)&&textIndex[i].includes(term));
   el('totals').innerHTML=groups.map(([name,pick],i)=>'<button data-filter="'+i+'" aria-pressed="'+(i===filter)+'"><b>'+number(selected.filter(pick).length)+'</b>'+name+'</button>').join('');
   const matches=selected.filter(groups[filter][1]),start=pageSize*page;
   el('count').textContent=matches.length?number(start+1)+'–'+number(Math.min(start+pageSize,matches.length))+' of '+number(matches.length)+' · '+groups[filter][0]:'No matches. Reset filters or select All questions.';

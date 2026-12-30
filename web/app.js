@@ -178,7 +178,7 @@ function home() {
  </div></section>
  <div class="layout">
  <section class="card topics"><div class="row"><h2>Practice by topic</h2>${ib('search', 'Search', 'Search topics')}</div>
- <div class="buttons bank-jump">${btn('map-subject','Chemistry practice','FlaskConical','outline','Chemistry')}${btn('map-subject','Physics practice','Atom','outline','Physics')}</div>
+ <div class="buttons bank-jump">${btn('map-subject','Chemistry practice','FlaskConical','outline','Chemistry')}${btn('map-subject','Physics practice','Atom','outline','Physics')}${exam!=='neet'?btn('map-subject','Maths practice','SquareFunction','outline','Mathematics'):''}</div>
  <input class="search" id="search" type="search" aria-label="Search topics" placeholder="Find a topic…" ${query ? '' : 'hidden'} value="${esc(query)}">
  <div class="tabs">${['All', ...subjects[exam]].map(s => btn('filter', s, '', filter === s ? 'on' : '', s)).join('')}</div><div id="topics"></div></section>
  <aside><section class="card weekly"><div class="row"><h2>Last 7 days</h2>${icon('CalendarDays', 20)}</div><div class="stats"><div><strong>${a.n}</strong><p>Questions</p></div><div><strong>${percent(a.accuracy)}</strong><p>Accuracy</p></div><div><strong>${new Set(past.filter(s => dayOf(s.at) > d - 7).map(h => dayOf(h.at))).size}<small> / 7</small></strong><p>Active days</p></div></div><div class="days">${days}</div></section>
@@ -288,7 +288,7 @@ async function saveSession(name, kind, items) {
     exam,
     name,
     kind,
-    practiceEdition: 3,
+    practiceEdition: 4,
     items,
     at: Date.now(),
     uid: Date.now().toString(36) + '-' + Math.random().toString(36).slice(2)

@@ -7,7 +7,7 @@ import { DatabaseSync } from 'node:sqlite';
 import { randomUUID } from 'node:crypto';
 import { mkdirSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
-import { build, starter, physics, chemistry, drafts } from './tools/build.js';
+import { build, starter, physics, chemistry, maths, drafts } from './tools/build.js';
 import { grade, summarize, analyzeMock, newState, validateState, check } from './core/index.js';
 
 // Loopback only. A browser cookie separates profiles on the local machine.
@@ -37,10 +37,10 @@ export function makeServer(filename = ':memory:') {
       });
       const route = req.method + ' ' + req.url;
       if (route === 'GET /') return send(200, html, true);
-      const practicePath=/^GET \/api\/v1\/(physics|chemistry)\/(jee|advanced|neet)\/([a-z0-9-]+)$/.exec(route);
+      const practicePath=/^GET \/api\/v1\/(physics|chemistry|maths|mathematics)\/(jee|advanced|neet)\/([a-z0-9-]+)$/.exec(route);
       if (practicePath) {
         const [,subject,exam,id]=practicePath;
-        const set=(subject==='physics'?physics:chemistry).index.get(id);
+        const set=({physics,chemistry,maths,mathematics:maths})[subject].index.get(id);
         if (!set?.paths[exam]) return send(404,{error:'Unknown practice target for this exam.'});
         return send(200,{exam,id,...set.paths[exam],questions:set.questions.map(q=>({...q,topic:q.paths[exam].title}))});
       }

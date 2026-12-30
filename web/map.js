@@ -2,8 +2,9 @@
 const courses = attachSubtopics(buildCourses(CONFIG.syllabus),CONFIG.subtopics,CONFIG.neet);
 const physics = makePhysicsBank(courses);
 const chemistry = makeChemistryBank(courses);
-const drafts = combineDrafts(physics,chemistry);
-const practiceBanks={Physics:physics,Chemistry:chemistry};
+const maths = makeMathsBank(courses);
+const drafts = combineDrafts(physics,chemistry,maths);
+const practiceBanks={Physics:physics,Chemistry:chemistry,Mathematics:maths};
 const practiceId=(n,sub)=>n.subject==='Physics'?physicsTargetId(n.id,sub):sub||n.id;
 let mapFocus = 'current',
   mapSearch = '',
@@ -218,13 +219,13 @@ function sourceDialog() {
 }
 async function mapAction(action, v) {
   const c = courseNow();
-  if (action === 'map-physics' || action === 'map-chemistry') {
+  if (action === 'map-physics' || action === 'map-chemistry' || action === 'map-mathematics') {
     const {subject}=focusNode();
     const target=practiceBanks[subject]?.index.get($('#'+subject.toLowerCase()+'-target').value);
     check(target?.paths[exam]?.nodeId===mapFocus, 'Choose a topic in '+subject+'.');
     const rows=target.questions.filter(q=>v==='All' || q.difficulty===v);
     check(rows.length,'Choose a difficulty.');
-    start(rows,subject+' draft · '+target.paths[exam].title+' · '+v);
+    start(rows,subject+' practice · '+target.paths[exam].title+' · '+v);
     return;
   }
   if (action === 'map-scope') return openScope();
@@ -313,9 +314,9 @@ async function mapAction(action, v) {
 // Extra practice detail is kept separate from the original checklist and scores.
 function subjectPanel(n) {
   const kind=n.subject.toLowerCase();
-  const mix=n.subject==='Chemistry'?chemistryMix:physicsMix;
+  const mix={Chemistry:chemistryMix,Physics:physicsMix,Mathematics:mathsMix}[n.subject];
   const labels=[{id:n.id,title:'Whole topic · '+n.name},
-    ...n.subtopics.map(t=>({id:practiceId(n,t.id),title:t.title}))];
+    ...n.subtopics.map(t=>({id:practiceId(n,t.id),title:n.subject==='Mathematics'?mathsTitle(n,t):t.title}))];
   const focus=state.planner?.[exam]?.focus;
   const selected=practiceId(n,focus);
   const attempted=new Set(hist().flatMap(s=>s.items.filter(r=>r.id && r.status!=='skipped').map(r=>r.id)));
@@ -346,7 +347,7 @@ function subtopicPanel(n,c) {
     ${n.subtopics.map(t=>{
       const tick=done.includes(t.id);
       const chosen=state.planner?.[exam]?.focus===t.id;
-      return `<div class="sub-row"><button class="skill ${tick?'checked':''}" data-act="map-subcheck" role="checkbox" aria-checked="${tick}" data-v="${t.id}"><i>${tick?icon('Check',14):''}</i><span>${esc(t.title)}</span></button>
+      return `<div class="sub-row"><button class="skill ${tick?'checked':''}" data-act="map-subcheck" role="checkbox" aria-checked="${tick}" data-v="${t.id}"><i>${tick?icon('Check',14):''}</i><span>${esc(n.subject==='Mathematics'?mathsTitle(n,t):t.title)}</span></button>
         ${chosen?btn('map-focus','View plan','','link',t.id):tick?'':btn('map-focus','Set target','','link',t.id,'aria-label="Set target for '+esc(t.title)+'"')}</div>`;
     }).join('')}
   </section>`;

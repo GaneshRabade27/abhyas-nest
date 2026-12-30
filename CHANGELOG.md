@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.4.0-beta.4 · Unreleased
+
+- Add 1,110 Mathematics questions for all 22 topics and 89 directly mapped subtopics across the two JEE maps. Keep NEET UG unchanged.
+- Add Mathematics to subject practice, grading, saved history, mistakes and the local HTTP API. Distinguish similarly named conic sections.
+- Add per-question AI review, reproducible checks, CSV and searchable HTML reports. Human teacher review is pending.
+
 ## 0.4.0-beta.3 · Unreleased
 
 - Run an AI review of all 6,150 Physics and Chemistry drafts. Revise 250 Physics and 333 Chemistry questions. In 49 of these, the keyed answer text or value changes.
