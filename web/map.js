@@ -3,8 +3,9 @@ const courses = attachSubtopics(buildCourses(CONFIG.syllabus),CONFIG.subtopics,C
 const physics = makePhysicsBank(courses);
 const chemistry = makeChemistryBank(courses);
 const maths = makeMathsBank(courses);
-const drafts = combineDrafts(physics,chemistry,maths);
-const practiceBanks={Physics:physics,Chemistry:chemistry,Mathematics:maths};
+const biology = makeBiologyBank(courses);
+const drafts = combineDrafts(physics,chemistry,maths,biology);
+const practiceBanks={Physics:physics,Chemistry:chemistry,Mathematics:maths,Biology:biology};
 const practiceId=(n,sub)=>n.subject==='Physics'?physicsTargetId(n.id,sub):sub||n.id;
 let mapFocus = 'current',
   mapSearch = '',
@@ -219,13 +220,13 @@ function sourceDialog() {
 }
 async function mapAction(action, v) {
   const c = courseNow();
-  if (action === 'map-physics' || action === 'map-chemistry' || action === 'map-mathematics') {
+  if (action === 'map-physics' || action === 'map-chemistry' || action === 'map-mathematics' || action === 'map-biology') {
     const {subject}=focusNode();
     const target=practiceBanks[subject]?.index.get($('#'+subject.toLowerCase()+'-target').value);
     check(target?.paths[exam]?.nodeId===mapFocus, 'Choose a topic in '+subject+'.');
     const rows=target.questions.filter(q=>v==='All' || q.difficulty===v);
     check(rows.length,'Choose a difficulty.');
-    start(rows,subject+' practice · '+target.paths[exam].title+' · '+v);
+    start(rows,(target.branch||subject)+' practice · '+target.paths[exam].title+' · '+v);
     return;
   }
   if (action === 'map-scope') return openScope();
@@ -242,7 +243,10 @@ async function mapAction(action, v) {
       await mapAction('map-node',row.nodeId);
       const target=document.querySelector('[data-act="map-subcheck"][data-v="'+v+'"]');
       const picker=$('#'+focusNode().subject.toLowerCase()+'-target');
-      if (picker) picker.value=practiceId(focusNode(),v);
+      if (picker) {
+        picker.value=practiceId(focusNode(),v);
+        if(picker.id==='biology-target')$('#biology-choice').textContent=biologyChoice(picker.value);
+      }
       target?.focus({preventScroll:true});
       target?.scrollIntoView({block:'center'});
       return;
@@ -311,23 +315,38 @@ async function mapAction(action, v) {
   });
 }
 
+function biologyChoice(id){
+  const {paths,branch,lectures,scope}=biology.index.get(id);
+  const from=lectures.length?' · '+branch+' lecture'+(lectures.length>1?'s ':' ')+lectures.join(', '):'';
+  const extra=scope==='Planner extra'?' · Outside the syllabus checklist':'';
+  return paths.neet.title+from+extra;
+}
+
 // Extra practice detail is kept separate from the original checklist and scores.
 function subjectPanel(n) {
   const kind=n.subject.toLowerCase();
-  const mix={Chemistry:chemistryMix,Physics:physicsMix,Mathematics:mathsMix}[n.subject];
+  const mix={Chemistry:chemistryMix,Physics:physicsMix,Mathematics:mathsMix,Biology:biologyMix}[n.subject];
   const labels=[{id:n.id,title:'Whole topic · '+n.name},
     ...n.subtopics.map(t=>({id:practiceId(n,t.id),title:n.subject==='Mathematics'?mathsTitle(n,t):t.title}))];
+  const bio=n.subject==='Biology';
+  if(bio)for(const [id,extra] of Object.entries(biologyExtras)){
+    if(extra.nodeId===n.id)labels.push({id,title:'Planner extra · '+extra.title});
+  }
   const focus=state.planner?.[exam]?.focus;
   const selected=practiceId(n,focus);
   const attempted=new Set(hist().flatMap(s=>s.items.filter(r=>r.id && r.status!=='skipped').map(r=>r.id)));
   const tried=id=>practiceBanks[n.subject].index.get(id).questions.filter(q=>attempted.has(q.id)).length;
   return `<section class="map-inner physics-drafts" aria-labelledby="${kind}-title">
-    <h3 id="${kind}-title">${n.subject} practice</h3>
+    <h3 id="${kind}-title">${n.subject} practice${bio?' · '+biology.index.get(n.id).branch:''}</h3>
     <p class="practice-review"><strong>AI Reviewed · Teacher Review Pending</strong></p>
     <p>Choose all 10 questions or one level. These questions are AI-generated and the difficulty levels are estimates.</p>
+    ${bio?`<label>Biology chapter<select id="biology-chapter">
+      ${['Botany','Zoology'].map(branch=>`<optgroup label="${branch}">${courses.neet.nodes.filter(c=>c.subject==='Biology'&&biology.index.get(c.id).branch===branch).map(c=>`<option value="${c.id}" ${n.id===c.id?'selected':''}>${esc(c.name)}</option>`).join('')}</optgroup>`).join('')}
+    </select></label>`:''}
     <label>Topic or subtopic<select id="${kind}-target">
       ${labels.map(t=>`<option value="${t.id}" ${t.id===selected?'selected':''}>${esc(t.title)} · ${tried(t.id)}/10 tried</option>`).join('')}
     </select></label>
+    ${bio?`<p id="biology-choice" aria-live="polite">${esc(biologyChoice(labels.some(t=>t.id===selected)?selected:n.id))}</p>`:''}
     <div class="physics-levels">${Object.entries({All:10,...mix}).map(([level,count])=>
       btn('map-'+kind,level+' ('+count+')','',level==='All'?'primary':'outline',level)).join('')}</div>
   </section>`;

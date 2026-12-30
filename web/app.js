@@ -178,7 +178,7 @@ function home() {
  </div></section>
  <div class="layout">
  <section class="card topics"><div class="row"><h2>Practice by topic</h2>${ib('search', 'Search', 'Search topics')}</div>
- <div class="buttons bank-jump">${btn('map-subject','Chemistry practice','FlaskConical','outline','Chemistry')}${btn('map-subject','Physics practice','Atom','outline','Physics')}${exam!=='neet'?btn('map-subject','Maths practice','SquareFunction','outline','Mathematics'):''}</div>
+ <div class="buttons bank-jump">${btn('map-subject','Chemistry practice','FlaskConical','outline','Chemistry')}${btn('map-subject','Physics practice','Atom','outline','Physics')}${exam!=='neet'?btn('map-subject','Maths practice','SquareFunction','outline','Mathematics'):btn('map-node','Botany practice','Dna','outline','flower')+btn('map-node','Zoology practice','Dna','outline','human')}</div>
  <input class="search" id="search" type="search" aria-label="Search topics" placeholder="Find a topic…" ${query ? '' : 'hidden'} value="${esc(query)}">
  <div class="tabs">${['All', ...subjects[exam]].map(s => btn('filter', s, '', filter === s ? 'on' : '', s)).join('')}</div><div id="topics"></div></section>
  <aside><section class="card weekly"><div class="row"><h2>Last 7 days</h2>${icon('CalendarDays', 20)}</div><div class="stats"><div><strong>${a.n}</strong><p>Questions</p></div><div><strong>${percent(a.accuracy)}</strong><p>Accuracy</p></div><div><strong>${new Set(past.filter(s => dayOf(s.at) > d - 7).map(h => dayOf(h.at))).size}<small> / 7</small></strong><p>Active days</p></div></div><div class="days">${days}</div></section>
@@ -273,10 +273,10 @@ function renderQuestion() {
     n = qs.length,
     ans = answers[i].answer,
     done = answers.filter(a => a.answer !== null).length;
-  $('#header').innerHTML = `<div class="wrap bar"><strong class="testname">${esc(name)}</strong><div class="actions"><span class="clock">${icon('Timer')}<span id="clock"></span></span>${btn('quit', 'Exit', 'X', 'outline compact')}</div></div>`;
+  $('#header').innerHTML = `<div class="wrap bar"><strong class="testname">${esc(q.biologyTarget && name.startsWith(q.branch+' practice')?q.branch+' practice':name)}</strong><div class="actions"><span class="clock">${icon('Timer')}<span id="clock"></span></span>${btn('quit', 'Exit', 'X', 'outline compact')}</div></div>`;
   $('#foot').innerHTML = '';
-  main.innerHTML = `<div class="testgrid"><section class="card problem"><div class="row"><span class="kicker">${q.subject} · ${esc(drafts.byId.get(q.id)?.paths[exam]?.title || q.topic)}${drafts.byId.has(q.id)?' · '+q.difficulty:''}</span><strong>${i + 1} / ${n}</strong></div>
- <div class="progress"><i style="width:${100 * (i + 1) / n}%"></i></div><h2>${q.subject==='Chemistry' ? esc(q.prompt).replace(/ +(?=\(\d\) )/g,'<br>') : esc(q.prompt)}</h2>
+  main.innerHTML = `<div class="testgrid"><section class="card problem"><div class="row"><span class="kicker">${q.subject} · ${esc(biology.index.get(q.biologyTarget)?.chapter || drafts.byId.get(q.id)?.paths[exam]?.title || q.topic)}${drafts.byId.has(q.id)?' · '+q.difficulty:''}</span><strong>${i + 1} / ${n}</strong></div>
+ <div class="progress"><i style="width:${100 * (i + 1) / n}%"></i></div><h2>${['Chemistry','Biology'].includes(q.subject) ? esc(q.prompt).replace(/ +(?=\(\d\) )/g,'<br>') : esc(q.prompt)}</h2>
  <div class="options">${session.orders[i].map((j, position) => `<button data-act="answer" data-v="${j}" aria-pressed="${ans === j}" class="${ans === j ? 'picked' : ''}"><i>${'ABCD'[position]}</i><span>${esc(q.options[j])}</span></button>`).join('')}</div>
  <div class="row tools">${btn('clear', 'Clear answer', '', 'link', '', ans === null ? 'disabled' : '')}<span>+4 correct · −1 wrong · 0 skipped</span></div>
  <div class="row navrow">${btn('move', 'Previous', '', 'outline', i - 1, i ? '' : 'disabled')}${i === n - 1 ? btn('finish', 'Finish session', 'Check', 'primary') : btn('move', ans === null ? 'Skip question' : 'Next question', '', 'primary', i + 1)}</div></section>
@@ -288,7 +288,7 @@ async function saveSession(name, kind, items) {
     exam,
     name,
     kind,
-    practiceEdition: 4,
+    practiceEdition: 5,
     items,
     at: Date.now(),
     uid: Date.now().toString(36) + '-' + Math.random().toString(36).slice(2)
@@ -619,6 +619,16 @@ document.addEventListener('input', e => {
 });
 document.addEventListener('change', async e => {
   const el = e.target;
+  if(el.id==='biology-target'){
+    $('#biology-choice').textContent=biologyChoice(el.value);
+    return;
+  }
+  if(el.id==='biology-chapter'){
+    await mapAction('map-node',el.value);
+    document.getElementById('biology-chapter')?.focus();
+    document.getElementById('biology-title')?.scrollIntoView({block:'center'});
+    return;
+  }
   if (el.dataset.reason === undefined) return;
   const r = state.history.find(s => s.uid === el.dataset.uid).items[+el.dataset.reason];
   try {

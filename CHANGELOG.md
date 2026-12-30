@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.4.0-beta.5 · Unreleased
+
+- Add 1,720 Botany and 1,540 Zoology questions for NEET UG. Each of 326 sets contains 4 Easy, 3 Medium and 3 Hard questions.
+- Keep 87 planner extras separate from 32 existing Biology topics and 207 subtopics. Map both lecture plans without changing the syllabus checklist.
+- Add branch shortcuts, chapter selection, grading, mistakes, saved attempts, API access and reproducible Biology review reports. Teacher review is pending.
+
 ## 0.4.0-beta.4 · Unreleased
 
 - Add 1,110 Mathematics questions for all 22 topics and 89 directly mapped subtopics across the two JEE maps. Keep NEET UG unchanged.

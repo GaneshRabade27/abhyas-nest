@@ -4,6 +4,12 @@ Abhyas Nest is an open-source syllabus explorer and practice app for JEE Main Pa
 
 [Student guide](START-HERE.md) · [Curriculum index](docs/SYLLABUS.md) · [Local API](docs/API.md) · [Contributing](CONTRIBUTING.md) · [Pilot plan](docs/PILOT.md)
 
+## v0.4.0 beta 5 · NEET Biology practice
+
+Open `dist/index.html`, select NEET UG and use **Dashboard → Botany practice** or **Zoology practice**. The 3,260 English Biology questions cover 32 topics, 207 mapped subtopics and 87 separately labelled planner extras. Each set includes 4 Easy, 3 Medium and 3 Hard questions. The four subject banks now contain 10,520 distinct items plus the separate 64-question starter pack.
+
+All Biology questions passed the AI-assisted consistency checks. The first nine items in each set use shared associations and the tenth is an individual scenario. Teacher review is pending. See [Biology coverage, lecture mapping, review limits and reports](docs/BIOLOGY.md).
+
 ## v0.4.0 beta 4 · Mathematics practice
 
 Open `dist/index.html` in a browser and choose JEE Main or JEE Advanced. Select **Dashboard → Maths practice**. The 111 Mathematics sets add 1,110 English questions to Physics and Chemistry for a total of 7,260 subject practice items. Each set contains 4 Easy, 3 Medium and 3 Hard questions. All have had an AI review. Teacher review is pending. See [Mathematics coverage, verification and report commands](docs/MATHEMATICS.md).

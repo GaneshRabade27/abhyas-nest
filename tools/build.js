@@ -1,13 +1,15 @@
 import { readFileSync, mkdirSync, writeFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import {courses} from '../core/catalog.js';
+import {makeBiologyBank} from '../core/biology.js';
 import {makeMathsBank} from '../core/maths.js';
 import {makePhysicsBank} from '../core/physics.js';
 import {makeChemistryBank,combineDrafts} from '../core/chemistry.js';
 export const physics = makePhysicsBank(courses);
 export const chemistry = makeChemistryBank(courses);
 export const maths = makeMathsBank(courses);
-export const drafts = combineDrafts(physics,chemistry,maths);
+export const biology = makeBiologyBank(courses);
+export const drafts = combineDrafts(physics,chemistry,maths,biology);
 import { validatePack } from '../core/index.js';
 const root = new URL('../', import.meta.url);
 const read = p => readFileSync(new URL(p, root), 'utf8');
@@ -27,7 +29,7 @@ export function build(withApi = false) {
     icons: JSON.parse(read('web/icons.json')),
     art: read('web/peak.svg')
   };
-  const js = 'const CONFIG=' + JSON.stringify(config).replaceAll('<', '\\u003c') + ';\n' + ['core/index.js', 'core/previous-editions.js', 'core/physics-models.js', 'core/physics-concepts.js', 'core/physics.js', 'core/chemistry-data.js', 'core/chemistry.js', 'core/maths-data.js', 'core/maths.js', 'core/subtopics.js', 'core/syllabus.js', 'core/planner.js'].map(file => read(file).replace(/^import .*?;$/gm, '').replace(/^export /gm, '')).join('\n') + '\n' + read('web/map.js') + '\n' + read('web/plan.js') + '\n' + read('web/app.js');
+  const js = 'const CONFIG=' + JSON.stringify(config).replaceAll('<', '\\u003c') + ';\n' + ['core/index.js', 'core/previous-editions.js', 'core/physics-models.js', 'core/physics-concepts.js', 'core/physics.js', 'core/chemistry-data.js', 'core/chemistry.js', 'core/maths-data.js', 'core/maths.js', 'core/biology-data.js', 'core/biology-cases.js', 'core/biology.js', 'core/subtopics.js', 'core/syllabus.js', 'core/planner.js'].map(file => read(file).replace(/^import .*?;$/gm, '').replace(/^export /gm, '')).join('\n') + '\n' + read('web/map.js') + '\n' + read('web/plan.js') + '\n' + read('web/app.js');
   const notice = ['LICENSE', 'vendor/DM-Sans-OFL.txt', 'vendor/Lucide-LICENSE.txt'].map(read).join('\n');
   return read('web/index.html').replace('__CSS__', () => fonts + read('web/style.css') + read('web/map.css') + read('web/plan.css')).replace('__APP__', () => js).replace('__NOTICES__', () => notice.replaceAll('--', '- -'));
 }

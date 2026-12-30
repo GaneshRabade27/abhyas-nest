@@ -59,7 +59,22 @@ if(mathsOnly){
   selector.replaceChildren(new Option('Both exams',''),new Option('JEE Main','0'),new Option('JEE Advanced','1'));
   document.querySelector('footer').textContent='Nine exercises in each set share a setting. The final problem stands alone. Checks use separate reference calculations, including numerical approximations for some calculus problems. Difficulty levels are estimates. Independent teacher review is pending.';
 }
-const groups=mathsOnly?[
+const bioOnly=data[0].subject==='Biology';
+if(bioOnly){
+  document.title='Abhyas Nest · NEET Biology review';
+  document.querySelector('.logo').textContent='ABHYAS NEST   /   v0.4.0 beta 5';
+  document.querySelector('h1').textContent='NEET Biology review';
+  document.querySelector('header p').textContent='3,260 questions across 32 topics, 207 subtopics and 87 planner extras. Each set has 4 Easy, 3 Medium and 3 Hard questions.';
+  document.querySelector('header small').textContent='All answer checks passed. The app shuffles these options. Lecture numbers refer to the two 2027 planners and are separate from the 2026 syllabus map.';
+  const selector=el('subject');
+  selector.parentElement.firstChild.textContent='Branch';
+  selector.replaceChildren(new Option('Both branches',''),new Option('Botany','Botany'),new Option('Zoology','Zoology'));
+  document.querySelector('footer').textContent='The first nine questions in each set share five AI-reviewed concept associations. The tenth uses a separate scenario and a checked answer label. Shared factual errors can survive these checks. Difficulty estimates and content await teacher review.';
+}
+const groups=bioOnly?[
+  ['All questions',()=>true],['Whole topics',q=>q.change==='Topic'],['Subtopics',q=>q.change==='Subtopic'],
+  ['Planner extras',q=>q.change==='Planner extra'],['Scenarios',q=>q.mode==='Application scenario']
+]:mathsOnly?[
   ['All questions',()=>true],['Whole topics',q=>q.change==='Topic'],['Subtopics',q=>q.change==='Subtopic'],
   ['Joint constraints',q=>q.mode==='Intersect constraints and sum'],['Individual challenges',q=>q.mode==='Individual challenge']
 ]:[
@@ -67,14 +82,14 @@ const groups=mathsOnly?[
   ['Other choices',q=>q.change==='Other options'],['Question or solution',q=>q.change==='Question or explanation']
 ];
 const pageSize=12;
-let filter=mathsOnly?0:2,page=0;
-const textIndex=data.map(q=>[q.id,q.topic,...q.paths,q.prompt,q.note,...q.options].join(' ').toLowerCase());
+let filter=mathsOnly||bioOnly?0:2,page=0;
+const textIndex=data.map(q=>[q.id,q.topic,q.branch,...q.paths,q.prompt,q.note,...q.options].join(' ').toLowerCase());
 function choices(q) {
   return '<ol type="A">'+q.options.map((o,i)=>'<li class="'+(i===q.key?'correct':'')+'">'+escapeText(o)+(i===q.key?' ✓':'')+'</li>').join('')+'</ol>';
 }
 function card(q,index) {
   const answer=q.options[q.key],old=q.old||{},earlier=old.options?.[q.key]||answer;
-  const heading=escapeText(q.subject+' · '+q.topic+' · '+q.level);
+  const heading=escapeText((q.branch||q.subject)+' · '+q.topic+' · '+q.level);
   const comparison=q.old?'<h3>Reason for revision</h3>'+escapeText(q.note)+
     (earlier!==answer?'<div class="comparison"><div class="was"><h3>Beta 2 answer</h3>'+escapeText(earlier)+'</div><div class="now"><h3>Beta 3 answer</h3>'+escapeText(answer)+'</div></div>':'')+
     '<details><summary>View earlier version</summary><article>'+escapeText(old.prompt||q.prompt)+choices({...q,...old})+
@@ -87,7 +102,7 @@ function card(q,index) {
 }
 function draw() {
   const term=el('search').value.trim().toLowerCase(),subject=el('subject').value,level=el('level').value;
-  const selected=data.filter((q,i)=>(!subject||(mathsOnly?q.paths[Number(subject)]:q.subject===subject))&&(!level||q.level===level)&&textIndex[i].includes(term));
+  const selected=data.filter((q,i)=>(!subject||(mathsOnly?q.paths[Number(subject)]:(q.branch||q.subject)===subject))&&(!level||q.level===level)&&textIndex[i].includes(term));
   el('totals').innerHTML=groups.map(([name,pick],i)=>'<button data-filter="'+i+'" aria-pressed="'+(i===filter)+'"><b>'+number(selected.filter(pick).length)+'</b>'+name+'</button>').join('');
   const matches=selected.filter(groups[filter][1]),start=pageSize*page;
   el('count').textContent=matches.length?number(start+1)+'–'+number(Math.min(start+pageSize,matches.length))+' of '+number(matches.length)+' · '+groups[filter][0]:'No matches. Reset filters or select All questions.';

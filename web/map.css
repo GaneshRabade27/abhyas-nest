@@ -220,3 +220,4 @@
 .physics-levels{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
 .physics-levels button{padding:8px 4px;font-size:.87rem}
 @media(max-width:575px){.physics-levels{grid-template-columns:repeat(2,1fr)}}
+#biology-choice{margin:0 0 14px;overflow-wrap:anywhere}

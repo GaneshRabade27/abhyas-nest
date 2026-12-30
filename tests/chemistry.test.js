@@ -36,7 +36,7 @@ test('every mapped Chemistry path has ten gradable questions in the requested mi
   assert.equal([...chemistry.index.values()].filter(t=>new Set(Object.values(t.paths).map(p=>p.nodeId)).size>1).length,7);
 });
 test('stable Chemistry IDs, unique questions and consistent pending review across subjects',()=>{
-  assert.equal(drafts.byId.size,7260);
+  assert.equal(drafts.byId.size,10520);
   assert.equal(chemistry.byId.size,3360);
   assert.equal(new Set(chemistry.questions.map(q=>q.prompt.toLowerCase().trim())).size,3360);
   assert.ok(chemistry.questions.every(q=>q.subject==='Chemistry' && q.reviewStatus==='pending' && !/NaN|Infinity|undefined/.test(JSON.stringify(q))));
