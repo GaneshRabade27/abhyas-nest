@@ -11,6 +11,7 @@ export function build(withApi = false) {
   const config = {
     withApi,
     subtopics: JSON.parse(read('data/subtopics.json')),
+    neet: JSON.parse(read('data/neet.json')),
     syllabus: JSON.parse(read('data/syllabus.json')),
     starter,
     sample: read('examples/mock.csv'),

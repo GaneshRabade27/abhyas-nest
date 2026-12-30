@@ -159,7 +159,7 @@ Regenerate this page after a curriculum change with `node tools/coverage.js`.
 
 ## NEET UG
 
-[NMC / NTA · Undergraduate · 2026](https://neet.nta.nic.in/document/syllabus-for-neet-ug-2026-examination/) · Provisional for 2027 · Last checked 2026-12-29
+[NMC / NTA · Undergraduate · 2026](https://neet.nta.nic.in/document/syllabus-for-neet-ug-2026-examination/) · Provisional for 2027 · Last checked 2026-12-30
 
 50 sections · 97 topics · 120 prerequisite links
 

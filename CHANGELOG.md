@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.3.0-beta.3 · 30 December 2026
+
+- Add a separate NEET UG 2026 map with 229 Physics, 236 Chemistry and 207 Biology entries across all 50 units. The 2027 map remains provisional.
+- Filter by subject, open the cited PDF page, track self-checks and select planner targets. Export the map with `node tools/neet.js`.
+- Reassess 505 earlier labels for NEET independently. Keep valid checks and archive retired ones. Retain scores and parent checklist progress.
+- Apply the NTA clarification covering both an insect and a frog in Biology Unit 2.
+
 ## 0.3.0-beta.2 · 29 December 2026
 
 - Compare 734 study labels against three dated exam references and open the relevant PDF pages.

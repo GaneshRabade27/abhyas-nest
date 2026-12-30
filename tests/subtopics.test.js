@@ -1,3 +1,4 @@
+import neet from "../data/neet.json" with {type:"json"};
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import data from '../data/subtopics.json' with {type:'json'};
@@ -17,7 +18,7 @@ test('all 734 labels have decisions and references, with no NEET maths',()=>{
   assert.equal(new Set(all.map(t=>t.id)).size,734);
   for (const [exam,c] of Object.entries(courses)) {
     assert.equal(c.scope.length,exam==='neet'?505:734);
-    assert.equal(c.scope.filter(t=>t.status==='direct').length, {jee:289,advanced:282,neet:240}[exam]);
+    assert.equal(c.scope.filter(t=>t.status==='direct').length, {jee:289,advanced:282,neet:226}[exam]);
     for (const row of c.scope) {
       assert.ok(c.subjects.includes(row.subject));
       if (row.nodeId) assert.match(row.pages,/^\d+(-\d+)?$/);
@@ -53,7 +54,7 @@ test('invalid mappings, duplicate IDs and stale source years fail at load',()=>{
     x=>x.chapters[0].items[0].advanced='direct:devices']) {
     const copy=structuredClone(data);
     breakIt(copy);
-    assert.throws(()=>attachSubtopics(buildCourses(curriculum),copy));
+    assert.throws(()=>attachSubtopics(buildCourses(curriculum),copy,neet));
   }
 });
 test('backup round trip preserves separate checks without changing grades or goals',()=>{

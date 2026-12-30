@@ -36,7 +36,7 @@ function courseMatch(course, item) {
   }
   const normal = x => x.toLowerCase().replace(/[’']/g,'').replace(/[^a-z0-9]+/g,' ').trim();
   const key = normal(q);
-  const hits = nodes.filter(n=>(n.subtopics || []).some(t=>normal(t.title)===key));
+  const hits = nodes.filter(n=>(n.subtopics || []).some(t=>normal(t.title)===key || (t.alias && normal(t.alias)===key)));
   return hits.length===1 ? hits[0] : null;
 }
 function medianSeconds(items) {

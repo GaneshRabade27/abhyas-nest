@@ -4,6 +4,8 @@ Extract the release ZIP. Open `dist/index.html` in a current browser. Use the sa
 
 ## Check a subtopic
 
+For NEET UG, choose **Syllabus → Check syllabus coverage** and select Physics, Chemistry or Biology. Try **Eddy currents**, **Haloform reaction** or **Double fertilisation**. Open a result, then select **Set target** to put it in your plan. The optional **Study list comparison** shows the earlier Physics and Chemistry labels and their limits. The app works offline. The PDF links need internet access.
+
 Select **Syllabus → Check syllabus coverage**. Choose the exam first. Search for a label or filter by status, then follow the page link to review the official section. Use **Open subtopic → Set target** for a direct match. Tick a subtopic to record a self-check separately from the parent checklist. Export a backup before switching builds. See the [review guide](docs/SUBTOPICS.md).
 
 ## Find a starting point

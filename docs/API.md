@@ -106,7 +106,11 @@ node examples/client.js
 
 History is an append-ordered array. Each session contains uid, at (epoch milliseconds), exam, name, kind (practice or mock), and items. The state contains version, history, packs and optional syllabus progress. Call `newState()` to initialise, and `validateState(state, starter.questions)` before accepting a backup. The server recomputes practice outcomes against current keys. For a future correction to an existing key, add a migration and preserve a backup of earlier attempts.
 
-## Subtopic review in beta.2
+## Subtopic review in beta.3
+
+For NEET, use `GET /api/v1/syllabus/neet`. The `syllabusTopics` array contains the 672 study entries derived from the NMC reference. Each includes the ID, subject, unit, nodeId, section, chapter, title, pages and note. Use `nodes[].subtopics` for the same targets grouped by parent. The separate `scope` array keeps the comparison of 505 earlier labels. The `faq` URL identifies the Biology clarification. Other exams use their own scope records.
+
+When loading an old profile directly, run `upgradeNeet(state,courses.neet)` from `core/subtopics.js` before progress and planner validation. This idempotent migration archives retired checks and focus IDs in `state.neetArchive`, preserves the parent goal for retired targets and moves retained targets to their correct parent. The app and local server apply it automatically.
 
 `GET /api/v1/syllabus/jee` includes `pdf`, `scope` and `nodes[].subtopics`. Substitute `advanced` or `neet` for the other exams. Scope rows include stable ID, area, subject, chapter, title, status, parent node, section, PDF pages and any limit. Only direct matches appear on nodes. Inapplicable subjects are omitted. The app uses the same data offline. See [review rules](SUBTOPICS.md).
 

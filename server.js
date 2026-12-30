@@ -1,3 +1,4 @@
+import {upgradeNeet} from "./core/subtopics.js";
 import { validatePlanner, weeklyPlan, mistakeReport } from './core/planner.js';
 import { courses } from './core/catalog.js';
 import { studyPath, validateProgress } from './core/syllabus.js';
@@ -56,7 +57,7 @@ export function makeServer(filename = ':memory:') {
       let row = id && get.get(id);
       if (planRoute) {
         if (!row) return send(401, {error:'Open a profile first.'});
-        const state = JSON.parse(row.data);
+        const state = upgradeNeet(JSON.parse(row.data), courses.neet);
         const course = courses[planRoute[1]];
         const now = Date.now();
         return send(200,{plan:weeklyPlan(state,course,now), report:mistakeReport(state,course,now)});
@@ -70,7 +71,7 @@ export function makeServer(filename = ':memory:') {
         }
         return send(200, {
           revision: row.revision,
-          state: JSON.parse(row.data)
+          state: upgradeNeet(JSON.parse(row.data), courses.neet)
         });
       }
       if (!/^application\/json(?:;|$)/i.test(req.headers['content-type'] || '')) return send(415, {
@@ -100,6 +101,7 @@ export function makeServer(filename = ':memory:') {
       });
       check(Number.isSafeInteger(body.revision), 'Include revision.');
       validateState(body.state, starter.questions);
+      upgradeNeet(body.state, courses.neet);
       validateProgress(body.state, courses);
       validatePlanner(body.state, courses);
       if (!save.run(JSON.stringify(body.state), id, body.revision).changes) return send(409, {

@@ -1,6 +1,6 @@
 {
   "name": "abhyas-nest",
-  "version": "0.3.0-beta.2",
+  "version": "0.3.0-beta.3",
   "description": "English syllabus graphs, concept practice and mock review for JEE Main, JEE Advanced and NEET UG",
   "type": "module",
   "license": "MIT",
@@ -12,6 +12,7 @@
     "./bank": "./data/questions.json",
     "./subtopics": "./core/subtopics.js",
     "./scope": "./data/subtopics.json",
+    "./neet": "./data/neet.json",
     "./planner": "./core/planner.js",
     "./syllabus": "./core/syllabus.js",
     "./courses": "./core/catalog.js",

@@ -173,3 +173,19 @@ test('SQLite state and planner API round-trip a subtopic and reject cross-exam c
   read.state.subtopics.advanced=['t22-04'];
   assert.equal((await send('/api/v1/state','PUT',read,cookie)).status,400);
 });
+test('NEET API exposes Biology and schedules a selected unit with independent checks',async t=>{
+  const {send}=await open(t);
+  const first=await send('/api/v1/state');
+  const cookie=first.headers.get('set-cookie').split(';')[0];
+  const data=await first.json();
+  const course=await (await send('/api/v1/syllabus/neet')).json();
+  assert.equal(course.syllabusTopics.filter(t=>t.subject==='Biology').length,207);
+  data.state.subtopics={neet:['n-living-01','t03-02']};
+  data.state.planner={neet:{minutes:45,target:'living',focus:'n-living-03',weekdays:[0,1,2,3,4,5,6],day:0,completed:[]}};
+  assert.equal((await send('/api/v1/state','PUT',data,cookie)).status,200);
+  const {state}=await (await send('/api/v1/state','GET',null,cookie)).json();
+  assert.deepEqual(state.neetArchive.checks,['t03-02']);
+  assert.deepEqual(state.subtopics.neet,['n-living-01']);
+  const {plan}=await (await send('/api/v1/planner/neet','GET',null,cookie)).json();
+  assert.equal(plan.dates[0].tasks[0].subtopicId,'n-living-03');
+});

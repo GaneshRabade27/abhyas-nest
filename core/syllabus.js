@@ -75,7 +75,7 @@ export function buildCourse(data, exam) {
     provisional: source.sourceYear !== data.targetYear,
     source: source.source,
     url: source.url,
-    checked: data.checked,
+    checked: source.checked || data.checked,
     subjects,
     units,
     nodes,
@@ -112,7 +112,7 @@ export function matchingNodes(course, text) {
   const normalise = s => s.toLowerCase().replace(/[’']/g, '').replace(/[^a-z0-9]+/g, ' ').trim();
   const words = normalise(text).split(/\s+/);
   return course.nodes.filter(n => {
-    const fields = normalise([n.subject, n.name, n.unitName, n.practice, n.keywords, ...n.skills, ...(n.subtopics || []).map(t=>t.title)].join(' '));
+    const fields = normalise([n.subject, n.name, n.unitName, n.practice, n.keywords, ...n.skills, ...(n.subtopics || []).map(t=>[t.title,t.alias].join(" "))].join(' '));
     return words.every(w => fields.includes(w));
   });
 }

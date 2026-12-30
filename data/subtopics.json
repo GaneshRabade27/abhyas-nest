@@ -141,7 +141,7 @@
           "4",
           "4",
           "4",
-          "4-5",
+          "4",
           "5",
           "5",
           "5",
@@ -179,8 +179,21 @@
           "13",
           "13",
           "13-14"
+        ],
+        "Biology": [
+          "15",
+          "15",
+          "15",
+          "15-16",
+          "16",
+          "17",
+          "17",
+          "17-18",
+          "18",
+          "18"
         ]
-      }
+      },
+      "checked": "2026-12-30"
     }
   },
   "chapters": [
@@ -234,7 +247,7 @@
           "title": "Basic mathematics for physics",
           "jee": "related:motion",
           "advanced": "related:motion",
-          "neet": "related:motion"
+          "neet": "related:measure"
         }
       ]
     },
@@ -254,21 +267,21 @@
           "title": "Angles between vectors",
           "jee": "related:motion",
           "advanced": "related:motion",
-          "neet": "direct:motion"
+          "neet": "related:motion"
         },
         {
           "id": "t03-03",
           "title": "Vector addition and subtraction",
           "jee": "related:motion",
           "advanced": "related:motion",
-          "neet": "related:motion"
+          "neet": "direct:motion"
         },
         {
           "id": "t03-04",
           "title": "Polygon law of addition",
           "jee": "related:motion",
           "advanced": "related:motion",
-          "neet": "direct:motion"
+          "neet": "related:motion"
         },
         {
           "id": "t03-05",
@@ -282,7 +295,7 @@
           "title": "Position vectors in two and three dimensions",
           "jee": "related:motion",
           "advanced": "related:motion",
-          "neet": "partial:motion",
+          "neet": "related:motion",
           "limit": "Vector resolution and relative velocity are listed. The source does not specify every representation."
         },
         {
@@ -290,7 +303,7 @@
           "title": "Displacement and average velocity",
           "jee": "related:motion",
           "advanced": "related:motion",
-          "neet": "partial:motion",
+          "neet": "related:motion",
           "limit": "Vector resolution and relative velocity are listed. The source does not specify every representation."
         },
         {
@@ -311,7 +324,7 @@
           "title": "Position, distance and displacement",
           "jee": "direct:motion",
           "advanced": "direct:motion",
-          "neet": "direct:motion"
+          "neet": "related:motion"
         },
         {
           "id": "t04-02",
@@ -386,7 +399,8 @@
           "title": "Newton's laws and types of forces",
           "jee": "direct:forces",
           "advanced": "direct:forces",
-          "neet": "direct:forces"
+          "neet": "partial:forces",
+          "neetLimit": "Newton's three laws are named. A general taxonomy of forces is broader."
         },
         {
           "id": "t06-02",
@@ -421,14 +435,14 @@
           "title": "Springs and cutting springs",
           "jee": "related:forces",
           "advanced": "related:forces",
-          "neet": "related:forces"
+          "neet": "related:shm"
         },
         {
           "id": "t06-07",
           "title": "Pseudo forces",
           "jee": "related:forces",
           "advanced": "related:forces",
-          "neet": "related:forces"
+          "neet": "unlisted"
         },
         {
           "id": "t06-08",
@@ -496,14 +510,14 @@
           "title": "Tangential acceleration",
           "jee": "related:forces",
           "advanced": "related:forces",
-          "neet": "related:forces"
+          "neet": "related:spin"
         },
         {
           "id": "t08-03",
           "title": "Dynamics of circular motion",
           "jee": "partial:forces",
           "advanced": "related:forces",
-          "neet": "partial:forces",
+          "neet": "direct:forces",
           "limit": "Uniform circular motion only."
         },
         {
@@ -552,7 +566,7 @@
           "title": "Energy in circular motion",
           "jee": "partial:work",
           "advanced": "related:work",
-          "neet": "partial:work",
+          "neet": "related:work",
           "limit": "The named case is motion in a vertical circle."
         }
       ]
@@ -615,7 +629,7 @@
           "title": "Fixed-axis rotation",
           "jee": "direct:spin",
           "advanced": "direct:spin",
-          "neet": "direct:spin"
+          "neet": "related:spin"
         },
         {
           "id": "t11-06",
@@ -629,7 +643,7 @@
           "title": "Combined rotation and translation",
           "jee": "partial:spin",
           "advanced": "partial:spin",
-          "neet": "partial:spin",
+          "neet": "related:spin",
           "limit": "Focus on rolling without slipping for the specified uniform bodies."
         },
         {
@@ -672,7 +686,7 @@
           "title": "Dynamics and time period of SHM",
           "jee": "direct:shm",
           "advanced": "related:shm",
-          "neet": "direct:shm"
+          "neet": "related:shm"
         },
         {
           "id": "t12-04",
@@ -686,7 +700,7 @@
           "title": "Incomplete SHM",
           "jee": "related:shm",
           "advanced": "related:shm",
-          "neet": "related:shm"
+          "neet": "unlisted"
         },
         {
           "id": "t12-06",
@@ -694,21 +708,22 @@
           "jee": "partial:shm",
           "advanced": "partial:shm",
           "neet": "partial:shm",
-          "limit": "The simple pendulum is referenced. Do not infer full compound pendulum coverage."
+          "limit": "The simple pendulum is referenced. Do not infer full compound pendulum coverage.",
+          "neetLimit": "Only the simple pendulum period derivation is specified."
         },
         {
           "id": "t12-07",
           "title": "Torsional pendulum",
           "jee": "related:shm",
           "advanced": "unlisted",
-          "neet": "related:shm"
+          "neet": "unlisted"
         },
         {
           "id": "t12-08",
           "title": "Coupled oscillations",
           "jee": "related:shm",
           "advanced": "unlisted",
-          "neet": "related:shm"
+          "neet": "unlisted"
         }
       ]
     },
@@ -901,15 +916,16 @@
           "title": "Wave functions",
           "jee": "related:wave",
           "advanced": "related:wave",
-          "neet": "related:wave"
+          "neet": "direct:wave"
         },
         {
           "id": "t17-03",
           "title": "Superposition and interference",
           "jee": "direct:wave",
           "advanced": "partial:wave",
-          "neet": "direct:wave",
-          "limit": "The reference specifies plane waves only."
+          "neet": "partial:wave",
+          "limit": "The reference specifies plane waves only.",
+          "neetLimit": "Mechanical wave superposition is named. Explicit interference experiments concern light in Unit 16."
         },
         {
           "id": "t17-04",
@@ -938,7 +954,8 @@
           "jee": "partial:gravity",
           "advanced": "direct:gravity",
           "neet": "partial:gravity",
-          "limit": "The force law is named. A separate field treatment is not specified."
+          "limit": "The force law is named. A separate field treatment is not specified.",
+          "neetLimit": "Gravitation and acceleration are named. General field treatments go further."
         },
         {
           "id": "t18-02",
@@ -966,7 +983,7 @@
           "title": "Circular orbits",
           "jee": "direct:gravity",
           "advanced": "direct:gravity",
-          "neet": "direct:gravity"
+          "neet": "related:gravity"
         },
         {
           "id": "t18-06",
@@ -1041,7 +1058,7 @@
           "title": "Charged particles in uniform electric fields",
           "jee": "related:field",
           "advanced": "related:field",
-          "neet": "related:field"
+          "neet": "related:magnet"
         },
         {
           "id": "t20-07",
@@ -1064,7 +1081,8 @@
           "jee": "partial:field",
           "advanced": "partial:field",
           "neet": "partial:field",
-          "limit": "Uniform-field dipole behaviour is supported. Non-uniform fields are not specified."
+          "limit": "Uniform-field dipole behaviour is supported. Non-uniform fields are not specified.",
+          "neetLimit": "Dipole torque is specified for a uniform field."
         }
       ]
     },
@@ -1091,7 +1109,7 @@
           "title": "Equipotential surfaces",
           "jee": "related:potential",
           "advanced": "related:potential",
-          "neet": "related:potential"
+          "neet": "direct:potential"
         },
         {
           "id": "t21-04",
@@ -1168,7 +1186,8 @@
           "jee": "partial:magnet",
           "advanced": "direct:current",
           "neet": "partial:magnet",
-          "limit": "See the moving-coil galvanometer and its conversions."
+          "limit": "See the moving-coil galvanometer and its conversions.",
+          "neetLimit": "Galvanometer sensitivity and conversion are named, alongside particular Unit 20 experiments."
         }
       ]
     },
@@ -1237,7 +1256,7 @@
           "title": "Oersted's experiment",
           "jee": "related:magnet",
           "advanced": "related:magnet",
-          "neet": "related:magnet"
+          "neet": "unlisted"
         },
         {
           "id": "t24-02",
@@ -1252,7 +1271,8 @@
           "jee": "partial:magnet",
           "advanced": "direct:magnet",
           "neet": "partial:magnet",
-          "limit": "The circular loop is named. The wire application is listed under Ampere’s law."
+          "limit": "The circular loop is named. The wire application is listed under Ampere’s law.",
+          "neetLimit": "A circular loop and an infinitely long straight conductor are specified."
         },
         {
           "id": "t24-04",
@@ -1273,8 +1293,9 @@
           "title": "Lorentz force and motion in combined fields",
           "jee": "direct:magnet",
           "advanced": "partial:magnet",
-          "neet": "direct:magnet",
-          "limit": "Force in a uniform magnetic field is named. General combined fields are broader."
+          "neet": "partial:magnet",
+          "limit": "Force in a uniform magnetic field is named. General combined fields are broader.",
+          "neetLimit": "The stated scope is force in uniform electric and magnetic fields."
         },
         {
           "id": "t24-07",
@@ -1288,7 +1309,7 @@
           "title": "Gyromagnetic ratio",
           "jee": "related:magnet",
           "advanced": "related:magnet",
-          "neet": "related:magnet"
+          "neet": "unlisted"
         },
         {
           "id": "t24-09",
@@ -1315,7 +1336,7 @@
           "title": "Oscillation magnetometer",
           "jee": "related:magnet",
           "advanced": "unlisted",
-          "neet": "related:magnet"
+          "neet": "unlisted"
         },
         {
           "id": "t25-03",
@@ -1330,7 +1351,8 @@
           "jee": "partial:magnet",
           "advanced": "unlisted",
           "neet": "partial:magnet",
-          "limit": "Ferromagnetism is listed. Hysteresis is not specified."
+          "limit": "Ferromagnetism is listed. Hysteresis is not specified.",
+          "neetLimit": "Ferromagnetism and temperature effects are named. Hysteresis is not specified."
         }
       ]
     },
@@ -1385,7 +1407,7 @@
           "title": "Inductors in circuits",
           "jee": "related:induction",
           "advanced": "partial:induction",
-          "neet": "related:induction",
+          "neet": "related:ac",
           "limit": "Refer to the listed series circuit configurations."
         },
         {
@@ -1407,14 +1429,15 @@
           "jee": "partial:ac",
           "advanced": "related:ac",
           "neet": "partial:ac",
-          "limit": "RMS and peak values are listed. Average value is not specified."
+          "limit": "RMS and peak values are listed. Average value is not specified.",
+          "neetLimit": "Peak and RMS values are named, without general averaging."
         },
         {
           "id": "t27-02",
           "title": "AC circuits",
           "jee": "partial:ac",
           "advanced": "partial:ac",
-          "neet": "partial:ac",
+          "neet": "direct:ac",
           "limit": "Use the listed series circuits. Check the reference for resonance and power limits."
         },
         {
@@ -1423,14 +1446,15 @@
           "jee": "partial:ac",
           "advanced": "related:ac",
           "neet": "partial:ac",
-          "limit": "Use the listed series circuits. Check the reference for resonance and power limits."
+          "limit": "Use the listed series circuits. Check the reference for resonance and power limits.",
+          "neetLimit": "AC power and wattless current are named. Power factor is implicit."
         },
         {
           "id": "t27-04",
           "title": "Choke coils",
           "jee": "related:ac",
           "advanced": "related:ac",
-          "neet": "related:ac"
+          "neet": "unlisted"
         },
         {
           "id": "t27-05",
@@ -1445,7 +1469,7 @@
           "title": "LC oscillations",
           "jee": "partial:ac",
           "advanced": "related:ac",
-          "neet": "partial:ac",
+          "neet": "unlisted",
           "limit": "The reference names the transformer but not free LC oscillations."
         },
         {
@@ -1479,7 +1503,7 @@
           "title": "Plane mirrors",
           "jee": "direct:ray",
           "advanced": "direct:ray",
-          "neet": "direct:ray"
+          "neet": "related:ray"
         },
         {
           "id": "t29-02",
@@ -1550,7 +1574,8 @@
           "jee": "partial:optwave",
           "advanced": "partial:optwave",
           "neet": "partial:optwave",
-          "limit": "The double-slit experiment is named. Fringe visibility is broader."
+          "limit": "The double-slit experiment is named. Fringe visibility is broader.",
+          "neetLimit": "The double slit and fringe width are explicit. Visibility is a further measure."
         },
         {
           "id": "t30-04",
@@ -1571,7 +1596,7 @@
           "title": "Fresnel biprism",
           "jee": "related:optwave",
           "advanced": "unlisted",
-          "neet": "related:optwave"
+          "neet": "unlisted"
         },
         {
           "id": "t30-07",
@@ -1586,7 +1611,8 @@
           "jee": "partial:optwave",
           "advanced": "partial:optwave",
           "neet": "partial:optwave",
-          "limit": "Single-slit diffraction is listed. Resolving power is not specified."
+          "limit": "Single-slit diffraction is listed. Resolving power is not specified.",
+          "neetLimit": "The named scope is single slit diffraction and central maximum width."
         },
         {
           "id": "t30-09",
@@ -1641,15 +1667,17 @@
           "jee": "partial:atom",
           "advanced": "partial:atom",
           "neet": "partial:atom",
-          "limit": "Check the specified atomic models. Advanced focuses on hydrogen-like atoms."
+          "limit": "Check the specified atomic models. Advanced focuses on hydrogen-like atoms.",
+          "neetLimit": "The specified models are Rutherford and Bohr."
         },
         {
           "id": "t32-02",
           "title": "Atomic and hydrogen spectra",
           "jee": "direct:atom",
           "advanced": "partial:atom",
-          "neet": "direct:atom",
-          "limit": "Use the Bohr model for hydrogen-like atoms."
+          "neet": "partial:atom",
+          "limit": "Use the Bohr model for hydrogen-like atoms.",
+          "neetLimit": "The named spectrum is hydrogen."
         },
         {
           "id": "t32-03",
@@ -1663,7 +1691,7 @@
           "title": "X-rays",
           "jee": "related:em",
           "advanced": "direct:atom",
-          "neet": "related:em"
+          "neet": "direct:em"
         }
       ]
     },
@@ -1703,7 +1731,7 @@
           "title": "Intrinsic and extrinsic semiconductors",
           "jee": "partial:devices",
           "advanced": "unlisted",
-          "neet": "partial:devices",
+          "neet": "related:devices",
           "limit": "Semiconductors are listed without specifying this classification."
         },
         {
@@ -3572,14 +3600,15 @@
           "title": "Properties of matter and SI units",
           "jee": "related:mole",
           "advanced": "related:mole",
-          "neet": "related:mole"
+          "neet": "partial:mole",
+          "neetLimit": "Nature of matter is listed. SI units are named under Physics."
         },
         {
           "id": "t67-03",
           "title": "Measurement uncertainty",
           "jee": "related:mole",
           "advanced": "related:mole",
-          "neet": "related:mole"
+          "neet": "unlisted"
         },
         {
           "id": "t67-04",
@@ -3600,7 +3629,7 @@
           "title": "Atomic mass unit and gram atomic mass",
           "jee": "direct:mole",
           "advanced": "related:mole",
-          "neet": "direct:mole"
+          "neet": "related:mole"
         },
         {
           "id": "t67-07",
@@ -3615,7 +3644,8 @@
           "jee": "partial:mole",
           "advanced": "related:mole",
           "neet": "partial:mole",
-          "limit": "Check the scope of atomic and molecular masses. Not all mass conventions are named."
+          "limit": "Check the scope of atomic and molecular masses. Not all mass conventions are named.",
+          "neetLimit": "Molecular and molar mass are named. Formula mass is not separate."
         },
         {
           "id": "t67-09",
@@ -3644,7 +3674,7 @@
           "title": "Vapour density and atomicity",
           "jee": "related:mole",
           "advanced": "related:mole",
-          "neet": "related:mole"
+          "neet": "unlisted"
         },
         {
           "id": "t67-13",
@@ -3658,7 +3688,7 @@
           "title": "Concentration terms and applications",
           "jee": "direct:solution",
           "advanced": "direct:mole",
-          "neet": "direct:solution"
+          "neet": "related:solution"
         }
       ]
     },
@@ -3671,7 +3701,7 @@
           "title": "Discovery of fundamental particles",
           "jee": "related:structure",
           "advanced": "related:structure",
-          "neet": "related:structure"
+          "neet": "unlisted"
         },
         {
           "id": "t68-02",
@@ -3686,7 +3716,8 @@
           "jee": "partial:structure",
           "advanced": "related:structure",
           "neet": "partial:structure",
-          "limit": "Atomic structure names electromagnetic radiation and the hydrogen spectrum."
+          "limit": "Atomic structure names electromagnetic radiation and the hydrogen spectrum.",
+          "neetLimit": "Radiation and the hydrogen spectrum are named. The full EM spectrum is in Physics."
         },
         {
           "id": "t68-04",
@@ -3715,7 +3746,8 @@
           "jee": "partial:structure",
           "advanced": "partial:structure",
           "neet": "partial:structure",
-          "limit": "The named spectrum is hydrogen."
+          "limit": "The named spectrum is hydrogen.",
+          "neetLimit": "Energy levels and spectrum are specified for hydrogen."
         },
         {
           "id": "t68-08",
@@ -3833,7 +3865,7 @@
           "title": "Types and states of systems",
           "jee": "direct:enthalpy",
           "advanced": "partial:enthalpy",
-          "neet": "direct:enthalpy",
+          "neet": "related:enthalpy",
           "limit": "State functions and intensive and extensive properties are specified."
         },
         {
@@ -3878,7 +3910,8 @@
           "jee": "partial:enthalpy",
           "advanced": "partial:enthalpy",
           "neet": "partial:enthalpy",
-          "limit": "Focus on Hess’s law and the listed enthalpies."
+          "limit": "Focus on Hess’s law and the listed enthalpies.",
+          "neetLimit": "See the specified enthalpy changes and standard Gibbs energy."
         },
         {
           "id": "t70-08",
@@ -3886,7 +3919,8 @@
           "jee": "partial:enthalpy",
           "advanced": "partial:enthalpy",
           "neet": "partial:enthalpy",
-          "limit": "Focus on Hess’s law and the listed enthalpies."
+          "limit": "Focus on Hess’s law and the listed enthalpies.",
+          "neetLimit": "Hess's law is explicitly named."
         },
         {
           "id": "t70-09",
@@ -3914,7 +3948,7 @@
           "title": "Standard absolute molar entropy",
           "jee": "related:enthalpy",
           "advanced": "related:enthalpy",
-          "neet": "related:enthalpy"
+          "neet": "unlisted"
         },
         {
           "id": "t70-13",
@@ -3991,7 +4025,8 @@
           "title": "Equilibrium constants and stoichiometric coefficients",
           "jee": "direct:eq",
           "advanced": "direct:eq",
-          "neet": "direct:eq"
+          "neet": "partial:eq",
+          "neetLimit": "Kp and Kc are explicit. Coefficient transformations are supporting methods."
         },
         {
           "id": "t72-04",
@@ -4019,7 +4054,7 @@
           "title": "Temperature dependence of the equilibrium constant",
           "jee": "direct:eq",
           "advanced": "direct:eq",
-          "neet": "direct:eq"
+          "neet": "related:eq"
         },
         {
           "id": "t72-08",
@@ -4083,7 +4118,8 @@
           "jee": "partial:ions",
           "advanced": "partial:ions",
           "neet": "partial:ions",
-          "limit": "The common ion effect is listed. The levelling effect is not specified."
+          "limit": "The common ion effect is listed. The levelling effect is not specified.",
+          "neetLimit": "The common ion effect is named. Levelling is not specified."
         },
         {
           "id": "t73-07",
@@ -4146,7 +4182,8 @@
           "jee": "partial:solution",
           "advanced": "partial:solution",
           "neet": "partial:solution",
-          "limit": "Raoult’s law is listed. Measurement methods are broader."
+          "limit": "Raoult’s law is listed. Measurement methods are broader.",
+          "neetLimit": "Vapour pressure and composition plots are named, without measurement techniques."
         },
         {
           "id": "t74-05",
@@ -4169,7 +4206,8 @@
           "jee": "partial:solution",
           "advanced": "partial:solution",
           "neet": "partial:solution",
-          "limit": "Osmotic pressure is named."
+          "limit": "Osmotic pressure is named.",
+          "neetLimit": "Osmotic pressure is named."
         },
         {
           "id": "t74-08",
@@ -4226,7 +4264,8 @@
           "jee": "partial:rate",
           "advanced": "partial:rate",
           "neet": "partial:rate",
-          "limit": "Integrated equations are restricted to zero and first order."
+          "limit": "Integrated equations are restricted to zero and first order.",
+          "neetLimit": "Integrated forms cover zero and first order only."
         },
         {
           "id": "t75-07",
@@ -4234,7 +4273,8 @@
           "jee": "partial:rate",
           "advanced": "partial:rate",
           "neet": "partial:rate",
-          "limit": "First order is listed. Pseudo-first order is not separately named."
+          "limit": "First order is listed. Pseudo-first order is not separately named.",
+          "neetLimit": "First order is named. Pseudo-first order is not separately named."
         },
         {
           "id": "t75-08",
@@ -4248,7 +4288,7 @@
           "title": "Collision theory",
           "jee": "partial:rate",
           "advanced": "unlisted",
-          "neet": "partial:rate",
+          "neet": "direct:rate",
           "limit": "Only bimolecular gas reactions, without derivation."
         },
         {
@@ -4257,7 +4297,8 @@
           "jee": "partial:rate",
           "advanced": "partial:rate",
           "neet": "partial:rate",
-          "limit": "Activation energy is listed. Transition-state theory is not specified."
+          "limit": "Activation energy is listed. Transition-state theory is not specified.",
+          "neetLimit": "Activation energy is explicit. Transition state theory is not specified."
         },
         {
           "id": "t75-11",
@@ -4285,7 +4326,7 @@
           "title": "Reversible reactions",
           "jee": "related:rate",
           "advanced": "related:rate",
-          "neet": "related:rate"
+          "neet": "related:eq"
         },
         {
           "id": "t75-15",
@@ -4293,7 +4334,8 @@
           "jee": "partial:rate",
           "advanced": "direct:rate",
           "neet": "partial:rate",
-          "limit": "Catalysts affect rate. Enzyme mechanisms are not specified."
+          "limit": "Catalysts affect rate. Enzyme mechanisms are not specified.",
+          "neetLimit": "Catalysts as rate factors are explicit. Enzymes are in Unit 19."
         },
         {
           "id": "t75-16",
@@ -4335,7 +4377,8 @@
           "title": "Conductance and conductivity measurements",
           "jee": "direct:electro",
           "advanced": "direct:electro",
-          "neet": "direct:electro"
+          "neet": "partial:electro",
+          "neetLimit": "Conductance is named. The explicit measurement is cell EMF."
         },
         {
           "id": "t76-04",
@@ -4343,7 +4386,8 @@
           "jee": "partial:electro",
           "advanced": "direct:electro",
           "neet": "partial:electro",
-          "limit": "Molar conductivity is listed. Equivalent conductivity is not named."
+          "limit": "Molar conductivity is listed. Equivalent conductivity is not named.",
+          "neetLimit": "Molar conductivity is specified."
         },
         {
           "id": "t76-05",
@@ -4406,7 +4450,7 @@
           "title": "Liquid junction potential",
           "jee": "related:electro",
           "advanced": "related:electro",
-          "neet": "related:electro"
+          "neet": "unlisted"
         },
         {
           "id": "t76-14",
@@ -4435,7 +4479,8 @@
           "jee": "partial:electro",
           "advanced": "related:electro",
           "neet": "partial:electro",
-          "limit": "Check the scope of EMF and thermodynamic relationships."
+          "limit": "Check the scope of EMF and thermodynamic relationships.",
+          "neetLimit": "Unit 7 connects potential to Gibbs energy. Unit 4 connects standard Gibbs energy to equilibrium."
         },
         {
           "id": "t76-18",
@@ -4443,7 +4488,8 @@
           "jee": "partial:electro",
           "advanced": "partial:electro",
           "neet": "partial:electro",
-          "limit": "Electrodes and half-cell reactions are listed. Concentration cells are broader."
+          "limit": "Electrodes and half-cell reactions are listed. Concentration cells are broader.",
+          "neetLimit": "Half-cell reactions are explicit. Concentration cells are not specified."
         },
         {
           "id": "t76-19",
@@ -4458,7 +4504,8 @@
           "jee": "partial:electro",
           "advanced": "direct:electro",
           "neet": "partial:electro",
-          "limit": "Electrolytic cells are included. Quantitative Faraday laws are not named."
+          "limit": "Electrolytic cells are included. Quantitative Faraday laws are not named.",
+          "neetLimit": "Electrolytic cells are named. Faraday's laws of electrolysis are not specified."
         }
       ]
     },
@@ -4485,14 +4532,15 @@
           "title": "Long-form and Mendeleev periodic tables",
           "jee": "related:period",
           "advanced": "related:period",
-          "neet": "related:period"
+          "neet": "partial:period",
+          "neetLimit": "The modern table is named. The historical table is not specified."
         },
         {
           "id": "t77-04",
           "title": "Electronic configuration and periodic position",
           "jee": "partial:period",
           "advanced": "direct:period",
-          "neet": "partial:period",
+          "neet": "related:period",
           "limit": "Electronic configuration also appears in atomic structure."
         },
         {
@@ -4515,14 +4563,15 @@
           "jee": "partial:pblock",
           "advanced": "partial:pblock",
           "neet": "partial:pblock",
-          "limit": "Only specified first-element anomalies are included."
+          "limit": "Only specified first-element anomalies are included.",
+          "neetLimit": "First-element behaviour is specified for groups 13 to 18."
         },
         {
           "id": "t77-08",
           "title": "Diagonal relationships and bridge elements",
           "jee": "related:period",
           "advanced": "related:period",
-          "neet": "related:period"
+          "neet": "unlisted"
         },
         {
           "id": "t77-09",
@@ -4550,7 +4599,7 @@
           "title": "Periodic trends in physical properties",
           "jee": "direct:period",
           "advanced": "direct:period",
-          "neet": "direct:period"
+          "neet": "related:period"
         },
         {
           "id": "t77-13",
@@ -4558,14 +4607,15 @@
           "jee": "partial:bond",
           "advanced": "related:period",
           "neet": "partial:bond",
-          "limit": "Electronegativity is named in chemical bonding. Scales and applications go further."
+          "limit": "Electronegativity is named in chemical bonding. Scales and applications go further.",
+          "neetLimit": "The concept of electronegativity is named, without detailed scales."
         },
         {
           "id": "t77-14",
           "title": "Oxides",
           "jee": "related:period",
           "advanced": "related:period",
-          "neet": "related:period"
+          "neet": "unlisted"
         }
       ]
     },
@@ -4593,7 +4643,8 @@
           "title": "Resonance structures and energy",
           "jee": "direct:bond",
           "advanced": "related:bond",
-          "neet": "direct:bond"
+          "neet": "partial:bond",
+          "neetLimit": "Resonance is named. Resonance energy is not separate."
         },
         {
           "id": "t78-04",
@@ -4636,14 +4687,15 @@
           "jee": "partial:bond",
           "advanced": "related:bond",
           "neet": "partial:bond",
-          "limit": "Fajans’ rules are named. A full treatment of polarisability is broader."
+          "limit": "Fajans’ rules are named. A full treatment of polarisability is broader.",
+          "neetLimit": "Fajans' rule is named. Polarisability supports it."
         },
         {
           "id": "t78-10",
           "title": "Covalent bond polarity",
           "jee": "direct:bond",
           "advanced": "related:bond",
-          "neet": "direct:bond"
+          "neet": "related:bond"
         },
         {
           "id": "t78-11",
@@ -4658,14 +4710,15 @@
           "jee": "partial:bond",
           "advanced": "partial:bond",
           "neet": "partial:bond",
-          "limit": "Check limits on molecular orbitals of homonuclear diatomics."
+          "limit": "Check limits on molecular orbitals of homonuclear diatomics.",
+          "neetLimit": "Molecular orbital theory is named. Named orbital shapes in Unit 2 concern atomic orbitals."
         },
         {
           "id": "t78-13",
           "title": "Bond dissociation enthalpy",
           "jee": "direct:bond",
           "advanced": "related:bond",
-          "neet": "direct:bond"
+          "neet": "direct:enthalpy"
         },
         {
           "id": "t78-14",
@@ -4680,7 +4733,8 @@
           "jee": "partial:bond",
           "advanced": "partial:bond",
           "neet": "partial:bond",
-          "limit": "Hydrogen bonding is specified. General intermolecular forces have separate scope."
+          "limit": "Hydrogen bonding is specified. General intermolecular forces have separate scope.",
+          "neetLimit": "Hydrogen bonding is named. Other intermolecular forces are broader."
         },
         {
           "id": "t78-16",
@@ -4709,7 +4763,8 @@
           "jee": "partial:pblock",
           "advanced": "direct:pblock",
           "neet": "partial:pblock",
-          "limit": "Distinguish general group trends and first-element anomalies from named compounds."
+          "limit": "Distinguish general group trends and first-element anomalies from named compounds.",
+          "neetLimit": "First-element behaviour is named, without a boron compound catalogue."
         },
         {
           "id": "t79-03",
@@ -4842,21 +4897,22 @@
           "title": "Double salts and complexes",
           "jee": "related:coord",
           "advanced": "related:coord",
-          "neet": "related:coord"
+          "neet": "partial:coord",
+          "neetLimit": "Coordination compounds are specified. Double salts are not named separately."
         },
         {
           "id": "t82-02",
           "title": "Perfect and imperfect complexes",
           "jee": "related:coord",
           "advanced": "related:coord",
-          "neet": "related:coord"
+          "neet": "unlisted"
         },
         {
           "id": "t82-03",
           "title": "Coordination terminology and geometry",
           "jee": "direct:coord",
           "advanced": "direct:coord",
-          "neet": "direct:coord"
+          "neet": "related:coord"
         },
         {
           "id": "t82-04",
@@ -4877,7 +4933,7 @@
           "title": "Effective atomic number",
           "jee": "related:coord",
           "advanced": "related:coord",
-          "neet": "related:coord"
+          "neet": "unlisted"
         },
         {
           "id": "t82-07",
@@ -4920,7 +4976,7 @@
           "title": "Organometallic compounds",
           "jee": "related:coord",
           "advanced": "partial:coord",
-          "neet": "related:coord",
+          "neet": "unlisted",
           "limit": "Metal carbonyls are named. General organometallic chemistry is broader."
         },
         {
@@ -4941,7 +4997,7 @@
           "title": "Nitrogen family and oxidation states",
           "jee": "partial:pblock",
           "advanced": "direct:pblock",
-          "neet": "partial:pblock",
+          "neet": "direct:pblock",
           "limit": "General trends and first-element anomalies do not imply all individual compounds."
         },
         {
@@ -4956,21 +5012,21 @@
           "title": "Dinitrogen, nitrogen compounds and oxoacids",
           "jee": "related:pblock",
           "advanced": "direct:pblock",
-          "neet": "related:pblock"
+          "neet": "unlisted"
         },
         {
           "id": "t83-04",
           "title": "Allotropes, halides and oxoacids of phosphorus",
           "jee": "related:pblock",
           "advanced": "direct:pblock",
-          "neet": "related:pblock"
+          "neet": "unlisted"
         },
         {
           "id": "t83-05",
           "title": "Oxygen family",
           "jee": "partial:pblock",
           "advanced": "direct:pblock",
-          "neet": "partial:pblock",
+          "neet": "direct:pblock",
           "limit": "General trends and first-element anomalies do not imply all individual compounds."
         },
         {
@@ -4978,21 +5034,21 @@
           "title": "Dioxygen, oxides and ozone",
           "jee": "related:pblock",
           "advanced": "direct:pblock",
-          "neet": "related:pblock"
+          "neet": "unlisted"
         },
         {
           "id": "t83-07",
           "title": "Sulphur, its compounds and oxides",
           "jee": "related:pblock",
           "advanced": "direct:pblock",
-          "neet": "related:pblock"
+          "neet": "unlisted"
         },
         {
           "id": "t83-08",
           "title": "Halogens and anomalous behaviour of fluorine",
           "jee": "partial:pblock",
           "advanced": "direct:pblock",
-          "neet": "partial:pblock",
+          "neet": "direct:pblock",
           "limit": "General trends and first-element anomalies do not imply all individual compounds."
         },
         {
@@ -5000,7 +5056,7 @@
           "title": "Chlorine and hydrogen chloride",
           "jee": "related:pblock",
           "advanced": "direct:pblock",
-          "neet": "related:pblock"
+          "neet": "unlisted"
         },
         {
           "id": "t83-10",
@@ -5021,7 +5077,7 @@
           "title": "Oxoacids of halogens",
           "jee": "related:pblock",
           "advanced": "direct:pblock",
-          "neet": "related:pblock"
+          "neet": "unlisted"
         },
         {
           "id": "t83-13",
@@ -5029,7 +5085,8 @@
           "jee": "partial:pblock",
           "advanced": "direct:pblock",
           "neet": "partial:pblock",
-          "limit": "General trends and first-element anomalies do not imply all individual compounds."
+          "limit": "General trends and first-element anomalies do not imply all individual compounds.",
+          "neetLimit": "Group 18 trends are covered, without a catalogue of xenon compounds."
         }
       ]
     },
@@ -5065,7 +5122,8 @@
           "jee": "partial:dblock",
           "advanced": "partial:dblock",
           "neet": "partial:dblock",
-          "limit": "The reference lists selected properties and compounds of transition elements."
+          "limit": "The reference lists selected properties and compounds of transition elements.",
+          "neetLimit": "Specific preparation, properties and uses concern potassium dichromate and permanganate."
         },
         {
           "id": "t84-05",
@@ -5086,7 +5144,8 @@
           "jee": "partial:chemlab",
           "advanced": "partial:qual",
           "neet": "partial:chemlab",
-          "limit": "Only the ions specified by the selected exam are covered."
+          "limit": "Only the ions specified by the selected exam are covered.",
+          "neetLimit": "See the eight named anions. Insoluble salts are excluded."
         },
         {
           "id": "t85-02",
@@ -5100,7 +5159,8 @@
           "title": "Anion tests in salt solutions",
           "jee": "related:chemlab",
           "advanced": "related:qual",
-          "neet": "related:chemlab"
+          "neet": "partial:chemlab",
+          "neetLimit": "The reference limits salt analysis to named ions and excludes insoluble salts."
         },
         {
           "id": "t85-04",
@@ -5108,7 +5168,8 @@
           "jee": "partial:chemlab",
           "advanced": "partial:qual",
           "neet": "partial:chemlab",
-          "limit": "Only the ions specified by the selected exam are covered."
+          "limit": "Only the ions specified by the selected exam are covered.",
+          "neetLimit": "See the ten named cations. Insoluble salts are excluded."
         }
       ]
     },
@@ -5128,7 +5189,7 @@
           "title": "Hybridisation and sigma and pi bonds",
           "jee": "direct:organic",
           "advanced": "direct:organic",
-          "neet": "direct:organic"
+          "neet": "direct:bond"
         },
         {
           "id": "t86-03",
@@ -5142,14 +5203,15 @@
           "title": "Homologous series",
           "jee": "related:organic",
           "advanced": "related:organic",
-          "neet": "related:organic"
+          "neet": "direct:organic"
         },
         {
           "id": "t86-05",
           "title": "Degrees of carbon, hydrogen, alcohols and amines",
           "jee": "related:organic",
           "advanced": "related:organic",
-          "neet": "related:organic"
+          "neet": "partial:alcohol",
+          "neetLimit": "Alcohol and amine identification is explicit in Units 17 and 18."
         },
         {
           "id": "t86-06",
@@ -5163,14 +5225,15 @@
           "title": "IUPAC naming of hydrocarbons and cycloalkanes",
           "jee": "direct:organic",
           "advanced": "direct:organic",
-          "neet": "direct:organic"
+          "neet": "partial:alkane",
+          "neetLimit": "Hydrocarbon nomenclature is explicit. Cycloalkanes are not separately named."
         },
         {
           "id": "t86-08",
           "title": "Monofunctional and polyfunctional compounds",
           "jee": "partial:organic",
           "advanced": "partial:organic",
-          "neet": "partial:organic",
+          "neet": "related:organic",
           "limit": "Check functional group limits. Advanced specifies mono- and bifunctional derivatives."
         },
         {
@@ -5178,7 +5241,7 @@
           "title": "Aromatic nomenclature",
           "jee": "direct:organic",
           "advanced": "related:organic",
-          "neet": "direct:organic"
+          "neet": "direct:benzene"
         },
         {
           "id": "t86-10",
@@ -5226,7 +5289,8 @@
           "title": "Resonance and stability of contributing structures",
           "jee": "direct:mechanism",
           "advanced": "direct:mechanism",
-          "neet": "direct:mechanism"
+          "neet": "partial:mechanism",
+          "neetLimit": "Resonance is named. Stability rules for contributing structures are supporting material."
         },
         {
           "id": "t87-05",
@@ -5234,7 +5298,8 @@
           "jee": "partial:benzene",
           "advanced": "partial:mechanism",
           "neet": "partial:benzene",
-          "limit": "Aromaticity is listed. Annulenes are not separately specified."
+          "limit": "Aromaticity is listed. Annulenes are not separately specified.",
+          "neetLimit": "Aromaticity is specified for benzene."
         },
         {
           "id": "t87-06",
@@ -5249,14 +5314,15 @@
           "jee": "partial:mechanism",
           "advanced": "direct:mechanism",
           "neet": "partial:mechanism",
-          "limit": "Stability is listed for carbocations and radicals. Check the scope for carbanions."
+          "limit": "Stability is listed for carbocations and radicals. Check the scope for carbanions.",
+          "neetLimit": "Stability is explicitly specified for carbocations and free radicals."
         },
         {
           "id": "t87-08",
           "title": "Bond length and strength",
           "jee": "related:mechanism",
           "advanced": "related:mechanism",
-          "neet": "related:mechanism"
+          "neet": "related:bond"
         },
         {
           "id": "t87-09",
@@ -5345,7 +5411,7 @@
           "title": "Sawhorse and Newman projections",
           "jee": "partial:alkane",
           "advanced": "partial:alkane",
-          "neet": "partial:alkane",
+          "neet": "direct:alkane",
           "limit": "Main and NEET name ethane. Advanced covers ethane and butane using Newman projections only."
         },
         {
@@ -5354,7 +5420,8 @@
           "jee": "partial:alkane",
           "advanced": "direct:alkane",
           "neet": "partial:alkane",
-          "limit": "Main and NEET name ethane. Advanced covers ethane and butane using Newman projections only."
+          "limit": "Main and NEET name ethane. Advanced covers ethane and butane using Newman projections only.",
+          "neetLimit": "Conformations are specified for ethane."
         },
         {
           "id": "t89-03",
@@ -5388,7 +5455,7 @@
           "title": "CIP priority rules and E/Z nomenclature",
           "jee": "unlisted",
           "advanced": "excluded:organic",
-          "neet": "unlisted",
+          "neet": "related:alkene",
           "limit": "Advanced explicitly excludes R/S and E/Z assignments."
         },
         {
@@ -5431,7 +5498,7 @@
           "title": "R/S configuration",
           "jee": "unlisted",
           "advanced": "excluded:organic",
-          "neet": "unlisted",
+          "neet": "related:organic",
           "limit": "Advanced explicitly excludes R/S and E/Z assignments."
         },
         {
@@ -5477,7 +5544,7 @@
           "title": "Resolution of enantiomers",
           "jee": "unlisted",
           "advanced": "unlisted",
-          "neet": "unlisted"
+          "neet": "related:organic"
         },
         {
           "id": "t91-10",
@@ -5491,7 +5558,7 @@
           "title": "Polarimetry",
           "jee": "unlisted",
           "advanced": "unlisted",
-          "neet": "unlisted"
+          "neet": "related:organic"
         }
       ]
     },
@@ -5504,8 +5571,9 @@
           "title": "Preparation, properties and uses of alkanes",
           "jee": "direct:alkane",
           "advanced": "partial:alkane",
-          "neet": "direct:alkane",
-          "limit": "Only the reactions and preparation routes listed for this class are supported."
+          "neet": "partial:alkane",
+          "limit": "Only the reactions and preparation routes listed for this class are supported.",
+          "neetLimit": "Preparation, properties and reactions are listed. Uses are not separately named."
         },
         {
           "id": "t92-02",
@@ -5519,8 +5587,9 @@
           "title": "Preparation, properties and uses of alkenes",
           "jee": "direct:alkene",
           "advanced": "partial:alkene",
-          "neet": "direct:alkene",
-          "limit": "Only the reactions and preparation routes listed for this class are supported."
+          "neet": "partial:alkene",
+          "limit": "Only the reactions and preparation routes listed for this class are supported.",
+          "neetLimit": "Preparation, properties and reactions are listed. Uses are not separately named."
         },
         {
           "id": "t92-04",
@@ -5557,8 +5626,9 @@
           "title": "Preparation, properties and uses of alkynes",
           "jee": "direct:alkene",
           "advanced": "partial:alkene",
-          "neet": "direct:alkene",
-          "limit": "Only the reactions and preparation routes listed for this class are supported."
+          "neet": "partial:alkene",
+          "limit": "Only the reactions and preparation routes listed for this class are supported.",
+          "neetLimit": "Preparation, properties and reactions are listed. Uses are not separately named."
         },
         {
           "id": "t92-09",
@@ -5581,7 +5651,8 @@
           "jee": "partial:benzene",
           "advanced": "partial:benzene",
           "neet": "partial:benzene",
-          "limit": "Check the named benzene properties and reactions before extending to all uses."
+          "limit": "Check the named benzene properties and reactions before extending to all uses.",
+          "neetLimit": "Preparation, properties and reactions are listed. Uses are not separately named."
         },
         {
           "id": "t92-12",
@@ -5659,7 +5730,8 @@
           "jee": "partial:purify",
           "advanced": "related:orglab",
           "neet": "partial:purify",
-          "limit": "Check the specified elements. Quantitative estimation of oxygen is not named."
+          "limit": "Check the specified elements. Quantitative estimation of oxygen is not named.",
+          "neetLimit": "Basic estimation principles cover the listed elements except oxygen."
         }
       ]
     },
@@ -5741,7 +5813,7 @@
           "title": "Classification and IUPAC naming",
           "jee": "related:halide",
           "advanced": "related:halide",
-          "neet": "related:halide"
+          "neet": "related:organic"
         },
         {
           "id": "t95-02",
@@ -5797,14 +5869,14 @@
           "title": "Reduction",
           "jee": "related:alcohol",
           "advanced": "related:phenol",
-          "neet": "related:alcohol"
+          "neet": "related:carbonyl"
         },
         {
           "id": "t96-02",
           "title": "Oxidation",
           "jee": "related:alcohol",
           "advanced": "related:phenol",
-          "neet": "related:alcohol"
+          "neet": "related:carbonyl"
         },
         {
           "id": "t96-03",
@@ -5812,7 +5884,8 @@
           "jee": "review",
           "advanced": "review",
           "neet": "review",
-          "limit": "Ambiguous abbreviation. Confirm the intended expansion before scheduling."
+          "limit": "Ambiguous abbreviation. Confirm the intended expansion before scheduling.",
+          "neetLimit": "POC is ambiguous. Confirm the expansion before mapping."
         },
         {
           "id": "t96-04",
@@ -5832,8 +5905,9 @@
           "title": "Carbonyl structure and nomenclature",
           "jee": "direct:carbonyl",
           "advanced": "partial:carbonyl",
-          "neet": "direct:carbonyl",
-          "limit": "Only the specified carbonyl reactions and preparation methods are covered."
+          "neet": "partial:carbonyl",
+          "limit": "Only the specified carbonyl reactions and preparation methods are covered.",
+          "neetLimit": "Carbonyl structure is named. General naming is in Unit 14."
         },
         {
           "id": "t97-02",
@@ -5939,7 +6013,7 @@
           "title": "Carboxylic acids and their reactions",
           "jee": "partial:acid",
           "advanced": "direct:acid",
-          "neet": "partial:acid",
+          "neet": "direct:acid",
           "limit": "Acidity and the factors affecting it are named."
         },
         {
@@ -5947,7 +6021,7 @@
           "title": "Naming amides and imides",
           "jee": "unlisted",
           "advanced": "unlisted",
-          "neet": "unlisted"
+          "neet": "related:organic"
         }
       ]
     },
@@ -5968,7 +6042,8 @@
           "jee": "review",
           "advanced": "review",
           "neet": "review",
-          "limit": "Ambiguous abbreviation. Confirm the intended expansion before scheduling."
+          "limit": "Ambiguous abbreviation. Confirm the intended expansion before scheduling.",
+          "neetLimit": "POC is ambiguous. Confirm the expansion before mapping."
         }
       ]
     },
@@ -5990,7 +6065,8 @@
           "jee": "partial:bio",
           "advanced": "partial:bio",
           "neet": "partial:bio",
-          "limit": "Check the named sugars. Do not infer all structures or stereochemical details."
+          "limit": "Check the named sugars. Do not infer all structures or stereochemical details.",
+          "neetLimit": "Glucose and fructose are named. Epimers are not specified."
         },
         {
           "id": "t99-03",
@@ -6012,7 +6088,7 @@
           "title": "Polysaccharides",
           "jee": "unlisted",
           "advanced": "unlisted",
-          "neet": "unlisted"
+          "neet": "related:bio"
         },
         {
           "id": "t99-06",
@@ -6034,7 +6110,8 @@
           "title": "Vitamins, sources and deficiency diseases",
           "jee": "related:bio",
           "advanced": "unlisted",
-          "neet": "related:bio"
+          "neet": "partial:bio",
+          "neetLimit": "The reference specifies vitamin classes and functions."
         },
         {
           "id": "t99-09",
@@ -6048,14 +6125,14 @@
           "title": "Protein and carbohydrate tests",
           "jee": "related:bio",
           "advanced": "related:bio",
-          "neet": "related:bio"
+          "neet": "unlisted"
         },
         {
           "id": "t99-11",
           "title": "Uses of proteins",
           "jee": "unlisted",
           "advanced": "unlisted",
-          "neet": "unlisted"
+          "neet": "related:bio"
         }
       ]
     }
