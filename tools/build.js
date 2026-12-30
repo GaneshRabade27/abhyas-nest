@@ -10,6 +10,7 @@ export function build(withApi = false) {
   const fonts = ['400Regular', '700Bold'].map(w => '@font-face{font-family:DM;src:url(data:font/ttf;base64,' + readFileSync(new URL('web/assets/' + w + '.ttf', root)).toString('base64') + ') format("truetype");font-weight:' + w.slice(0, 3) + ';font-display:swap}').join('');
   const config = {
     withApi,
+    version: 'v'+JSON.parse(read('package.json')).version,
     subtopics: JSON.parse(read('data/subtopics.json')),
     neet: JSON.parse(read('data/neet.json')),
     syllabus: JSON.parse(read('data/syllabus.json')),

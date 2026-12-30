@@ -4,13 +4,15 @@ Abhyas Nest is an open-source syllabus explorer and practice app for JEE Main Pa
 
 [Student guide](START-HERE.md) · [Curriculum index](docs/SYLLABUS.md) · [Local API](docs/API.md) · [Contributing](CONTRIBUTING.md) · [Pilot plan](docs/PILOT.md)
 
-## Try v0.3.0-beta.3
+## Abhyas Nest v0.3.0
+
+[Download the offline ZIP](https://github.com/GaneshRabade27/abhyas-nest/releases/download/v0.3.0/AbhyasNest_v0.3.0.zip) · [Release notes](https://github.com/GaneshRabade27/abhyas-nest/releases/tag/v0.3.0)
+
+Export a backup from **Data & tools** before upgrading. Extract the new ZIP and open `dist/index.html`. If the browser opens a fresh profile, use **Restore backup**.
 
 In **NEET UG → Syllabus → Check syllabus coverage**, choose Biology and find **Double fertilisation**. Open the entry to check the reference, mark your progress or set a planner target. The NEET map covers 50 units in 672 study entries. [Review the NEET sources and limits](docs/SUBTOPICS.md#neet-ug-study-map).
 
 Open **Syllabus → Check syllabus coverage** to compare a study label with the exam reference. Search for **Wheatstone bridge** in JEE Main, choose **Open subtopic**, then **Set target**. [Review decisions, counts and sources](docs/SUBTOPICS.md).
-
-This branch previews mistake analysis and a seven-day study planner. The [published v0.2.0 release](https://github.com/GaneshRabade27/abhyas-nest/releases/tag/v0.2.0) remains available. Export a backup before trying the beta.
 
 **Try the planner** — Select **Planner → Edit plan**, choose your study days, daily time and a target topic. Save your preferences. You can open the suggested topic or see how a mock changes the next block. Select **Import mock → Preview example → Save results → See my study plan**. The sample has two wrong answers in Current electricity and one skip in Work, energy and power. Their gaps to a perfect practice score are 10 and 4 respectively. Delete the example in History after exploring it.
 

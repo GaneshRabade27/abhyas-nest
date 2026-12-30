@@ -106,7 +106,7 @@ node examples/client.js
 
 History is an append-ordered array. Each session contains uid, at (epoch milliseconds), exam, name, kind (practice or mock), and items. The state contains version, history, packs and optional syllabus progress. Call `newState()` to initialise, and `validateState(state, starter.questions)` before accepting a backup. The server recomputes practice outcomes against current keys. For a future correction to an existing key, add a migration and preserve a backup of earlier attempts.
 
-## Subtopic review in beta.3
+## Subtopic review in v0.3.0
 
 For NEET, use `GET /api/v1/syllabus/neet`. The `syllabusTopics` array contains the 672 study entries derived from the NMC reference. Each includes the ID, subject, unit, nodeId, section, chapter, title, pages and note. Use `nodes[].subtopics` for the same targets grouped by parent. The separate `scope` array keeps the comparison of 505 earlier labels. The `faq` URL identifies the Biology clarification. Other exams use their own scope records.
 

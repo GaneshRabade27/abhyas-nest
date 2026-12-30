@@ -136,3 +136,29 @@ test('legacy state, shifted dates, completed syllabus and invalid settings',()=>
     assert.throws(()=>validatePlanner({planner:v},courses));
   }
 });
+test('a completed retry still schedules the next spaced review for every question in the block',()=>{
+  const s=newState();
+  const q=starter.questions.filter(x=>x.subject==='Physics' && x.topic==='Current electricity').slice(0,2);
+  assert.equal(q.length,2);
+  for (const [uid,correct] of [['first',false],['retry',true]]) {
+    s.history.push({uid,kind:'practice',name:'Set',at:now,exam:'jee',
+      items:grade(starter.questions,'jee',q.map(x=>({id:x.id,answer:correct?x.key:null})))});
+  }
+  s.planner=settings({day:dayOf(now),completed:[{key:'review:first:0',topic:q[0].topic,
+    subject:'Physics',covered:['review:first:0','review:first:1']}]});
+  const plan=weeklyPlan(s,courses.jee,now);
+  assert.equal(plan.dates[0].tasks[0].done,true);
+  assert.ok(!plan.dates[0].tasks.some(t=>t.kind==='retry'));
+  assert.equal(plan.dates[1].tasks[0].kind,'retry');
+  assert.deepEqual(plan.dates[1].tasks[0].refs.map(x=>x.id),q.map(x=>x.id));
+  assert.equal(plan.remainingReviews,0);
+  s.planner.jee.weekdays=[(dayOf(now)+4)%7];
+  assert.equal(weeklyPlan(s,courses.jee,now).remainingReviews,2);
+});
+test('a saved plan cannot record more work than its day allows',()=>{
+  const day=dayOf(now);
+  const completed=['a','b'].map(key=>({key,topic:'Kinematics',subject:'Physics'}));
+  for (const options of [{minutes:15},{weekdays:[(day+5)%7]}])
+    assert.throws(()=>validatePlanner({planner:settings({day,completed,...options})},courses,now));
+  validatePlanner({planner:settings({day:day-1,completed,minutes:15})},courses,now);
+});

@@ -87,7 +87,7 @@ export function mistakeReport(state, course, now, days = 30) {
 export function planDefaults() {
   return { minutes:45, weekdays:[1,2,3,4,5,6,0], target:'', completed:[], day:0 };
 }
-export function validatePlanner(state, courses) {
+export function validatePlanner(state, courses, now = Date.now()) {
   if (state.planner === undefined) return;
   const obj = v => v && typeof v === 'object' && !Array.isArray(v);
   check(obj(state.planner), 'Invalid planner data.');
@@ -103,6 +103,10 @@ export function validatePlanner(state, courses) {
         'Choose a directly matched subtopic within your target.');
     }
     check(Number.isInteger(p.day) && p.day >= 0 && p.day <= 100000000 && Array.isArray(p.completed) && p.completed.length <= 12, 'Invalid plan progress.');
+    // Past completion records can predate a change of weekly schedule.
+    if (p.day===dayOf(now) && p.completed.length)
+      check(p.weekdays.includes((p.day+4)%7) && p.completed.length*15<=p.minutes,
+        'Completed blocks exceed the selected study time for today.');
     const keys = new Set();
     for (const row of p.completed) {
       check(obj(row) && (!Object.hasOwn(row,'covered') || (Array.isArray(row.covered) && row.covered.length<=5 &&
@@ -117,7 +121,7 @@ export function weeklyPlan(state, course, now) {
   const exam = course.exam;
   if (state.planner !== undefined) {
     check(state.planner && typeof state.planner === 'object' && !Array.isArray(state.planner), 'Invalid planner data.');
-    if (Object.hasOwn(state.planner, exam)) validatePlanner({planner:{[exam]:state.planner[exam]}},{[exam]:course});
+    if (Object.hasOwn(state.planner, exam)) validatePlanner({planner:{[exam]:state.planner[exam]}},{[exam]:course},now);
   }
   const p = state.planner?.[exam] || planDefaults();
   const today = dayOf(now);
@@ -125,7 +129,10 @@ export function weeklyPlan(state, course, now) {
   const used = new Set(completed.flatMap(t=>[t.key,...(t.covered||[])]));
   const report = mistakeReport(state,course,now,30);
   const history = state.history.filter(s => s.at <= now && s.exam === exam);
-  const queue = reviewQueue(history,exam,now);
+  // A correct retry keeps its original question identity but advances its due day.
+  // Today's completed block covers only the earlier occurrence.
+  const queue = reviewQueue(history,exam,now).filter(r=>
+    r.due>today || !used.has('review:'+r.uid+':'+r.i));
   const limit = p.minutes / 15;
   const candidates = [];
   const added = new Set();
@@ -187,7 +194,7 @@ export function weeklyPlan(state, course, now) {
       const batches = new Map();
       for (const r of queue) {
         const key = 'review:'+r.uid+':'+r.i;
-        if (r.due>day || scheduledReviews.has(key) || used.has(key)) continue;
+        if (r.due>day || scheduledReviews.has(key)) continue;
         const group = planKey(r)+'|'+(r.id?'quiz':r.uid);
         let batch=batches.get(group);
         if (!batch || batch.refs.length===5) {
@@ -213,5 +220,5 @@ export function weeklyPlan(state, course, now) {
     }
     dates.push({day,active,tasks,minutes:15*tasks.length});
   }
-  return {exam,today,settings:p,dates,remainingReviews:queue.filter(r=>!used.has('review:'+r.uid+':'+r.i)).length-scheduledReviews.size};
+  return {exam,today,settings:p,dates,remainingReviews:queue.length-scheduledReviews.size};
 }

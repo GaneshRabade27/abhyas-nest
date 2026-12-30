@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.3.0 · 30 December 2026
+
+- Review mistakes across sessions and plan seven days of study around a time budget and selected study days.
+- Choose a syllabus subtopic, check its source and track progress separately from practice grades.
+- Include all 50 NEET UG 2026 units in the study map. JEE Advanced and NEET UG still use provisional 2026 references for 2027 preparation.
+- Keep upcoming spaced reviews visible after a successful retry. Validate today's recorded study time against the chosen limit.
+- Restore earlier profiles and retain archived NEET checks. Back up the previous profile before updating.
+
 ## 0.3.0-beta.3 · 30 December 2026
 
 - Add a separate NEET UG 2026 map with 229 Physics, 236 Chemistry and 207 Biology entries across all 50 units. The 2027 map remains provisional.
