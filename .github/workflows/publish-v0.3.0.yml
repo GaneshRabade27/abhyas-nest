@@ -1,0 +1,83 @@
+name: Publish Abhyas Nest v0.3.0
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/publish-v0.3.0.yml']
+permissions:
+  contents: read
+jobs:
+  publish:
+    if: github.repository == 'GaneshRabade27/abhyas-nest' && github.event.before == '4174d74136cbf02c8dda17ba093c3eeda357e579'
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: '4174d74136cbf02c8dda17ba093c3eeda357e579'
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - name: Verify and package the exact merged commit
+        run: |
+          set -eu
+          test "$(git rev-parse HEAD)" = '4174d74136cbf02c8dda17ba093c3eeda357e579'
+          test "$(node -p "require('./package.json').version")" = '0.3.0'
+          npm run check
+          npm test
+          npm run build
+          git diff --exit-code --quiet HEAD -- dist/index.html
+          git archive --format=zip --output="$RUNNER_TEMP/AbhyasNest_v0.3.0.zip" HEAD
+          unzip -tq "$RUNNER_TEMP/AbhyasNest_v0.3.0.zip"
+          node tools/neet.js "$RUNNER_TEMP/NEET-UG-2026.csv"
+          node tools/scope.js "$RUNNER_TEMP/SubtopicReview.csv"
+          cd "$RUNNER_TEMP"
+          sha256sum AbhyasNest_v0.3.0.zip NEET-UG-2026.csv SubtopicReview.csv > SHA256SUMS.txt
+          cat > release.md <<'END'
+          ## Get started
+
+          Download **AbhyasNest_v0.3.0.zip**, extract it and open `dist/index.html` in a browser. No account or setup is required. Before upgrading, use **Data & tools → Export backup** in the old app. Restore that file in the new app if needed.
+
+          ## Study planning and mistake analysis
+
+          - Import a mock or complete a practice set. Review repeat mistakes and marks missed across 7 or 30 days.
+          - Choose study days, a time budget and a target. The seven-day plan includes spaced reviews and prerequisites.
+          - Search syllabus entries, follow official PDF references and track subtopic progress separately from grades.
+
+          ## Syllabus and limits
+
+          **NEET-UG-2026.csv** covers all 50 units in 672 study entries grouped by Abhyas Nest. **SubtopicReview.csv** compares 734 earlier study labels against the relevant exam references. Two ambiguous labels remain open for clarification.
+
+          JEE Main Paper 1 uses the 2027 syllabus. NEET UG and JEE Advanced use 2026 references provisionally for 2027. The 64 original practice questions cover selected topics. Practice scores use +4, −1 and 0. Independent subject review and student pilot feedback remain pending.
+
+          [Planner guide](https://github.com/GaneshRabade27/abhyas-nest/blob/v0.3.0/docs/PLANNER.md) · [Sources](https://github.com/GaneshRabade27/abhyas-nest/blob/v0.3.0/docs/SUBTOPICS.md) · [Verification](https://github.com/GaneshRabade27/abhyas-nest/actions/runs/52711050032)
+          END
+      - name: Publish v0.3.0 with the offline ZIP and study lists
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: GaneshRabade27/abhyas-nest
+        run: |
+          set -eu
+          cd "$RUNNER_TEMP"
+          test -z "$(git ls-remote --tags https://github.com/GaneshRabade27/abhyas-nest.git refs/tags/v0.3.0)"
+          gh release create v0.3.0 AbhyasNest_v0.3.0.zip NEET-UG-2026.csv SubtopicReview.csv SHA256SUMS.txt \
+            --target '4174d74136cbf02c8dda17ba093c3eeda357e579' --latest \
+            --title 'Abhyas Nest v0.3.0 – Mistake Analysis and Personalised Study Planner' \
+            --notes-file release.md
+      - name: Check the public release and download its assets
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: GaneshRabade27/abhyas-nest
+        run: |
+          set -eu
+          mkdir "$RUNNER_TEMP/downloaded"
+          cd "$RUNNER_TEMP/downloaded"
+          gh release view v0.3.0 --json tagName,isDraft,isPrerelease,assets,url
+          test "$(gh release view v0.3.0 --json isDraft,isPrerelease --jq '.isDraft or .isPrerelease')" = false
+          test "$(gh release view --json tagName --jq .tagName)" = v0.3.0
+          gh release download v0.3.0
+          cmp SHA256SUMS.txt ../SHA256SUMS.txt
+          sha256sum -c SHA256SUMS.txt
+          unzip -tq AbhyasNest_v0.3.0.zip
