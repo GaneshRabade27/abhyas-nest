@@ -76,7 +76,8 @@ test('each numeric model has positive finite values and strict trends throughout
 });
 test('reference calculations include unit conversions, thermal mixing and radioactive decay',()=>{
   for(const [id,x,y,expected] of [
-    ['t05-01',15,6,18],['n-fluid-08',40,2,40],['t13-02',80,40,60],
+    ['t05-01',15,6,18],['n-fluid-08',40,2,40],['t13-02',80,40,333.15],
+    ['n-therm-01',60,2,298.15],['t23-06',100,1,265.5],['n-thermallab-01',5,5,343.4],
     ['current',24,8,2],['t24-02',8,20,8*Math.PI],['n-mechlab-04',0.2,25,25],
     ['n-dual-05',3,10,0.0221],['t33-02',400,4,25],['em-t32-04',0.6,50,100]
   ]) assert.ok(Math.abs(physicsModels[id][6](x,y)-expected)<1e-8,id);

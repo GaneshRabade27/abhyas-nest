@@ -64,7 +64,7 @@ export const physicsModels = {
     "initial speed m/s", "acceleration m/s²", "total distance m", 1, 0.5,
     (x,y) => 5*x+2*y, "The first segment gives 3x. The next gives 2x + y(2²)/2. Add them."],
   "n-motion-06": [
-    "A rider covers two equal distances at different constant speeds without stopping.",
+    "A rider covers two equal distances at constant speeds without stopping.",
     "first speed km/h", "second speed km/h", "average speed km/h", 5, 3,
     (x,y) => 2*x*y/(x+y), "For equal distances d, total time is d/x + d/y. Divide 2d by this time to obtain 2xy/(x+y)."],
   "n-motion-09": [
@@ -132,7 +132,7 @@ export const physicsModels = {
     "horizontal tension N", "vertical tension N", "diagonal tension N", 3, 4,
     (x,y) => Math.hypot(x,y), "The diagonal pull balances the vector sum of two perpendicular tensions. Its magnitude is √(x² + y²)."],
   "n-forces-07": [
-    "A trolley rolls at constant speed. Model rolling resistance as a constant fraction of normal load.",
+    "A trolley is towed horizontally on level ground at constant speed. Ignore drag. Model rolling resistance as a constant fraction of normal load.",
     "normal load N", "rolling resistance coefficient", "towing force N", 100, 0.005,
     (x,y) => x*y, "The tow balances rolling resistance, which by definition is xy."],
   "t08-03": [
@@ -148,7 +148,7 @@ export const physicsModels = {
     "pull N", "distance m", "net work J", 6, 2,
     (x,y) => (x-5)*y, "Gravity and normal force do no work. Net horizontal force is x − 5, so net work is (x − 5)y."],
   "t09-01": [
-    "Along a straight track a force pointing forward increases linearly from 2 N to a larger value.",
+    "Along a straight track a force pointing forward increases linearly with distance from 2 N to a larger value.",
     "final force N", "distance m", "work J", 4, 2,
     (x,y) => (x+2)*y/2, "Average the endpoints of the linear force graph. The area is (2 + x)y/2."],
   "t09-02": [
@@ -180,7 +180,7 @@ export const physicsModels = {
     "friction N", "path length m", "energy dissipated J", 2, 3,
     (x,y) => x*y, "Conservative forces do zero net work round a loop. Friction does −xy work, dissipating xy."],
   "n-work-08": [
-    "A string carries a small mass in a vertical circle at the minimum speed for taut motion at the top. Take g = 10 m/s².",
+    "A string carries a small mass in a vertical circle at the minimum speed for taut motion at the top. Assume a light inextensible string, a fixed pivot, no drag and g = 10 m/s².",
     "radius m", "mass kg", "kinetic energy at the bottom J", 0.5, 0.2,
     (x,y) => 25*x*y, "At the top v² = gr. Dropping 2r adds 2mgr, so bottom kinetic energy is 5mgr/2 = 25xy."],
   "spin": [
@@ -220,7 +220,7 @@ export const physicsModels = {
     "mass kg", "radius m", "inertia about tangent kg·m²", 1, 0.1,
     (x,y) => 2*x*y*y, "Add the parallel-axis term MR² to central inertia MR². This gives 2xy²."],
   "n-spin-08": [
-    "A horizontal weightless lever balances a load with a force 0.5 m from its pivot. Both pulls are vertical on opposite sides.",
+    "A horizontal weightless lever balances a load with a force 0.5 m from its pivot. Both forces point downwards on opposite sides.",
     "load N", "load arm m", "balancing force N", 10, 0.1,
     (x,y) => 2*x*y, "Equal opposing moments give F × 0.5 = xy."],
   "n-spin-09": [
@@ -344,9 +344,9 @@ export const physicsModels = {
     "length m", "temperature rise K", "extension mm", 1, 10,
     (x,y) => 0.02*x*y, "Use ΔL = αLΔT and convert metres to millimetres."],
   "t13-02": [
-    "An insulated cup mixes x grams of water at 80 °C with y grams at 20 °C. Ignore the cup.",
-    "hot mass g", "cold mass g", "final temperature °C", 20, 10,
-    (x,y) => (80*x+20*y)/(x+y), "Equal heat lost and gained gives the mass-weighted mean (80x + 20y)/(x + y)."],
+    "An insulated cup mixes x grams of water at 80 °C with y grams at 20 °C. Ignore the cup and heat loss. Use constant specific heat and 0 °C = 273.15 K.",
+    "hot mass g", "cold mass g", "final temperature in K", 20, 10,
+    (x,y) => (80*x+20*y)/(x+y)+273.15, "Energy balance gives (80x + 20y)/(x + y) in °C. Add 273.15 for the absolute temperature in K."],
   "t13-03": [
     "A slab has area 1 m² and faces held 20 K apart at steady state.",
     "conductivity W/(m K)", "thickness cm", "heat flow W", 0.1, 2,
@@ -380,9 +380,9 @@ export const physicsModels = {
     "work delivered J", "heat rejected J", "efficiency percent", 20, 30,
     (x,y) => 100*x/(x+y), "Input heat is x + y. The useful fraction is x/(x + y), below unity for positive rejected heat."],
   "n-therm-01": [
-    "A linear thermometer has a zero-degree reading of 10 divisions and is in equilibrium with a bath.",
-    "observed reading divisions", "sensitivity divisions per °C", "bath temperature °C", 10, 1,
-    (x,y) => (x-10)/y, "At equilibrium both temperatures agree. Remove the offset and divide by sensitivity."],
+    "A linear thermometer has a reading of 10 divisions at 0 °C (273.15 K) and is in equilibrium with a bath.",
+    "observed reading divisions", "sensitivity divisions per °C", "absolute bath temperature K", 10, 1,
+    (x,y) => (x-10)/y+273.15, "At equilibrium both temperatures agree. Subtract 10 divisions, divide by sensitivity to get °C, then add 273.15 for K."],
   "n-therm-02": [
     "A gas is compressed and receives heat simultaneously.",
     "heat added J", "work on gas J", "increase of internal energy J", 30, 10,
@@ -468,7 +468,7 @@ export const physicsModels = {
     "tension N", "linear density g/m", "wave speed m/s", 20, 2,
     (x,y) => sqrt(1000*x/y), "Speed is √(tension/linear density) with density in kg/m."],
   "t17-03": [
-    "Two coherent waves of equal frequency meet in phase.",
+    "Two coherent waves of equal frequency and the same polarisation meet in phase.",
     "first amplitude cm", "second amplitude cm", "resultant amplitude cm", 1, 2,
     (x,y) => x+y, "The crests coincide, so the amplitudes add."],
   "t17-04": [
@@ -488,7 +488,7 @@ export const physicsModels = {
     "angular frequency rad/s", "wave number rad/m", "phase speed m/s", 100, 2,
     (x,y) => x/y, "Following a fixed phase gives kΔx = ωΔt. Divide angular frequency by wave number."],
   "n-wave-04": [
-    "Two sinusoidal waves at the same frequency meet in phase quadrature.",
+    "Two sinusoidal waves at the same frequency on the same string, polarised along one axis, meet in phase quadrature.",
     "first amplitude mm", "second amplitude mm", "resultant amplitude mm", 3, 2,
     (x,y) => Math.hypot(x,y), "Phase difference π/2 makes the phasors perpendicular. The magnitude is √(x² + y²)."],
   "n-wave-07": [
@@ -573,7 +573,7 @@ export const physicsModels = {
     (x,y) => 2*x*y, "The energy −pE cos θ changes from −pE to +pE. The work is 2pE."],
   "cap": [
     "Two initially isolated capacitors are connected in parallel to a 6 V supply.",
-    "first capacitance μF", "second capacitance μF", "total stored charge μC", 2, 3,
+    "first capacitance μF", "second capacitance μF", "sum of positive plate charges in μC", 2, 3,
     (x,y) => 6*(x+y), "Parallel capacitors share voltage. Sum their charges 6x and 6y."],
   "t23-01": [
     "An ideal capacitor stores charge on its plates.",
@@ -588,9 +588,9 @@ export const physicsModels = {
     "initial charge μC", "relative permittivity", "final charge μC", 4, 1,
     (x,y) => x*y, "At fixed voltage, charge scales with capacitance. Filling the gap increases both by factor y."],
   "t23-06": [
-    "A vacuum parallel plate capacitor has negligible fringing. Take ε₀ = 8.85 pF/m.",
-    "plate area cm²", "gap mm", "capacitance pF", 100, 0.5,
-    (x,y) => 0.885*x/y, "Use ε₀A/d. The ratio in metres is 0.1x/y."],
+    "A dielectric of relative permittivity 3 completely fills the gap of an initially empty parallel-plate capacitor. Ignore fringing. Take ε₀ = 8.85 pF/m.",
+    "plate area cm²", "gap mm", "capacitance after insertion in pF", 100, 0.5,
+    (x,y) => 2.655*x/y, "Convert A/d to 0.1x/y m. The filled capacitance is 3ε₀A/d, giving 2.655x/y pF."],
   "t23-05": [
     "A discharged capacitor is charged through a resistor by an ideal DC source.",
     "resistance kΩ", "capacitance μF", "time to reach fraction 1 − 1/e of final charge in ms", 2, 5,
@@ -661,7 +661,7 @@ export const physicsModels = {
     (x,y) => x*y/(100-x), "At balance the gap ratio equals the wire length ratio x/(100 − x). Multiply by y."],
   "magnet": [
     "A charged particle follows a circular path perpendicular to a uniform magnetic field.",
-    "momentum per unit charge T·m", "field T", "orbit radius m", 0.2, 0.1,
+    "momentum magnitude divided by absolute charge in T·m", "field T", "orbit radius m", 0.2, 0.1,
     (x,y) => x/y, "Magnetic force supplies the centripetal acceleration. Radius equals momentum divided by charge magnitude and field."],
   "t24-02": [
     "A circular loop carries steady current in vacuum. Take μ₀ = 4π × 10⁻⁷ SI.",
@@ -740,7 +740,7 @@ export const physicsModels = {
     "turn count", "interval ms", "average emf magnitude V", 20, 5,
     (x,y) => 4*x/y, "Faraday’s law uses the change in flux linkage. Divide 4x mWb by y ms."],
   "t26-04": [
-    "A single loop of fixed area lies normal to a uniformly changing magnetic field.",
+    "The area vector of a fixed single-turn loop is parallel to a uniform magnetic field whose magnitude changes linearly.",
     "area cm²", "field change rate T/s", "induced emf magnitude mV", 20, 1,
     (x,y) => 0.1*x*y, "Flux is BA. At fixed area the emf magnitude is A times the rate of field change."],
   "t26-05": [
@@ -824,15 +824,15 @@ export const physicsModels = {
     "object distance cm", "focal length cm", "real image distance cm", 30, 5,
     (x,y) => x*y/(x-y), "Use 1/f = 1/u + 1/v for a real image, then solve for v = uf/(u − f)."],
   "t29-03": [
-    "Light enters transparent glass from air of index 1.",
-    "sine of incidence", "glass index", "sine of refraction", 0.1, 0.6,
-    (x,y) => x/y, "Snell’s law equates the incident sine to the glass index times the refracted sine."],
+    "In an ideal refraction model, light enters a transparent medium from air of index 1.",
+    "sine of incidence", "index of the medium", "sine of refraction", 0.1, 0.6,
+    (x,y) => x/y, "Snell’s law equates the incident sine to the index of the medium times the refracted sine."],
   "t29-04": [
     "A prism in air is used at minimum deviation.",
     "apex angle degrees", "minimum deviation degrees", "angle of incidence degrees", 8, 3,
     (x,y) => (x+y)/2, "Symmetry gives equal incidence and emergence. Use δ = 2i − A."],
   "t29-05": [
-    "Light meets a boundary from the denser side.",
+    "At an ideal interface light travels from higher to lower refractive index.",
     "higher refractive index", "lower refractive index", "sine of critical angle", 2.5, 0.5,
     (x,y) => y/x, "At critical incidence the refraction angle is 90°. Divide the lower index by the higher."],
   "t29-06": [
@@ -841,7 +841,7 @@ export const physicsModels = {
     (x,y) => x*y/(y-1), "For a distant object the surface equation reduces to n/v = (n − 1)/R."],
   "t29-07": [
     "An ideal symmetric biconvex lens is in air.",
-    "radius magnitude cm", "glass index", "focal length cm", 10, 0.6,
+    "radius magnitude cm", "lens material index", "focal length cm", 10, 0.6,
     (x,y) => x/(2*(y-1)), "The opposite radii give 1/f = 2(n − 1)/R by the lens maker formula."],
   "n-ray-01": [
     "A plane mirror turns while the incident ray remains fixed in the plane of rotation. The reflected spot moves on a circular scale centred on the incidence point.",
@@ -864,7 +864,7 @@ export const physicsModels = {
     "objective focal length cm", "eyepiece focal length cm", "magnifying power magnitude", 40, 2,
     (x,y) => x/y, "For a relaxed eye the angular magnification magnitude is the ratio of focal lengths."],
   "optwave": [
-    "Monochromatic coherent sources have a path difference in air.",
+    "Two coherent, initially in-phase monochromatic waves travel unequal paths through air. Use the wavelength in air.",
     "path difference μm", "wavelength nm", "unwrapped phase difference in cycles", 1, 100,
     (x,y) => 1000*x/y, "A wavelength corresponds to one cycle. Express both lengths in nm and divide."],
   "t30-01": [
@@ -897,7 +897,7 @@ export const physicsModels = {
     (x,y) => x*y*y, "The transmitted field component scales by cos θ. Intensity therefore scales by cos² θ."],
   "dual": [
     "A photon has momentum h/λ. Use h = 6.63 × 10⁻³⁴ J·s.",
-    "number of identical collinear photons", "wavelength nm", "total momentum in 10⁻²⁷ kg·m/s", 100, 100,
+    "number of identical photons moving in the same direction", "wavelength nm", "total momentum in 10⁻²⁷ kg·m/s", 100, 100,
     (x,y) => 663*x/y, "Momenta add along one direction. Convert wavelength to metres and evaluate xh/λ in the stated units."],
   "t31-01": [
     "A pulse contains monochromatic light. Use hc = 1240 eV·nm.",
@@ -960,7 +960,7 @@ export const physicsModels = {
     "mass decrease per event u", "number of events", "combined energy MeV", 0.01, 10,
     (x,y) => 931.5*x*y, "The total mass decrease is xy u. Multiply by 931.5 MeV per u using E = Δmc²."],
   "n-nucleus-03": [
-    "For a model mass table, a nuclear mass defect is specified. Use 1 u = 931.5 MeV/c².",
+    "A model mass table lists the binding energy and nucleon count of a nucleus. Use 1 u = 931.5 MeV/c².",
     "total binding energy MeV", "nucleon number", "mass defect per nucleon in thousandths of u", 40, 20,
     (x,y) => 1000*x/(931.5*y), "Divide binding energy by 931.5 to get mass defect in u. Divide by nucleon count and multiply by 1000."],
   "n-nucleus-04": [
@@ -992,7 +992,7 @@ export const physicsModels = {
     "display mm", "zero error mm", "corrected length mm", 5, 0.02,
     (x,y) => x-y, "An overreading is removed by subtracting the positive zero error."],
   "t19-01": [
-    "A vernier calliper with least count 0.1 mm measures the internal diameter of a vessel. Zero error is absent.",
+    "A vernier calliper with least count 0.1 mm measures the internal diameter of a vessel. The main scale is in millimetres. The vernier has ten divisions and zero error is absent.",
     "main reading mm", "coinciding vernier division", "internal diameter mm", 10, 1,
     (x,y) => x+0.1*y, "Add the main reading and the coincidence number times least count."],
   "t19-02": [
@@ -1016,7 +1016,7 @@ export const physicsModels = {
     "added force N", "additional extension mm", "Young’s modulus GPa", 20, 0.1,
     (x,y) => 2*x/y, "Use FL/(AΔL). With the given dimensions and units the modulus is 2x/y GPa."],
   "n-mechlab-04": [
-    "A clean capillary wets completely in a water sample. Use density 1000 kg/m³ and g = 10 m/s².",
+    "A clean capillary wets completely in a water sample containing detergent. Treat these as idealised measurements. Use density 1000 kg/m³ and g = 10 m/s².",
     "tube radius mm", "rise mm", "inferred surface tension mN/m", 0.05, 5,
     (x,y) => 5*x*y, "Balance weight against circumference times surface tension. γ = ρgrh/2 in SI."],
   "n-mechlab-05": [
@@ -1028,9 +1028,9 @@ export const physicsModels = {
     "heater power W", "heating time s", "temperature rise K", 10, 20,
     (x,y) => x*y/100, "The supplied energy is xy. Divide by the heat capacity."],
   "n-thermallab-01": [
-    "A resonance tube gives consecutive resonances at the same frequency. Assume constant end correction.",
-    "frequency Hz", "length difference cm", "sound speed m/s", 100, 5,
-    (x,y) => 0.02*x*y, "Consecutive resonances differ by half a wavelength. Double the difference, convert to metres and multiply by frequency."],
+    "In a room-temperature air column, a fork of frequency (500 + x) Hz gives consecutive resonances separated by (335 + y) mm. Assume constant end correction.",
+    "frequency offset in Hz", "spacing offset in mm", "measured speed of sound in m/s", 1, 1,
+    (x,y) => 0.002*(500+x)*(335+y), "Consecutive resonances differ by half a wavelength. Use v = 2fΔL = 2(500 + x)(335 + y)/1000 m/s."],
   "n-thermallab-02": [
     "A hot 100 g sample cools by 40 K while warming water in an ideal calorimeter. Water has specific heat 4.2 J/(g K).",
     "water mass g", "water temperature rise K", "sample specific heat J/(g K)", 20, 1,
@@ -1060,11 +1060,11 @@ export const physicsModels = {
     "mirror mark cm", "pin mark cm", "focal length magnitude cm", 10, 2,
     (x,y) => (x-y)/2, "The pin to mirror distance is the radius of curvature. Divide it by two."],
   "n-lightlab-02": [
-    "A prism is adjusted for minimum deviation. A ray traverses it symmetrically.",
+    "A prism in air is adjusted for minimum deviation. A ray traverses it symmetrically.",
     "incidence angle degrees", "prism angle degrees", "minimum deviation degrees", 10, 5,
     (x,y) => 2*x-y, "The incidence and emergence angles are equal. Subtract the prism angle from their sum, giving 2x − y."],
   "n-lightlab-03": [
-    "A travelling microscope views a transparent slab near normal incidence.",
+    "A travelling microscope in air (index 1) views a transparent slab near normal incidence.",
     "apparent thickness mm", "upward shift of lower face mm", "refractive index", 2, 1,
     (x,y) => (x+y)/x, "The actual thickness is apparent thickness plus shift. Divide that sum by apparent thickness."],
   "diodelab": [
@@ -1073,7 +1073,7 @@ export const physicsModels = {
     (x,y) => (6-x)/y, "Voltage across the resistor is 6 − x. The current through it and the diode is the same."],
   "n-diodelab-01": [
     "A forward-biased junction is measured at two close points on its characteristic.",
-    "change in voltage mV", "change in current mA", "incremental resistance Ω", 5, 1,
+    "change in voltage mV", "change in current mA", "two-point estimate of incremental resistance in Ω", 5, 1,
     (x,y) => x/y, "Approximate the local dV/dI by the ratio of the two measured increments."],
   "n-diodelab-02": [
     "A reverse-biased Zener is in breakdown with a 1 kΩ series resistor.",

@@ -1,4 +1,6 @@
-# Physics practice · v0.4.0 beta 1
+# Physics practice · v0.4.0 beta 3
+
+The [AI review](AI-REVIEW.md) includes all 2,790 Physics drafts. Teacher review is pending.
 
 ## Try a set
 

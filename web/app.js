@@ -56,7 +56,7 @@ function toast(t) {
 }
 const hist = () => state.history.filter(h => h.exam === exam);
 const pool = () => bank.filter(q => subjects[exam].includes(q.subject));
-const findQ = id => physics.byId.get(id) || bank.find(q => q.id === id);
+const findQ = id => drafts.byId.get(id) || bank.find(q => q.id === id);
 const queue = () => reviewQueue(state.history, exam, Date.now());
 const due = () => queue().filter(r => r.inDays <= 0);
 function topics() {
@@ -87,7 +87,7 @@ async function api(path, obj, method = 'POST') {
 async function commit(next) {
   validateProgress(next, courses);
   validatePlanner(next, courses);
-  const updated = validateState(next, base, physics);
+  const updated = validateState(next, base, drafts);
   check(new Blob([JSON.stringify(next)]).size <= 3800000, 'Profile is full. Export a backup and remove older sessions.');
   if (hasApi) revision = (await api('state', {
     revision,
@@ -178,6 +178,7 @@ function home() {
  </div></section>
  <div class="layout">
  <section class="card topics"><div class="row"><h2>Practice by topic</h2>${ib('search', 'Search', 'Search topics')}</div>
+ <div class="buttons bank-jump">${btn('map-subject','Chemistry practice','FlaskConical','outline','Chemistry')}${btn('map-subject','Physics practice','Atom','outline','Physics')}</div>
  <input class="search" id="search" type="search" aria-label="Search topics" placeholder="Find a topic…" ${query ? '' : 'hidden'} value="${esc(query)}">
  <div class="tabs">${['All', ...subjects[exam]].map(s => btn('filter', s, '', filter === s ? 'on' : '', s)).join('')}</div><div id="topics"></div></section>
  <aside><section class="card weekly"><div class="row"><h2>Last 7 days</h2>${icon('CalendarDays', 20)}</div><div class="stats"><div><strong>${a.n}</strong><p>Questions</p></div><div><strong>${percent(a.accuracy)}</strong><p>Accuracy</p></div><div><strong>${new Set(past.filter(s => dayOf(s.at) > d - 7).map(h => dayOf(h.at))).size}<small> / 7</small></strong><p>Active days</p></div></div><div class="days">${days}</div></section>
@@ -198,7 +199,7 @@ function showTopics() {
     gaps: 0
   }]));
   for (const q of pool()) buckets.get(key(q)).n++;
-  for (const r of seen) if (r.id && !physics.byId.has(r.id) && r.status !== 'skipped') buckets.get(key(r))?.tried.add(r.id);
+  for (const r of seen) if (r.id && !drafts.byId.has(r.id) && r.status !== 'skipped') buckets.get(key(r))?.tried.add(r.id);
   for (const r of errors) if (buckets.has(key(r))) buckets.get(key(r)).gaps++;
   $('#topics').innerHTML = list.map((t, i) => {
     if (filter !== 'All' && filter !== t.subject || !t.topic.toLowerCase().includes(query.trim().toLowerCase())) return '';
@@ -274,8 +275,8 @@ function renderQuestion() {
     done = answers.filter(a => a.answer !== null).length;
   $('#header').innerHTML = `<div class="wrap bar"><strong class="testname">${esc(name)}</strong><div class="actions"><span class="clock">${icon('Timer')}<span id="clock"></span></span>${btn('quit', 'Exit', 'X', 'outline compact')}</div></div>`;
   $('#foot').innerHTML = '';
-  main.innerHTML = `<div class="testgrid"><section class="card problem"><div class="row"><span class="kicker">${q.subject} · ${esc(physics.byId.get(q.id)?.paths[exam]?.title || q.topic)}${physics.byId.has(q.id)?' · '+q.difficulty+' · Draft':''}</span><strong>${i + 1} / ${n}</strong></div>
- <div class="progress"><i style="width:${100 * (i + 1) / n}%"></i></div><h2>${esc(q.prompt)}</h2>
+  main.innerHTML = `<div class="testgrid"><section class="card problem"><div class="row"><span class="kicker">${q.subject} · ${esc(drafts.byId.get(q.id)?.paths[exam]?.title || q.topic)}${drafts.byId.has(q.id)?' · '+q.difficulty+' · AI reviewed · Teacher review pending':''}</span><strong>${i + 1} / ${n}</strong></div>
+ <div class="progress"><i style="width:${100 * (i + 1) / n}%"></i></div><h2>${q.subject==='Chemistry' ? esc(q.prompt).replace(/ +(?=\(\d\) )/g,'<br>') : esc(q.prompt)}</h2>
  <div class="options">${session.orders[i].map((j, position) => `<button data-act="answer" data-v="${j}" aria-pressed="${ans === j}" class="${ans === j ? 'picked' : ''}"><i>${'ABCD'[position]}</i><span>${esc(q.options[j])}</span></button>`).join('')}</div>
  <div class="row tools">${btn('clear', 'Clear answer', '', 'link', '', ans === null ? 'disabled' : '')}<span>+4 correct · −1 wrong · 0 skipped</span></div>
  <div class="row navrow">${btn('move', 'Previous', '', 'outline', i - 1, i ? '' : 'disabled')}${i === n - 1 ? btn('finish', 'Finish session', 'Check', 'primary') : btn('move', ans === null ? 'Skip question' : 'Next question', '', 'primary', i + 1)}</div></section>
@@ -287,6 +288,7 @@ async function saveSession(name, kind, items) {
     exam,
     name,
     kind,
+    practiceEdition: 3,
     items,
     at: Date.now(),
     uid: Date.now().toString(36) + '-' + Math.random().toString(36).slice(2)
@@ -311,11 +313,13 @@ function historyPage() {
  ${rows.length ? '' : btn('start', 'Start practice', 'Play', 'primary center')}</section>`;
 }
 function solution(r, i, s) {
-  const q = findQ(r.id);
+  const latest = findQ(r.id);
+  const q = asAttempted(latest,s);
+  const archived = q !== latest;
   const label = q ? esc(q.prompt) : esc(r.label);
   return `<details class="review"><summary><span class="badge ${r.status}">${r.status}</span><span>${label}</span></summary>
  <p>${r.subject} · ${esc(r.topic)}${r.seconds ? ' · ' + time(r.seconds) : ''}</p>
- ${q ? `<p>Your answer <b>${r.answer === null ? 'Skipped' : esc(q.options[r.answer])}</b></p><p>Correct answer <b class="green">${esc(q.options[q.key])}</b></p><div class="explain">${physics.byId.has(q.id)?'<b>'+q.difficulty+' · Pending subject review</b><br>':''}${esc(q.solution)}</div>` : '<p>Refer to your original question paper and answer key.</p>'}
+ ${q ? `<p>Your answer <b>${r.answer === null ? 'Skipped' : esc(q.options[r.answer])}</b></p><p>${archived?'Earlier key':'Correct answer'} <b class="green">${esc(q.options[q.key])}</b></p><div class="explain">${archived ? `<b>Earlier draft · Original score preserved</b><p>This version has been revised. Use the updated question for study.</p><b>Updated question</b><p>${esc(latest.prompt)}</p><b>Updated answer</b><p>${esc(latest.options[latest.key])}</p>` : ''}${drafts.byId.has(q.id)?'<b>'+q.difficulty+' · AI reviewed · Teacher review pending</b><br>':''}${esc(latest.solution)}</div>` : '<p>Refer to your original question paper and answer key.</p>'}
  ${r.status !== 'correct' ? `<label>Why did you miss this?<select data-reason="${i}" data-uid="${s.uid}">${[...new Set(['', ...reasons, r.reason || ''])].map(t => `<option value="${esc(t)}" ${t === (r.reason || '') ? 'selected' : ''}>${esc(t || 'Choose a reason')}</option>`).join('')}</select></label>` : ''}</details>`;
 }
 function results() {
@@ -391,7 +395,7 @@ function settings() {
  <div class="buttons">${btn('pack', 'Import pack', 'FileUp')}${btn('packex', 'Template', 'FileJson', 'link')}${btn('bank', 'Starter bank', 'Download', 'link')}</div>
  ${state.packs.map(p => `<p>${esc(p.title)} · ${esc(p.creator)} · ${esc(p.license)}</p>`).join('')}
  <input id="jsonfile" type="file" accept=".json,application/json" hidden>
- <hr><h3>Abhyas Nest ${esc(CONFIG.version)}</h3><p>Independent practice material, with selected topics only. Session dates use India time. The starter bank contains original practice questions with English solutions. Physics drafts are separate and await independent review.</p>
+ <hr><h3>Abhyas Nest ${esc(CONFIG.version)}</h3><p>Independent practice material, with selected topics only. Session dates use India time. The starter bank contains original practice questions with English solutions. The 6,150 Physics and Chemistry drafts have had an AI review. Teacher review is pending.</p>
  ${btn('reset', 'Clear all data', 'Trash2', 'link danger')}`);
 }
 function pickJSON(type) {
@@ -410,7 +414,7 @@ function pickJSON(type) {
         navigate('Dashboard');
         toast('Added ' + plural(value.questions.length, 'question') + '.');
       } else {
-        validateState(value, base, physics);
+        validateState(value, base, drafts);
         upgradeNeet(value, courses.neet);
         validateProgress(value, courses);
         validatePlanner(value, courses);
@@ -510,7 +514,7 @@ async function act(a, v) {
         const items = hasApi ? (await api('grade', {
           exam,
           answers
-        })).items : grade(bank, exam, answers, physics);
+        })).items : grade(bank, exam, answers, drafts);
         await saveSession(session.name, 'practice', items);
         break;
       }
@@ -650,7 +654,7 @@ async function init() {
       upgradeNeet(saved.state, courses.neet);
       validateProgress(saved.state, courses);
       validatePlanner(saved.state, courses);
-      bank = validateState(saved.state, base, physics);
+      bank = validateState(saved.state, base, drafts);
       state = saved.state;
       revision = saved.revision;
     }

@@ -38,14 +38,14 @@ export function validatePack(pack, existing = []) {
   }
   return pack.questions;
 }
-export function grade(bank, exam, answers, physics) {
+export function grade(bank, exam, answers, drafts) {
   const allowed = track(exam),
     index = new Map(bank.map(q => [q.id, q])),
     seen = new Set();
   check(Array.isArray(answers) && answers.length && answers.length <= 250, 'Choose 1–250 questions.');
   return answers.map(a => {
-    const draft=physics?.byId.get(a?.id);
-    if (draft) check(Object.hasOwn(draft.paths,exam),'Physics question outside this exam.');
+    const draft=drafts?.byId.get(a?.id);
+    if (draft) check(Object.hasOwn(draft.paths,exam),draft.subject+' question outside this exam.');
     const q = draft || index.get(a?.id);
     check(q && allowed.includes(q.subject) && !seen.has(a.id), 'Unknown, repeated or out-of-track question.');
     seen.add(a.id);
@@ -256,14 +256,14 @@ export function newState() {
     packs: []
   };
 }
-export function validateState(state, base, physics) {
+export function validateState(state, base, drafts) {
   check(state?.version === 1 && Array.isArray(state.history) && Array.isArray(state.packs), 'Invalid backup. Expected Abhyas Nest v1.');
   const bank = [...base],
     ids = new Set();
   check(state.packs.length <= 100, 'A profile supports at most 100 packs.');
   for (const pack of state.packs) {
     const validated=validatePack(pack, bank);
-    check(!physics || !validated.some(q=>physics.byId.has(q.id)), 'Question ID already used by Physics practice.');
+    check(!drafts || !validated.some(q=>drafts.byId.has(q.id)), 'Question ID already used by built-in practice.');
     bank.push(...validated);
     check(bank.length <= 5000, 'A profile supports up to 5000 questions.');
   }
@@ -273,7 +273,7 @@ export function validateState(state, base, physics) {
     check(small(s.name) && Number.isSafeInteger(s.at) && s.at > 0 && s.at < 8640000000000000 && ['practice', 'mock'].includes(s.kind), 'Invalid session metadata.');
     const allowed = track(s.exam);
     check(Array.isArray(s.items) && s.items.length > 0 && s.items.length <= 250, 'Invalid session length.');
-    const verified = s.kind === 'practice' ? grade(bank, s.exam, s.items, physics) : null;
+    const verified = s.kind === 'practice' ? grade(bank, s.exam, s.items, drafts) : null;
     for (const [i, r] of s.items.entries()) {
       check(typeof r === 'object' && r && allowed.includes(r.subject) && small(r.topic, 80) && Number.isInteger(r.seconds) && r.seconds >= 0 && r.seconds <= 86400 && (!r.reason || small(r.reason, 80)), 'Invalid answer metadata.');
       check(['wrong', 'skipped', 'correct'].includes(r.status), 'Invalid result.');

@@ -1,5 +1,17 @@
 # Changelog
 
+## 0.4.0-beta.3 · Unreleased
+
+- Run an AI review of all 6,150 Physics and Chemistry drafts. Revise 250 Physics and 333 Chemistry questions. In 49 of these, the keyed answer text or value changes.
+- Preserve earlier attempts and scores. Older results show the original question and the updated explanation.
+- Add an answer checker, a reproducible CSV with before-and-after fields and separate AI and teacher review labels. See the [review notes](docs/AI-REVIEW.md).
+
+## 0.4.0-beta.2 · Unreleased
+
+- Add 42 whole-topic and 294 subtopic Chemistry sets. Each contains four Easy, three Medium and three Hard draft questions.
+- Share grading, progress, history and backup support with Physics while keeping exam-specific paths and question IDs.
+- Add Chemistry CSV and JSON export, local API, Dashboard shortcuts and coverage tests.
+
 ## 0.4.0-beta.1 · Unreleased
 
 - Add 279 Physics practice sets across the three exam maps. Each has four Easy, three Medium and three Hard questions pending teacher review.

@@ -2,6 +2,14 @@
 
 Use `jee` (JEE Main Paper 1), `advanced` (JEE Advanced) or `neet` (NEET UG). All examples use UTF-8. An application can import `core/index.js` directly, including from a browser module. No DOM or server is required for the engine.
 
+## Beta 3 practice editions
+
+Physics and Chemistry items expose `aiReviewStatus: "ai_reviewed"` alongside `reviewStatus: "pending"` for teacher review. See [review methods](AI-REVIEW.md). The browser records `practiceEdition: 3` on new sessions. If a historical session lacks this field, `asAttempted(question, session)` from `core/previous-editions.js` retrieves the older text for changed items. All option indices used for grading are stable across these editions.
+
+## Chemistry practice preview
+
+`GET /api/v1/chemistry/:exam/:target` provides the ten draft questions for a mapped Chemistry topic or subtopic. Try `/api/v1/chemistry/jee/mole` or `/api/v1/chemistry/neet/bond`. An unknown or out-of-track target returns 404. Submit the stable question IDs with zero-based answer indices to `POST /api/v1/grade`. The [Chemistry guide](CHEMISTRY.md) covers standalone exports and their limitations.
+
 ## Physics practice preview
 
 `GET /api/v1/physics/:exam/:target` returns a draft set with exam, id, nodeId, title and ten questions. Try `/api/v1/physics/jee/current`, `/api/v1/physics/advanced/t22-03` or `/api/v1/physics/neet/n-fluid-08`. Unknown or out-of-track targets return 404. Find the target IDs in the [review export](PHYSICS.md). The NEET electromagnetic X-ray target uses `em-t32-04`.

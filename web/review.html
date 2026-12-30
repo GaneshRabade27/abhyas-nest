@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Abhyas Nest · Question review</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f6f7f4;color:#152d33;font:16px/1.55 system-ui,sans-serif}
+header{background:#10353a;color:white;padding:22px 0 32px}main,.wrap{max-width:1100px;width:92%;margin:auto}
+.bar,.tags,nav{display:flex;gap:10px;align-items:center;flex-wrap:wrap}.bar,nav{justify-content:space-between}
+.logo{letter-spacing:.05em;font-size:.9rem;font-weight:720}.pill{padding:4px 10px;border-radius:5px;font-size:.78rem;font-weight:650;background:#ffe5ac;color:#694406}
+h1{font-family:Georgia,serif;font-weight:400;letter-spacing:-.03em;font-size:clamp(30px,4vw,49px);margin:24px 0 0;line-height:1.2}
+header p{margin:10px 0 0;color:#d6e7e3}header small{color:#b9d8d0}
+.totals,form,.comparison{display:grid;gap:10px}.totals{grid-template-columns:repeat(5,1fr);margin:22px 0}
+input,button,select{min-width:0;font:inherit;border:1px solid #c4d1cc;border-radius:9px;background:white;color:inherit;padding:9px 12px}
+button,summary,select{cursor:pointer}button:hover,summary:hover{background:#f0f6f2}button:disabled{opacity:.45;cursor:default}
+button[aria-pressed=true]{background:#106455;border-color:#106455;color:white}
+.totals button{padding:12px 15px;text-align:left;font-size:.86rem}.totals b{display:block;font-size:1.6rem;line-height:1.3}
+form{grid-template-columns:minmax(0,2fr) 1fr 1fr auto;align-items:end}label{font-size:.84rem;font-weight:600;display:grid;gap:5px;min-width:0}
+input,select{font-size:16px;font-weight:400;width:100%}nav{margin:20px 0}#count,footer,.meta,small{color:#4a6163;font-size:.87rem}
+details{background:white;border:1px solid #d8e1df;border-radius:12px;margin-bottom:13px;overflow-wrap:anywhere}
+summary{font-weight:600;padding:17px 22px;list-style:none;position:relative;padding-right:46px}
+summary::-webkit-details-marker{display:none}summary:after{content:'+';position:absolute;right:18px;top:13px;font-size:23px;font-weight:400}
+details[open] summary:after{content:'−'}details[open] summary{border-bottom:1px solid #e0e8e6}
+.meta{display:block;font-weight:500;margin:5px 0 9px}.tags{font-size:.8rem}.tags span{padding:2px 7px;border-radius:4px;background:#e2f3eb;color:#155a46}
+code{font-size:.88rem;color:#536d72}article{padding:15px 22px 20px}.comparison{grid-template-columns:1fr 1fr;margin:12px 0}
+h3{font-size:.8rem;letter-spacing:.06em;text-transform:uppercase;margin:4px 0 5px}p{margin:5px 0 15px}
+.was,.now,.method{padding:14px;border-radius:8px}.was{background:#fbf3e6}.now{background:#e7f6ec}.method{background:#f2f5f7}
+ol{padding-left:26px;margin:8px 0 17px}li{padding:2px 4px}li.correct{font-weight:700;color:#106455}footer{margin:24px 0 38px}
+@media(max-width:730px){form,.totals{grid-template-columns:1fr 1fr}label:first-child,.totals button:first-child{grid-column:1/-1}
+.totals button:first-child{display:flex;align-items:center;gap:10px}form button{grid-column:1/-1}.comparison{grid-template-columns:1fr}
+article,summary{padding:13px}summary{padding-right:34px}.totals button{padding:9px 12px}.totals{margin:16px 0}.totals b{font-size:1.3rem}}
+</style>
+<header><div class="wrap"><div class="bar"><span class="logo">ABHYAS NEST &nbsp; / &nbsp; v0.4.0 beta 3</span><span class="pill">Teacher review pending</span></div>
+<h1>Question review</h1><p>AI checks covered 2,790 Physics and 3,360 Chemistry questions. Compare each revision with beta 2.</p>
+<small>Changes include clearer wording and revised assumptions. The answer letters in this report use the fixed export order.</small></div></header>
+<main><div class="totals" id="totals" aria-label="Review filters"></div>
+<form id="filters"><label>Search<input id="search" type="search" placeholder="Question ID, topic or phrase"></label>
+<label>Subject<select id="subject"><option value="">Both subjects</option><option>Physics</option><option>Chemistry</option></select></label>
+<label>Difficulty<select id="level"><option value="">All levels</option><option>Easy</option><option>Medium</option><option>Hard</option></select></label>
+<button type="reset">Reset</button></form>
+<nav><div id="count" role="status"></div><div><button id="prev">Previous</button> <button id="next">Next</button></div></nav>
+<section id="results" aria-label="Questions"></section>
+<footer>3,429 numerical items used separate reference calculations. The 2,636 concept checks use shared, AI-reviewed fact tables. The remaining 85 items use individual derivations. A shared factual error can survive these checks. Difficulty estimates still need classroom evaluation.</footer>
+</main>
+<script>
+const data=__REVIEW_DATA__;
+const el=id=>document.getElementById(id);
+const escapeText=s=>String(s).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;');
+const number=n=>n.toLocaleString('en-US');
+const groups=[
+  ['All questions',()=>true],['All revisions',q=>!!q.old],['Answer changes',q=>q.change==='Answer text or value'],
+  ['Other choices',q=>q.change==='Other options'],['Question or solution',q=>q.change==='Question or explanation']
+];
+const pageSize=12;
+let filter=2,page=0;
+const textIndex=data.map(q=>[q.id,q.topic,...q.paths,q.prompt,q.note,...q.options].join(' ').toLowerCase());
+function choices(q) {
+  return '<ol type="A">'+q.options.map((o,i)=>'<li class="'+(i===q.key?'correct':'')+'">'+escapeText(o)+(i===q.key?' ✓':'')+'</li>').join('')+'</ol>';
+}
+function card(q,index) {
+  const answer=q.options[q.key],old=q.old||{},earlier=old.options?.[q.key]||answer;
+  const heading=escapeText(q.subject+' · '+q.topic+' · '+q.level);
+  const comparison=q.old?'<h3>Reason for revision</h3>'+escapeText(q.note)+
+    (earlier!==answer?'<div class="comparison"><div class="was"><h3>Beta 2 answer</h3>'+escapeText(earlier)+'</div><div class="now"><h3>Beta 3 answer</h3>'+escapeText(answer)+'</div></div>':'')+
+    '<details><summary>View earlier version</summary><article>'+escapeText(old.prompt||q.prompt)+choices({...q,...old})+
+    '<small>Earlier explanation · Superseded</small><p>'+escapeText(old.solution||q.solution)+'</p></article></details>':'';
+  const paths=q.paths.map((p,i)=>p?['JEE Main','JEE Advanced','NEET UG'][i]+' · '+escapeText(p):'').filter(Boolean);
+  return '<details '+(index===0?'open':'')+'><summary><span class="tags"><code>'+escapeText(q.id)+'</code><span>'+escapeText(q.change)+'</span></span>'+
+    '<span class="meta">'+heading+'</span>'+escapeText(q.prompt)+'</summary><article>'+comparison+
+    '<h3>Current choices</h3>'+choices(q)+'<h3>Worked solution</h3><p>'+escapeText(q.solution)+'</p>'+
+    '<div class="method"><h3>'+escapeText(q.mode)+'</h3>'+escapeText(q.evidence)+'</div><p class="meta">'+paths.join('<br>')+'</p></article></details>';
+}
+function draw() {
+  const term=el('search').value.trim().toLowerCase(),subject=el('subject').value,level=el('level').value;
+  const selected=data.filter((q,i)=>(!subject||q.subject===subject)&&(!level||q.level===level)&&textIndex[i].includes(term));
+  el('totals').innerHTML=groups.map(([name,pick],i)=>'<button data-filter="'+i+'" aria-pressed="'+(i===filter)+'"><b>'+number(selected.filter(pick).length)+'</b>'+name+'</button>').join('');
+  const matches=selected.filter(groups[filter][1]),start=pageSize*page;
+  el('count').textContent=matches.length?number(start+1)+'–'+number(Math.min(start+pageSize,matches.length))+' of '+number(matches.length)+' · '+groups[filter][0]:'No matches. Reset filters or select All questions.';
+  el('prev').disabled=page===0;
+  el('next').disabled=start+pageSize>=matches.length;
+  el('results').innerHTML=matches.slice(start,start+pageSize).map(card).join('');
+}
+el('totals').onclick=e=>{const b=e.target.closest('button');if(b){filter=+b.dataset.filter;page=0;draw()}};
+el('filters').onsubmit=e=>e.preventDefault();
+el('filters').onreset=()=>{page=0;filter=0;setTimeout(draw,0)};
+el('filters').oninput=()=>{page=0;draw()};
+el('prev').onclick=()=>{page--;draw()};
+el('next').onclick=()=>{page++;draw()};
+draw();
+</script></html>

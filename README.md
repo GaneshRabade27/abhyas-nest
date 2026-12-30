@@ -4,6 +4,14 @@ Abhyas Nest is an open-source syllabus explorer and practice app for JEE Main Pa
 
 [Student guide](START-HERE.md) · [Curriculum index](docs/SYLLABUS.md) · [Local API](docs/API.md) · [Contributing](CONTRIBUTING.md) · [Pilot plan](docs/PILOT.md)
 
+## v0.4.0 beta 3 · Physics and Chemistry review
+
+The 615 sets contain 6,150 English questions. All have had an AI review. Teacher review is pending. [Read the review methods, corrections and limitations](docs/AI-REVIEW.md). Run `node tools/verify-practice.js > review.csv` to reproduce the question-by-question report.
+
+## v0.4.0 beta 2 · Chemistry practice
+
+Open `dist/index.html` and choose **Syllabus → Chemistry → Mole concept → Chemistry practice**. Choose a subtopic and a difficulty or try all ten. The 336 shared sets include 3,360 English draft questions. [Coverage, generation methods, review limits and exports](docs/CHEMISTRY.md). The earlier Physics bank remains available.
+
 ## v0.4.0 beta 1 · Physics preview
 
 Open `dist/index.html` and choose **Syllabus → Current electricity → Physics practice**. Each mapped Physics topic and subtopic offers 4 Easy, 3 Medium and 3 Hard questions. The 2,790 English drafts use shared sets across exams and await teacher review. See the [coverage, limitations and review export](docs/PHYSICS.md).

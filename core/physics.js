@@ -163,7 +163,7 @@ export function makePhysicsBank(courses) {
     target.questions=rows.map((q,i)=>({
       id:'p04-'+id+'-'+String(i+1).padStart(2,'0'),subject:'Physics',
       topic:Object.values(target.paths)[0].title,physicsTarget:id,
-      difficulty:i<4?'Easy':i<7?'Medium':'Hard',reviewStatus:'pending',
+      difficulty:i<4?'Easy':i<7?'Medium':'Hard',reviewStatus:'pending',aiReviewStatus:'ai_reviewed',
       paths:target.paths,...q
     }));
     questions.push(...target.questions);

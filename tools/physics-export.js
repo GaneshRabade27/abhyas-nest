@@ -10,7 +10,7 @@ const cell = value => {
 };
 const row=values=>values.map(cell).join(',')+'\r\n';
 let csv='\uFEFF'+row(['Question ID','Target ID','Type',...Object.values(tracks),'Difficulty','Question',
-  'A','B','C','D','Key','Answer','Solution','Review status','Reviewer','Comments']);
+  'A','B','C','D','Key','Answer','Solution','AI status','Teacher status','Reviewer','Comments']);
 for (const t of physics.index.values()) {
   const paths=Object.keys(tracks).map(exam=>{
     const path=t.paths[exam];
@@ -19,6 +19,6 @@ for (const t of physics.index.values()) {
     return t.subtopicId ? parent.name+' > '+path.title : parent.name;
   });
   for(const q of t.questions) csv+=row([q.id,t.id,t.subtopicId?'Subtopic':'Topic',...paths,q.difficulty,
-    q.prompt,...q.options,'ABCD'[q.key],q.options[q.key],q.solution,q.reviewStatus,'','']);
+    q.prompt,...q.options,'ABCD'[q.key],q.options[q.key],q.solution,q.aiReviewStatus,q.reviewStatus,'','']);
 }
 process.stdout.write(csv);

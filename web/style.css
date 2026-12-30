@@ -238,3 +238,8 @@ input::file-selector-button{background:var(--pale);padding:6px 12px;color:var(--
  .topic .stamp{display:none}
  .row{flex-wrap:wrap}
 }
+
+.bank-jump{margin-top:14px;flex-wrap:wrap}
+.bank-jump button{flex:1;white-space:nowrap}
+.problem h2,.options span,.testname,.explain{overflow-wrap:anywhere}
+.problem h2:has(br){font-size:1.06rem;line-height:1.7}
