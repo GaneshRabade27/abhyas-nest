@@ -4,9 +4,25 @@ Abhyas Nest is an open-source syllabus explorer and practice app for JEE Main Pa
 
 [Student guide](START-HERE.md) · [Curriculum index](docs/SYLLABUS.md) · [Local API](docs/API.md) · [Contributing](CONTRIBUTING.md) · [Pilot plan](docs/PILOT.md)
 
-## Abhyas Nest v0.3.0
+## Abhyas Nest v0.4.0
 
-[Download the offline ZIP](https://github.com/GaneshRabade27/abhyas-nest/releases/download/v0.3.0/AbhyasNest_v0.3.0.zip) · [Release notes](https://github.com/GaneshRabade27/abhyas-nest/releases/tag/v0.3.0)
+[Open the live app](https://ganeshrabade27.github.io/abhyas-nest/) · [Download the offline ZIP](https://github.com/GaneshRabade27/abhyas-nest/releases/download/v0.4.0/AbhyasNest_v0.4.0.zip) · [Release notes and review files](https://github.com/GaneshRabade27/abhyas-nest/releases/tag/v0.4.0)
+
+Choose your exam and open **Dashboard → Practice by topic**. Select a subject or use the search icon to find a topic or subtopic. For NEET UG, try **Double fertilisation**. For JEE Advanced, try **Tangents and normals** and check the chapter. Select **Choose level** and start **All (10)**, **Easy (4)**, **Medium (3)** or **Hard (3)**. After submission, open a result for the worked answer. **Revisit this set** returns to the same practice set.
+
+| Subject practice | Sets | Questions | Reference |
+| --- | ---: | ---: | --- |
+| Physics | 279 | 2,790 | [Coverage and methods](docs/PHYSICS.md) |
+| Chemistry | 336 | 3,360 | [Coverage and methods](docs/CHEMISTRY.md) |
+| Mathematics | 111 | 1,110 | [JEE mapping](docs/MATHEMATICS.md) |
+| Biology | 326 | 3,260 | [NEET mapping and planner extras](docs/BIOLOGY.md) |
+| **Total** | **1,052** | **10,520** | |
+
+The exam tracks share some sets. JEE Main and JEE Advanced each offer 375 sets. NEET UG offers 856, including 87 Biology planner extras that stay separate from the syllabus checklist. Mixed practice uses the separate starter bank and any imported questions.
+
+**AI reviewed · Teacher review pending.** The practice banks use original questions, including recurring formats and shared concept tables. Automated checks verify consistency and selected calculations. Shared factual errors may remain and difficulty levels are estimates. See [Physics and Chemistry review methods](docs/AI-REVIEW.md), [Mathematics review](docs/MATHEMATICS.md) and [Biology review](docs/BIOLOGY.md). The six CSV and HTML reports in the release review ZIP cover the four banks. The teacher contribution and sign-off workflow remains future work.
+
+## Study planning and syllabus coverage
 
 Export a backup from **Data & tools** before upgrading. Extract the new ZIP and open `dist/index.html`. If the browser opens a fresh profile, use **Restore backup**.
 
@@ -91,4 +107,4 @@ Use the local service on a trusted machine. Anyone with access to the profile or
 
 ## License
 
-The code, original curriculum annotations, artwork and starter questions use the [MIT license](LICENSE). DM Sans and Lucide retain their [font](vendor/DM-Sans-OFL.txt) and [icon](vendor/Lucide-LICENSE.txt) notices. External syllabus documents remain with their respective publishers. Check the license for any imported pack before distributing it.
+The code, original curriculum annotations, artwork, starter questions and subject practice banks use the [MIT license](LICENSE). DM Sans and Lucide retain their [font](vendor/DM-Sans-OFL.txt) and [icon](vendor/Lucide-LICENSE.txt) notices. External syllabus documents remain with their respective publishers. Check the license for any imported pack before distributing it.

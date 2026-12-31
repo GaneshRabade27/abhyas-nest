@@ -1,6 +1,30 @@
 # Study with Abhyas Nest
 
-Extract the release ZIP. Open `dist/index.html` in a current browser. Use the same file location and browser each time. The study map and included practice work offline. Opening an official syllabus link requires an internet connection.
+Use the [live app](https://ganeshrabade27.github.io/abhyas-nest/) or extract the release ZIP and open `dist/index.html` in a current browser. Use the same file location and browser each time. The study map and included practice work offline. Opening an official syllabus link requires an internet connection.
+
+## Find a set
+
+Choose your exam and open **Dashboard**. Select the search icon next to **Practice by topic** and type a topic or subtopic. Check the subject and chapter, then select **Choose level**. The starter and imported questions appear separately. After submitting a subject set with mistakes, select **Revisit this set** to try another level for the same topic.
+
+The live site and an offline copy can use different browser storage. Use **Data & tools → Export backup** before moving between them. Restoring a backup replaces the current profile.
+
+## Try NEET Biology
+
+Choose **NEET UG → Dashboard → Botany practice** or **Zoology practice**. Pick a chapter and a whole topic, subtopic or **Planner extra**. Try **All (10)**, **Easy (4)**, **Medium (3)** or **Hard (3)**. Open a result to see the answer and reasoning. Use **Mistake book** to retry missed questions. Planner extras have their own practice records and leave your syllabus checklist unchanged.
+
+## Try Mathematics
+
+Select JEE Main or JEE Advanced and choose **Dashboard → Maths practice**. Under the graph, select a whole topic or subtopic. Start with Easy (4), Medium (3), Hard (3) or All (10). Submit the set to see the worked steps. Use **Mistake book** to retry missed questions. JEE Main offers 740 Mathematics questions and JEE Advanced offers 1,030. The two exams share 660 of them.
+
+## Using the reviewed questions
+
+Choose **Syllabus** and open Physics, Chemistry, Mathematics or Biology. The subject practice panel shows **AI Reviewed · Teacher Review Pending** once, before you start a set. The separate 64-question starter pack is outside this review.
+
+Before changing files, use **Export backup** in your old app. Use **Restore backup** in this copy if your history does not appear. In an older result, **Earlier draft** marks the original question and score. Read the updated answer below it. A new attempt uses the revised question.
+
+## Try Chemistry
+
+Choose your exam under Syllabus. Open **Chemistry → Mole concept**, then scroll to **Chemistry practice** under the graph. Pick a topic or subtopic. Select Easy (4), Medium (3), Hard (3) or All (10). Submit your answers and expand a result to read the explanation. These questions and difficulty labels await teacher review.
 
 ## Check a subtopic
 
@@ -14,7 +38,7 @@ Select **Syllabus → Check syllabus coverage**. Choose the exam first. Search f
 2. Search for **Current electricity**. The diagram shows the topics to learn first and where the current topic leads. Select a neighbouring topic to explore it.
 3. Choose **View study path** to see all the earlier topics in order. **Open next topic** takes you to the first unfinished step.
 4. Check a goal when you can explain or solve it without notes. Completing the checklist marks that topic done for the selected exam. You can undo a check at any time. **Ready** shows unfinished topics whose direct prerequisites are checked.
-5. Select **Practice** when offered. **Related practice** opens a broader question set. Some topics have a checklist only. The **Dashboard** also offers mixed practice.
+5. Select **Practice** when offered. **Related practice** opens a broader question set. Scroll down to the subject practice panel for the 10-question sets. The **Dashboard** also offers mixed practice.
 
 Try **GOC** to find organic chemistry, or switch to **NEET UG** and search for **Hardy**. Search spans all subjects in your chosen exam.
 

@@ -56,7 +56,7 @@ function toast(t) {
 }
 const hist = () => state.history.filter(h => h.exam === exam);
 const pool = () => bank.filter(q => subjects[exam].includes(q.subject));
-const findQ = id => bank.find(q => q.id === id);
+const findQ = id => drafts.byId.get(id) || bank.find(q => q.id === id);
 const queue = () => reviewQueue(state.history, exam, Date.now());
 const due = () => queue().filter(r => r.inDays <= 0);
 function topics() {
@@ -87,7 +87,7 @@ async function api(path, obj, method = 'POST') {
 async function commit(next) {
   validateProgress(next, courses);
   validatePlanner(next, courses);
-  const updated = validateState(next, base);
+  const updated = validateState(next, base, drafts);
   check(new Blob([JSON.stringify(next)]).size <= 3800000, 'Profile is full. Export a backup and remove older sessions.');
   if (hasApi) revision = (await api('state', {
     revision,
@@ -178,7 +178,8 @@ function home() {
  </div></section>
  <div class="layout">
  <section class="card topics"><div class="row"><h2>Practice by topic</h2>${ib('search', 'Search', 'Search topics')}</div>
- <input class="search" id="search" type="search" aria-label="Search topics" placeholder="Find a topic…" ${query ? '' : 'hidden'} value="${esc(query)}">
+ <div class="buttons bank-jump">${btn('map-subject','Chemistry practice','FlaskConical','outline','Chemistry')}${btn('map-subject','Physics practice','Atom','outline','Physics')}${exam!=='neet'?btn('map-subject','Maths practice','SquareFunction','outline','Mathematics'):btn('map-node','Botany practice','Dna','outline','flower')+btn('map-node','Zoology practice','Dna','outline','human')}</div>
+ <input class="search" id="search" type="search" aria-label="Search topics" placeholder="Find a topic or subtopic…" ${query ? '' : 'hidden'} value="${esc(query)}">
  <div class="tabs">${['All', ...subjects[exam]].map(s => btn('filter', s, '', filter === s ? 'on' : '', s)).join('')}</div><div id="topics"></div></section>
  <aside><section class="card weekly"><div class="row"><h2>Last 7 days</h2>${icon('CalendarDays', 20)}</div><div class="stats"><div><strong>${a.n}</strong><p>Questions</p></div><div><strong>${percent(a.accuracy)}</strong><p>Accuracy</p></div><div><strong>${new Set(past.filter(s => dayOf(s.at) > d - 7).map(h => dayOf(h.at))).size}<small> / 7</small></strong><p>Active days</p></div></div><div class="days">${days}</div></section>
  <section class="card revision"><div class="row"><h2>Revision queue</h2><span class="count">${q.length} due</span></div>
@@ -198,9 +199,18 @@ function showTopics() {
     gaps: 0
   }]));
   for (const q of pool()) buckets.get(key(q)).n++;
-  for (const r of seen) if (r.id && r.status !== 'skipped') buckets.get(key(r)).tried.add(r.id);
-  for (const r of errors) if (buckets.has(key(r))) buckets.get(key(r)).gaps++;
-  $('#topics').innerHTML = list.map((t, i) => {
+  for (const r of seen) if (r.id && !drafts.byId.has(r.id) && r.status !== 'skipped') buckets.get(key(r))?.tried.add(r.id);
+  for (const r of errors) if (!drafts.byId.has(r.id)&&buckets.has(key(r))) buckets.get(key(r)).gaps++;
+  const matches=findPracticeSets(examDirectory(),query,filter);
+  const attempted=new Set(seen.filter(r=>r.status!=='skipped').map(r=>r.id));
+  const sets=matches.map(({subject,chapter,scope,target,title})=>{
+    const done=target.questions.filter(q=>attempted.has(q.id)).length;
+    const path=[target.branch||subject,scope,chapter===title?'':chapter].filter(Boolean).join(' · ');
+    return `<div class="topic">${stamp(subject)}<div class="grow"><h3>${esc(title)}</h3>
+      <p>${esc(path)} · ${done}/10 tried</p></div>
+      ${btn('map-set','Choose level','','soft',target.questions[0].id)}</div>`;
+  }).join('');
+  const quick=list.map((t, i) => {
     if (filter !== 'All' && filter !== t.subject || !t.topic.toLowerCase().includes(query.trim().toLowerCase())) return '';
     const {
         n,
@@ -209,11 +219,14 @@ function showTopics() {
       } = buckets.get(key(t)),
       done = tried.size;
     return `<div class="topic">${stamp(t.subject)}<div class="grow"><h3>${esc(t.topic)}</h3><p>${t.subject} · ${plural(n, 'question')}${gaps ? ' · ' + gaps + ' due' : ''}</p></div><div class="meter"><small>${done}/${n} tried</small><div><i style="width:${100 * done / n}%"></i></div></div>${btn('topic', 'Practice', '', 'soft', i)}</div>`;
-  }).join('') || empty('No matching topics', 'Try another search or subject.', 'Search');
+  }).join('');
+  const headings=sets?'<h3 class="gap">Subject practice · '+plural(matches.length,'set')+'</h3>':'';
+  $('#topics').innerHTML = (headings+sets+(quick?'<h3 class="gap">Starter and imported questions</h3>'+quick:'')) ||
+    empty('No matching topics','Try another search or subject.','Search');
 }
 function custom() {
   const opts = [['Mixed subjects', ''], ...subjects[exam].map(s => [s, s])];
-  modal('Customize practice', `<label>Subject<select id="subject">${opts.map(([t, v]) => `<option value="${v}">${t}</option>`).join('')}</select></label>
+  modal('Customize practice', `<p>Mixed practice uses starter and imported questions. Choose a subject on the dashboard to practise a specific set.</p><label>Subject<select id="subject">${opts.map(([t, v]) => `<option value="${v}">${t}</option>`).join('')}</select></label>
  <label>Questions<input id="amount" type="number" min="1" value="10"></label><p id="available"></p><p>Due questions come first, followed by weak topics and less practised questions. Each correct answer earns 4 marks. A wrong answer costs 1 mark. Skips score 0.</p>
  ${btn('make', 'Start practice', 'Play', 'primary wide')}`);
   function update() {
@@ -272,10 +285,10 @@ function renderQuestion() {
     n = qs.length,
     ans = answers[i].answer,
     done = answers.filter(a => a.answer !== null).length;
-  $('#header').innerHTML = `<div class="wrap bar"><strong class="testname">${esc(name)}</strong><div class="actions"><span class="clock">${icon('Timer')}<span id="clock"></span></span>${btn('quit', 'Exit', 'X', 'outline compact')}</div></div>`;
+  $('#header').innerHTML = `<div class="wrap bar"><strong class="testname">${esc(q.biologyTarget && name.startsWith(q.branch+' practice')?q.branch+' practice':name)}</strong><div class="actions"><span class="clock">${icon('Timer')}<span id="clock"></span></span>${btn('quit', 'Exit', 'X', 'outline compact')}</div></div>`;
   $('#foot').innerHTML = '';
-  main.innerHTML = `<div class="testgrid"><section class="card problem"><div class="row"><span class="kicker">${q.subject} · ${esc(q.topic)}</span><strong>${i + 1} / ${n}</strong></div>
- <div class="progress"><i style="width:${100 * (i + 1) / n}%"></i></div><h2>${esc(q.prompt)}</h2>
+  main.innerHTML = `<div class="testgrid"><section class="card problem"><div class="row"><span class="kicker">${q.subject} · ${esc(biology.index.get(q.biologyTarget)?.chapter || drafts.byId.get(q.id)?.paths[exam]?.title || q.topic)}${drafts.byId.has(q.id)?' · '+q.difficulty:''}</span><strong>${i + 1} / ${n}</strong></div>
+ <div class="progress"><i style="width:${100 * (i + 1) / n}%"></i></div><h2>${['Chemistry','Biology'].includes(q.subject) ? esc(q.prompt).replace(/ +(?=\(\d\) )/g,'<br>') : esc(q.prompt)}</h2>
  <div class="options">${session.orders[i].map((j, position) => `<button data-act="answer" data-v="${j}" aria-pressed="${ans === j}" class="${ans === j ? 'picked' : ''}"><i>${'ABCD'[position]}</i><span>${esc(q.options[j])}</span></button>`).join('')}</div>
  <div class="row tools">${btn('clear', 'Clear answer', '', 'link', '', ans === null ? 'disabled' : '')}<span>+4 correct · −1 wrong · 0 skipped</span></div>
  <div class="row navrow">${btn('move', 'Previous', '', 'outline', i - 1, i ? '' : 'disabled')}${i === n - 1 ? btn('finish', 'Finish session', 'Check', 'primary') : btn('move', ans === null ? 'Skip question' : 'Next question', '', 'primary', i + 1)}</div></section>
@@ -287,6 +300,7 @@ async function saveSession(name, kind, items) {
     exam,
     name,
     kind,
+    practiceEdition: 5,
     items,
     at: Date.now(),
     uid: Date.now().toString(36) + '-' + Math.random().toString(36).slice(2)
@@ -311,11 +325,13 @@ function historyPage() {
  ${rows.length ? '' : btn('start', 'Start practice', 'Play', 'primary center')}</section>`;
 }
 function solution(r, i, s) {
-  const q = findQ(r.id);
+  const latest = findQ(r.id);
+  const q = asAttempted(latest,s);
+  const archived = q !== latest;
   const label = q ? esc(q.prompt) : esc(r.label);
   return `<details class="review"><summary><span class="badge ${r.status}">${r.status}</span><span>${label}</span></summary>
  <p>${r.subject} · ${esc(r.topic)}${r.seconds ? ' · ' + time(r.seconds) : ''}</p>
- ${q ? `<p>Your answer <b>${r.answer === null ? 'Skipped' : esc(q.options[r.answer])}</b></p><p>Correct answer <b class="green">${esc(q.options[q.key])}</b></p><div class="explain">${esc(q.solution)}</div>` : '<p>Refer to your original question paper and answer key.</p>'}
+ ${q ? `<p>Your answer <b>${r.answer === null ? 'Skipped' : esc(q.options[r.answer])}</b></p><p>${archived?'Earlier key':'Correct answer'} <b class="green">${esc(q.options[q.key])}</b></p><div class="explain">${archived ? `<b>Earlier draft · Original score preserved</b><p>This version has been revised. Use the updated question for study.</p><b>Updated question</b><p>${esc(latest.prompt)}</p><b>Updated answer</b><p>${esc(latest.options[latest.key])}</p>` : ''}${drafts.byId.has(q.id)?'<b>'+q.difficulty+'</b><br>':''}${esc(latest.solution)}</div>` : '<p>Refer to your original question paper and answer key.</p>'}
  ${r.status !== 'correct' ? `<label>Why did you miss this?<select data-reason="${i}" data-uid="${s.uid}">${[...new Set(['', ...reasons, r.reason || ''])].map(t => `<option value="${esc(t)}" ${t === (r.reason || '') ? 'selected' : ''}>${esc(t || 'Choose a reason')}</option>`).join('')}</select></label>` : ''}</details>`;
 }
 function results() {
@@ -324,12 +340,13 @@ function results() {
   const a = summarize(s.items),
     rows = byTopic(s.items),
     top = rows.find(t => t.gap > 0),
+    missed = top && s.items.find(r=>r.status!=='correct'&&match(r,top)&&examDirectory().byQuestion.has(r.id)),
     ix = top ? topics().findIndex(t => match(t, top)) : -1;
   return `<section class="card"><div class="row"><h2>${esc(s.name)}</h2><span class="muted">${fmt(s.at)}</span></div>
  <div class="stats big">${[[a.score + '/' + a.max, 'Score'], [percent(a.accuracy), 'Accuracy'], [a.correct, 'Correct'], [a.wrong, 'Wrong'], [a.skipped, 'Skipped']].map(([v, k]) => `<div><strong>${v}</strong><p>${k}</p></div>`).join('')}</div><p>Accuracy excludes skips. This practice score uses +4, −1 and 0.</p></section>
  <div class="layout result"><section class="card"><h2>Question review</h2><p>Open a question for its ${s.kind === 'mock' ? 'details' : 'worked solution'}.</p>${s.items.map((r, i) => solution(r, i, s)).join('')}</section>
  <aside><section class="card"><h2>${top ? 'Revise first' : 'Session complete'}</h2>${top ? `<div class="priority">${stamp(top.subject)}<div><h3>${esc(top.topic)}</h3><p>${top.wrong} wrong · ${top.skipped} skipped</p></div></div>
- ${ix >= 0 ? btn('topic', 'Practise this topic', 'Repeat2', 'primary wide', ix) : btn('nav', 'Open mistake book', 'BookMarked', 'outline wide', 'Mistake book')}` : '<p>Every answer was correct. Try a different mix next.</p>'}
+ ${missed ? btn('map-set','Revisit this set','Repeat2','primary wide',missed.id) : ix >= 0 ? btn('topic', 'Practise this topic', 'Repeat2', 'primary wide', ix) : btn('nav', 'Open mistake book', 'BookMarked', 'outline wide', 'Mistake book')}` : '<p>Every answer was correct. Try a different mix next.</p>'}
  ${top ? mapLink(top) : ''}
  ${btn('nav', 'See my study plan', 'CalendarDays', 'soft wide', 'Planner')}
  <h3 class="gap">Marks short of full score</h3>${rows.map(t => `<div class="row loss"><span>${esc(t.topic)}</span><b>${t.gap}</b></div>`).join('')}<p>5 per wrong answer and 4 per skip. This is the gap to a perfect score, not a prediction.</p>
@@ -410,7 +427,7 @@ function pickJSON(type) {
         navigate('Dashboard');
         toast('Added ' + plural(value.questions.length, 'question') + '.');
       } else {
-        validateState(value, base);
+        validateState(value, base, drafts);
         upgradeNeet(value, courses.neet);
         validateProgress(value, courses);
         validatePlanner(value, courses);
@@ -510,7 +527,7 @@ async function act(a, v) {
         const items = hasApi ? (await api('grade', {
           exam,
           answers
-        })).items : grade(bank, exam, answers);
+        })).items : grade(bank, exam, answers, drafts);
         await saveSession(session.name, 'practice', items);
         break;
       }
@@ -615,6 +632,16 @@ document.addEventListener('input', e => {
 });
 document.addEventListener('change', async e => {
   const el = e.target;
+  if(el.id==='biology-target'){
+    $('#biology-choice').textContent=biologyChoice(el.value);
+    return;
+  }
+  if(el.id==='biology-chapter'){
+    await mapAction('map-node',el.value);
+    document.getElementById('biology-chapter')?.focus();
+    document.getElementById('biology-title')?.scrollIntoView({block:'center'});
+    return;
+  }
   if (el.dataset.reason === undefined) return;
   const r = state.history.find(s => s.uid === el.dataset.uid).items[+el.dataset.reason];
   try {
@@ -650,7 +677,7 @@ async function init() {
       upgradeNeet(saved.state, courses.neet);
       validateProgress(saved.state, courses);
       validatePlanner(saved.state, courses);
-      bank = validateState(saved.state, base);
+      bank = validateState(saved.state, base, drafts);
       state = saved.state;
       revision = saved.revision;
     }

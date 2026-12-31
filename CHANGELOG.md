@@ -1,5 +1,42 @@
 # Changelog
 
+## 0.4.0 · 31 December 2026
+
+- Release 1,052 subject sets with 10,520 questions across Physics, Chemistry, Mathematics and Biology. Keep the starter bank and imported practice separate.
+- Search the exam-specific sets from the Dashboard. Reopen the original set from a missed question even when titles coincide across chapters.
+- Keep recorded grades and IDs from earlier practice editions. Support the same four subjects in offline practice, the local API and mistake review.
+- Include the standalone app, offline project, syllabus exports and AI review reports in the release. Independent teacher review and difficulty calibration remain pending.
+
+## 0.4.0-beta.5 · Development snapshot
+
+- Add 1,720 Botany and 1,540 Zoology questions for NEET UG. Each of 326 sets contains 4 Easy, 3 Medium and 3 Hard questions.
+- Keep 87 planner extras separate from 32 existing Biology topics and 207 subtopics. Map both lecture plans without changing the syllabus checklist.
+- Add branch shortcuts, chapter selection, grading, mistakes, saved attempts, API access and reproducible Biology review reports. Teacher review is pending.
+
+## 0.4.0-beta.4 · Development snapshot
+
+- Add 1,110 Mathematics questions for all 22 topics and 89 directly mapped subtopics across the two JEE maps. Keep NEET UG unchanged.
+- Add Mathematics to subject practice, grading, saved history, mistakes and the local HTTP API. Distinguish similarly named conic sections.
+- Add per-question AI review, reproducible checks, CSV and searchable HTML reports. Human teacher review is pending.
+
+## 0.4.0-beta.3 · Development snapshot
+
+- Run an AI review of all 6,150 Physics and Chemistry drafts. Revise 250 Physics and 333 Chemistry questions. In 49 of these, the keyed answer text or value changes.
+- Preserve earlier attempts and scores. Older results show the original question and the updated explanation.
+- Add an answer checker, a reproducible CSV with before-and-after fields and separate AI and teacher review labels. See the [review notes](docs/AI-REVIEW.md).
+
+## 0.4.0-beta.2 · Development snapshot
+
+- Add 42 whole-topic and 294 subtopic Chemistry sets. Each contains four Easy, three Medium and three Hard draft questions.
+- Share grading, progress, history and backup support with Physics while keeping exam-specific paths and question IDs.
+- Add Chemistry CSV and JSON export, local API, Dashboard shortcuts and coverage tests.
+
+## 0.4.0-beta.1 · Development snapshot
+
+- Add 279 Physics practice sets across the three exam maps. Each has four Easy, three Medium and three Hard questions pending teacher review.
+- Grade draft attempts in the browser and local API, include them in history and mistake review, and show attempts by syllabus target.
+- Export a review sheet with exam paths, keys and explanations using `node tools/physics-export.js`.
+
 ## 0.3.0 · 30 December 2026
 
 - Review mistakes across sessions and plan seven days of study around a time budget and selected study days.
