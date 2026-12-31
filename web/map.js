@@ -6,6 +6,11 @@ const maths = makeMathsBank(courses);
 const biology = makeBiologyBank(courses);
 const drafts = combineDrafts(physics,chemistry,maths,biology);
 const practiceBanks={Physics:physics,Chemistry:chemistry,Mathematics:maths,Biology:biology};
+const directories=new Map();
+function examDirectory(){
+  if(!directories.has(exam))directories.set(exam,practiceDirectory(courses[exam],practiceBanks));
+  return directories.get(exam);
+}
 const practiceId=(n,sub)=>n.subject==='Physics'?physicsTargetId(n.id,sub):sub||n.id;
 let mapFocus = 'current',
   mapSearch = '',
@@ -220,6 +225,18 @@ function sourceDialog() {
 }
 async function mapAction(action, v) {
   const c = courseNow();
+  if(action==='map-set'){
+    const entry=examDirectory().byQuestion.get(v);
+    check(entry,'Choose a practice set for this exam.');
+    await mapAction('map-node',entry.nodeId);
+    const picker=$('#'+entry.subject.toLowerCase()+'-target');
+    picker.value=entry.target.id;
+    check(picker.value===entry.target.id,'This set is unavailable.');
+    if(entry.subject==='Biology')$('#biology-choice').textContent=biologyChoice(picker.value);
+    picker.focus({preventScroll:true});
+    picker.closest('section').scrollIntoView({block:'center'});
+    return;
+  }
   if (action === 'map-physics' || action === 'map-chemistry' || action === 'map-mathematics' || action === 'map-biology') {
     const {subject}=focusNode();
     const target=practiceBanks[subject]?.index.get($('#'+subject.toLowerCase()+'-target').value);

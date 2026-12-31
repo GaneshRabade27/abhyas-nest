@@ -4,31 +4,25 @@ Abhyas Nest is an open-source syllabus explorer and practice app for JEE Main Pa
 
 [Student guide](START-HERE.md) · [Curriculum index](docs/SYLLABUS.md) · [Local API](docs/API.md) · [Contributing](CONTRIBUTING.md) · [Pilot plan](docs/PILOT.md)
 
-## v0.4.0 beta 5 · NEET Biology practice
+## Abhyas Nest v0.4.0
 
-Open `dist/index.html`, select NEET UG and use **Dashboard → Botany practice** or **Zoology practice**. The 3,260 English Biology questions cover 32 topics, 207 mapped subtopics and 87 separately labelled planner extras. Each set includes 4 Easy, 3 Medium and 3 Hard questions. The four subject banks now contain 10,520 distinct items plus the separate 64-question starter pack.
+[Open the live app](https://ganeshrabade27.github.io/abhyas-nest/) · [Download the offline ZIP](https://github.com/GaneshRabade27/abhyas-nest/releases/download/v0.4.0/AbhyasNest_v0.4.0.zip) · [Release notes and review files](https://github.com/GaneshRabade27/abhyas-nest/releases/tag/v0.4.0)
 
-All Biology questions passed the AI-assisted consistency checks. The first nine items in each set use shared associations and the tenth is an individual scenario. Teacher review is pending. See [Biology coverage, lecture mapping, review limits and reports](docs/BIOLOGY.md).
+Choose your exam and open **Dashboard → Practice by topic**. Select a subject or use the search icon to find a topic or subtopic. For NEET UG, try **Double fertilisation**. For JEE Advanced, try **Tangents and normals** and check the chapter. Select **Choose level** and start **All (10)**, **Easy (4)**, **Medium (3)** or **Hard (3)**. After submission, open a result for the worked answer. **Revisit this set** returns to the same practice set.
 
-## v0.4.0 beta 4 · Mathematics practice
+| Subject practice | Sets | Questions | Reference |
+| --- | ---: | ---: | --- |
+| Physics | 279 | 2,790 | [Coverage and methods](docs/PHYSICS.md) |
+| Chemistry | 336 | 3,360 | [Coverage and methods](docs/CHEMISTRY.md) |
+| Mathematics | 111 | 1,110 | [JEE mapping](docs/MATHEMATICS.md) |
+| Biology | 326 | 3,260 | [NEET mapping and planner extras](docs/BIOLOGY.md) |
+| **Total** | **1,052** | **10,520** | |
 
-Open `dist/index.html` in a browser and choose JEE Main or JEE Advanced. Select **Dashboard → Maths practice**. The 111 Mathematics sets add 1,110 English questions to Physics and Chemistry for a total of 7,260 subject practice items. Each set contains 4 Easy, 3 Medium and 3 Hard questions. All have had an AI review. Teacher review is pending. See [Mathematics coverage, verification and report commands](docs/MATHEMATICS.md).
+The exam tracks share some sets. JEE Main and JEE Advanced each offer 375 sets. NEET UG offers 856, including 87 Biology planner extras that stay separate from the syllabus checklist. Mixed practice uses the separate starter bank and any imported questions.
 
-## v0.4.0 beta 3 · Physics and Chemistry review
+**AI reviewed · Teacher review pending.** The practice banks use original questions, including recurring formats and shared concept tables. Automated checks verify consistency and selected calculations. Shared factual errors may remain and difficulty levels are estimates. See [Physics and Chemistry review methods](docs/AI-REVIEW.md), [Mathematics review](docs/MATHEMATICS.md) and [Biology review](docs/BIOLOGY.md). The six CSV and HTML reports in the release review ZIP cover the four banks. The teacher contribution and sign-off workflow remains future work.
 
-The 615 sets contain 6,150 English questions. All have had an AI review. Teacher review is pending. [Read the review methods, corrections and limitations](docs/AI-REVIEW.md). Run `node tools/verify-practice.js > review.csv` to reproduce the question-by-question report.
-
-## v0.4.0 beta 2 · Chemistry practice
-
-Open `dist/index.html` and choose **Syllabus → Chemistry → Mole concept → Chemistry practice**. Choose a subtopic and a difficulty or try all ten. The 336 shared sets include 3,360 English draft questions. [Coverage, generation methods, review limits and exports](docs/CHEMISTRY.md). The earlier Physics bank remains available.
-
-## v0.4.0 beta 1 · Physics preview
-
-Open `dist/index.html` and choose **Syllabus → Current electricity → Physics practice**. Each mapped Physics topic and subtopic offers 4 Easy, 3 Medium and 3 Hard questions. The 2,790 English drafts use shared sets across exams and await teacher review. See the [coverage, limitations and review export](docs/PHYSICS.md).
-
-## Stable release · Abhyas Nest v0.3.0
-
-[Download the offline ZIP](https://github.com/GaneshRabade27/abhyas-nest/releases/download/v0.3.0/AbhyasNest_v0.3.0.zip) · [Release notes](https://github.com/GaneshRabade27/abhyas-nest/releases/tag/v0.3.0)
+## Study planning and syllabus coverage
 
 Export a backup from **Data & tools** before upgrading. Extract the new ZIP and open `dist/index.html`. If the browser opens a fresh profile, use **Restore backup**.
 
@@ -113,4 +107,4 @@ Use the local service on a trusted machine. Anyone with access to the profile or
 
 ## License
 
-The code, original curriculum annotations, artwork and starter questions use the [MIT license](LICENSE). DM Sans and Lucide retain their [font](vendor/DM-Sans-OFL.txt) and [icon](vendor/Lucide-LICENSE.txt) notices. External syllabus documents remain with their respective publishers. Check the license for any imported pack before distributing it.
+The code, original curriculum annotations, artwork, starter questions and subject practice banks use the [MIT license](LICENSE). DM Sans and Lucide retain their [font](vendor/DM-Sans-OFL.txt) and [icon](vendor/Lucide-LICENSE.txt) notices. External syllabus documents remain with their respective publishers. Check the license for any imported pack before distributing it.

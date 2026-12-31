@@ -1,3 +1,4 @@
+import pkg from '../package.json' with {type:'json'};
 import {readFileSync} from 'node:fs';
 import {audit} from './verify-practice.js';
 
@@ -18,4 +19,4 @@ const entries=biologyOnly?reviewBiology().map(({q,t,method,evidence})=>({
   prompt:q.prompt,options:q.options,key:q.key,solution:q.solution
 }));
 const shell=readFileSync(new URL('../web/review.html',import.meta.url),'utf8');
-process.stdout.write(shell.replace('__REVIEW_DATA__',()=>JSON.stringify(entries).replaceAll('<','\\u003c')));
+process.stdout.write(shell.replace('__VERSION__',pkg.version).replace('__REVIEW_DATA__',()=>JSON.stringify(entries).replaceAll('<','\\u003c')));

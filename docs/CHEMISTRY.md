@@ -1,4 +1,4 @@
-# Chemistry practice • v0.4.0 beta 3
+# Chemistry practice • v0.4.0
 
 The [AI review](AI-REVIEW.md) includes all 3,360 Chemistry drafts. Teacher review is pending.
 

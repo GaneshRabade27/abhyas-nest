@@ -179,7 +179,7 @@ function home() {
  <div class="layout">
  <section class="card topics"><div class="row"><h2>Practice by topic</h2>${ib('search', 'Search', 'Search topics')}</div>
  <div class="buttons bank-jump">${btn('map-subject','Chemistry practice','FlaskConical','outline','Chemistry')}${btn('map-subject','Physics practice','Atom','outline','Physics')}${exam!=='neet'?btn('map-subject','Maths practice','SquareFunction','outline','Mathematics'):btn('map-node','Botany practice','Dna','outline','flower')+btn('map-node','Zoology practice','Dna','outline','human')}</div>
- <input class="search" id="search" type="search" aria-label="Search topics" placeholder="Find a topic…" ${query ? '' : 'hidden'} value="${esc(query)}">
+ <input class="search" id="search" type="search" aria-label="Search topics" placeholder="Find a topic or subtopic…" ${query ? '' : 'hidden'} value="${esc(query)}">
  <div class="tabs">${['All', ...subjects[exam]].map(s => btn('filter', s, '', filter === s ? 'on' : '', s)).join('')}</div><div id="topics"></div></section>
  <aside><section class="card weekly"><div class="row"><h2>Last 7 days</h2>${icon('CalendarDays', 20)}</div><div class="stats"><div><strong>${a.n}</strong><p>Questions</p></div><div><strong>${percent(a.accuracy)}</strong><p>Accuracy</p></div><div><strong>${new Set(past.filter(s => dayOf(s.at) > d - 7).map(h => dayOf(h.at))).size}<small> / 7</small></strong><p>Active days</p></div></div><div class="days">${days}</div></section>
  <section class="card revision"><div class="row"><h2>Revision queue</h2><span class="count">${q.length} due</span></div>
@@ -200,8 +200,17 @@ function showTopics() {
   }]));
   for (const q of pool()) buckets.get(key(q)).n++;
   for (const r of seen) if (r.id && !drafts.byId.has(r.id) && r.status !== 'skipped') buckets.get(key(r))?.tried.add(r.id);
-  for (const r of errors) if (buckets.has(key(r))) buckets.get(key(r)).gaps++;
-  $('#topics').innerHTML = list.map((t, i) => {
+  for (const r of errors) if (!drafts.byId.has(r.id)&&buckets.has(key(r))) buckets.get(key(r)).gaps++;
+  const matches=findPracticeSets(examDirectory(),query,filter);
+  const attempted=new Set(seen.filter(r=>r.status!=='skipped').map(r=>r.id));
+  const sets=matches.map(({subject,chapter,scope,target,title})=>{
+    const done=target.questions.filter(q=>attempted.has(q.id)).length;
+    const path=[target.branch||subject,scope,chapter===title?'':chapter].filter(Boolean).join(' · ');
+    return `<div class="topic">${stamp(subject)}<div class="grow"><h3>${esc(title)}</h3>
+      <p>${esc(path)} · ${done}/10 tried</p></div>
+      ${btn('map-set','Choose level','','soft',target.questions[0].id)}</div>`;
+  }).join('');
+  const quick=list.map((t, i) => {
     if (filter !== 'All' && filter !== t.subject || !t.topic.toLowerCase().includes(query.trim().toLowerCase())) return '';
     const {
         n,
@@ -210,11 +219,14 @@ function showTopics() {
       } = buckets.get(key(t)),
       done = tried.size;
     return `<div class="topic">${stamp(t.subject)}<div class="grow"><h3>${esc(t.topic)}</h3><p>${t.subject} · ${plural(n, 'question')}${gaps ? ' · ' + gaps + ' due' : ''}</p></div><div class="meter"><small>${done}/${n} tried</small><div><i style="width:${100 * done / n}%"></i></div></div>${btn('topic', 'Practice', '', 'soft', i)}</div>`;
-  }).join('') || empty('No matching topics', 'Try another search or subject.', 'Search');
+  }).join('');
+  const headings=sets?'<h3 class="gap">Subject practice · '+plural(matches.length,'set')+'</h3>':'';
+  $('#topics').innerHTML = (headings+sets+(quick?'<h3 class="gap">Starter and imported questions</h3>'+quick:'')) ||
+    empty('No matching topics','Try another search or subject.','Search');
 }
 function custom() {
   const opts = [['Mixed subjects', ''], ...subjects[exam].map(s => [s, s])];
-  modal('Customize practice', `<label>Subject<select id="subject">${opts.map(([t, v]) => `<option value="${v}">${t}</option>`).join('')}</select></label>
+  modal('Customize practice', `<p>Mixed practice uses starter and imported questions. Choose a subject on the dashboard to practise a specific set.</p><label>Subject<select id="subject">${opts.map(([t, v]) => `<option value="${v}">${t}</option>`).join('')}</select></label>
  <label>Questions<input id="amount" type="number" min="1" value="10"></label><p id="available"></p><p>Due questions come first, followed by weak topics and less practised questions. Each correct answer earns 4 marks. A wrong answer costs 1 mark. Skips score 0.</p>
  ${btn('make', 'Start practice', 'Play', 'primary wide')}`);
   function update() {
@@ -328,12 +340,13 @@ function results() {
   const a = summarize(s.items),
     rows = byTopic(s.items),
     top = rows.find(t => t.gap > 0),
+    missed = top && s.items.find(r=>r.status!=='correct'&&match(r,top)&&examDirectory().byQuestion.has(r.id)),
     ix = top ? topics().findIndex(t => match(t, top)) : -1;
   return `<section class="card"><div class="row"><h2>${esc(s.name)}</h2><span class="muted">${fmt(s.at)}</span></div>
  <div class="stats big">${[[a.score + '/' + a.max, 'Score'], [percent(a.accuracy), 'Accuracy'], [a.correct, 'Correct'], [a.wrong, 'Wrong'], [a.skipped, 'Skipped']].map(([v, k]) => `<div><strong>${v}</strong><p>${k}</p></div>`).join('')}</div><p>Accuracy excludes skips. This practice score uses +4, −1 and 0.</p></section>
  <div class="layout result"><section class="card"><h2>Question review</h2><p>Open a question for its ${s.kind === 'mock' ? 'details' : 'worked solution'}.</p>${s.items.map((r, i) => solution(r, i, s)).join('')}</section>
  <aside><section class="card"><h2>${top ? 'Revise first' : 'Session complete'}</h2>${top ? `<div class="priority">${stamp(top.subject)}<div><h3>${esc(top.topic)}</h3><p>${top.wrong} wrong · ${top.skipped} skipped</p></div></div>
- ${ix >= 0 ? btn('topic', 'Practise this topic', 'Repeat2', 'primary wide', ix) : btn('nav', 'Open mistake book', 'BookMarked', 'outline wide', 'Mistake book')}` : '<p>Every answer was correct. Try a different mix next.</p>'}
+ ${missed ? btn('map-set','Revisit this set','Repeat2','primary wide',missed.id) : ix >= 0 ? btn('topic', 'Practise this topic', 'Repeat2', 'primary wide', ix) : btn('nav', 'Open mistake book', 'BookMarked', 'outline wide', 'Mistake book')}` : '<p>Every answer was correct. Try a different mix next.</p>'}
  ${top ? mapLink(top) : ''}
  ${btn('nav', 'See my study plan', 'CalendarDays', 'soft wide', 'Planner')}
  <h3 class="gap">Marks short of full score</h3>${rows.map(t => `<div class="row loss"><span>${esc(t.topic)}</span><b>${t.gap}</b></div>`).join('')}<p>5 per wrong answer and 4 per skip. This is the gap to a perfect score, not a prediction.</p>

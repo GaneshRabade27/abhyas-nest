@@ -1,4 +1,4 @@
-# Mathematics practice · v0.4.0 beta 4
+# Mathematics practice · v0.4.0
 
 Select JEE Main or JEE Advanced, then **Dashboard → Maths practice**. The preview opens at Differentiation. Choose a topic on the map and use **Mathematics practice** under the graph to switch between the whole topic and its subtopics. The practice shortcuts on the graph itself may open the separate starter bank.
 
