@@ -4,6 +4,8 @@ Abhyas Nest is an open-source syllabus explorer and practice app for JEE Main Pa
 
 [Student guide](START-HERE.md) · [Curriculum index](docs/SYLLABUS.md) · [Local API](docs/API.md) · [Contributing](CONTRIBUTING.md) · [Pilot plan](docs/PILOT.md)
 
+[Project context](PROJECT_CONTEXT.md) · [SDK and integration roadmap](ROADMAP.md)
+
 ## Abhyas Nest v0.4.0
 
 [Open the live app](https://ganeshrabade27.github.io/abhyas-nest/) · [Download the offline ZIP](https://github.com/GaneshRabade27/abhyas-nest/releases/download/v0.4.0/AbhyasNest_v0.4.0.zip) · [Release notes and review files](https://github.com/GaneshRabade27/abhyas-nest/releases/tag/v0.4.0)
