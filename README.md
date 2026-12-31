@@ -4,9 +4,9 @@ Abhyas Nest is an open-source syllabus explorer and practice app for JEE Main Pa
 
 [Student guide](START-HERE.md) · [Curriculum index](docs/SYLLABUS.md) · [Local API](docs/API.md) · [Contributing](CONTRIBUTING.md) · [Pilot plan](docs/PILOT.md)
 
-[Project context](PROJECT_CONTEXT.md) · [SDK and integration roadmap](ROADMAP.md)
+[Project context](PROJECT_CONTEXT.md) · [Practice SDK](docs/SDK.md) · [Integration roadmap](ROADMAP.md)
 
-## Abhyas Nest v0.4.0
+## Live student app · v0.4.0
 
 [Open the live app](https://ganeshrabade27.github.io/abhyas-nest/) · [Download the offline ZIP](https://github.com/GaneshRabade27/abhyas-nest/releases/download/v0.4.0/AbhyasNest_v0.4.0.zip) · [Release notes and review files](https://github.com/GaneshRabade27/abhyas-nest/releases/tag/v0.4.0)
 
@@ -67,6 +67,34 @@ The starter bank contains 64 original single-correct questions in English across
 
 Import de-identified results from a mock to see where you lost marks. Review missed questions in the mistake book. Teachers can add original questions using the [pack format](docs/API.md). Progress checklists and practice scores are independent.
 
+## Practice SDK · v0.5.0-beta.1
+
+Build a practice session inside another JavaScript or TypeScript application. The SDK uses the same subject banks and practice scoring as the student app. It works offline and keeps no learner history.
+
+```js
+import { createPractice } from 'abhyas-nest/sdk'
+
+const practice = createPractice('neet')
+const [set] = practice.findSets({ subject: 'Physics', query: 'Current electricity', limit: 1 })
+if (set?.targetId !== 'current') throw new Error('Current electricity is unavailable')
+const questions = practice.getQuestions(set, { difficulty: 'Hard' })
+const choices = [0, 0, null] // Synthetic answers. Use canonical indices or null to skip.
+const { summary } = practice.submit(questions.map((q, i) => ({ id: q.id, answer: choices[i] })))
+console.log(summary.score, summary.max) // 3 12
+```
+
+Run these commands from the checkout with Node.js 22.13 or later.
+
+```sh
+npm run example:sdk
+npm run build
+npm run test:pack
+```
+
+Open `dist/sdk-example.html` directly for the three-question demo. The student app remains in `dist/index.html`. The package check installs a local archive in a temporary project, runs the [JavaScript](examples/sdk.js) and [TypeScript](examples/sdk.ts) examples and checks their output. It may download TypeScript 5.9.3 for that check only. Use `npm pack` to create your own local archive.
+
+See the [SDK guide](docs/SDK.md) for installation, filters, retries and worked answers. Learner questions omit keys and solutions. The offline files contain the answers, so use this for self-study. The previous exports and [local API](docs/API.md) remain available.
+
 ## Reuse the data
 
 ```js
@@ -102,6 +130,7 @@ Use the local service on a trusted machine. Anyone with access to the profile or
 
 - `data/syllabus.json` and `data/questions.json` contain the editable curriculum and starter bank.
 - `core/` contains graph traversal, validation, grading, mock analysis and review scheduling.
+- `core/sdk.js` and `core/sdk.d.ts` provide the public practice SDK and types.
 - `web/` contains the map, practice player, review screens and browser storage.
 - `server.js` provides the optional HTTP and SQLite edition.
 - `tools/` contains the CLI, browser build and coverage index generator.

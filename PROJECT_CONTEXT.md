@@ -6,14 +6,15 @@ Abhyas Nest is an MIT-licensed, English-language study app and collection of reu
 
 ## Start here
 
-This snapshot describes **v0.4.0**. Before making changes, compare the current branch, [package version and exports](package.json), [changelog](CHANGELOG.md) and open pull requests. The next planned milestone is **v0.5.0-beta.1**, a JavaScript SDK with TypeScript declarations. Start with the [first milestone and its acceptance checks](ROADMAP.md#beta-1-core-sdk-and-typescript).
+The live student app is **v0.4.0**. This development branch adds **v0.5.0-beta.1**, a [JavaScript SDK with TypeScript declarations](docs/SDK.md). Before making changes, compare the current branch, [package version and exports](package.json), [changelog](CHANGELOG.md) and open pull requests. The next proposed milestone is [beta 2 local REST integration](ROADMAP.md#later-v05-milestones).
 
-| Version | What shipped |
+| Version | Scope |
 | --- | --- |
 | v0.1 | Initial 64-question pack, CSV mock analysis, scheduled reviews, CLI and offline browser build |
 | v0.2 | Three exam maps, study paths, prerequisite graph, progress and reusable exports |
 | v0.3 | Seven-day planner, mistake analysis and syllabus comparison |
 | [v0.4.0](https://github.com/GaneshRabade27/abhyas-nest/pull/2) | Four subject banks, search, exact-set retries, grading and review reports |
+| v0.5.0-beta.1 | Offline practice SDK, typed consumers, worked review and exact-set retries |
 
 ## What a learner can practise
 
@@ -40,6 +41,7 @@ The [scope notes](docs/SUBTOPICS.md) describe the sources used for 2027 preparat
 | Resolve search results and repeat attempts | [Practice directory](core/practice.js) and [earlier editions](core/previous-editions.js) |
 | Grade, validate backups and schedule reviews | [Core engine](core/index.js) and [planner](core/planner.js) |
 | Edit the student experience | [Web app](web/app.js), [map](web/map.js) and [planner UI](web/plan.js) |
+| Use the practice SDK | [SDK](core/sdk.js), [types](core/sdk.d.ts), [guide](docs/SDK.md) and [package check](tools/test-package.js) |
 | Run integrations | [Local API](docs/API.md), [server](server.js) and [examples](examples/) |
 | Rebuild the standalone app | [Build script](tools/build.js) generates `dist/index.html` from source |
 
@@ -55,12 +57,14 @@ GitHub Pages serves the standalone HTML from `gh-pages`. The Node server runs se
 
 ## Reproduce the baseline
 
-Use Node.js 22.13 or later. The v0.4.0 source has no install step. From the repository root, run the following commands.
+Use Node.js 22.13 or later. Core checks and builds have no install step. From the repository root, run the following commands.
 
 ```sh
 npm run check
 npm test
 npm run build
+npm run example:sdk
+npm run test:pack
 ```
 
-The release passed 99 tests on the reviewed code. CI runs on Node 22 and 24. Open `dist/index.html` offline, or use `npm start` and visit [the local app](http://127.0.0.1:3847). Check the current suite and release assets again when preparing a new version.
+The v0.4.0 release passed 99 tests. The SDK adds 10 tests and a separate temporary consumer check. The latter may fetch TypeScript 5.9.3. Open `dist/sdk-example.html` for the standalone integration example. CI runs on Node 22 and 24. Open `dist/index.html` offline, or use `npm start` and visit [the local app](http://127.0.0.1:3847). Check the current suite and release assets again when preparing a new version.

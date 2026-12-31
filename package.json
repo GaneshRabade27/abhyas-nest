@@ -1,6 +1,6 @@
 {
   "name": "abhyas-nest",
-  "version": "0.4.0",
+  "version": "0.5.0-beta.1",
   "description": "English syllabus graphs, concept practice and mock review for JEE Main, JEE Advanced and NEET UG",
   "type": "module",
   "license": "MIT",
@@ -21,7 +21,11 @@
     "./practice": "./core/practice.js",
     "./biology": "./core/biology.js",
     "./maths": "./core/maths.js",
-    "./chemistry": "./core/chemistry.js"
+    "./chemistry": "./core/chemistry.js",
+    "./sdk": {
+      "types": "./core/sdk.d.ts",
+      "default": "./core/sdk.js"
+    }
   },
   "bin": {
     "abhyas-nest": "./tools/cli.js"
@@ -34,7 +38,9 @@
     "review:csv": "node tools/verify-practice.js",
     "biology:csv": "node tools/verify-biology.js",
     "maths:csv": "node tools/verify-maths.js",
-    "chemistry:csv": "node tools/chemistry-export.js"
+    "chemistry:csv": "node tools/chemistry-export.js",
+    "example:sdk": "node examples/sdk.js",
+    "test:pack": "node tools/test-package.js"
   },
   "files": [
     "core",
@@ -48,6 +54,8 @@
     "tests",
     "START-HERE.md",
     "CONTRIBUTING.md",
-    "CHANGELOG.md"
+    "CHANGELOG.md",
+    "PROJECT_CONTEXT.md",
+    "ROADMAP.md"
   ]
 }

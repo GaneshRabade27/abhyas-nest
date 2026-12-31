@@ -4,9 +4,11 @@
 
 **Released baseline** — [v0.4.0](https://github.com/GaneshRabade27/abhyas-nest/releases/tag/v0.4.0)
 
-**Next milestone** — v0.5.0-beta.1, core SDK and TypeScript
+**Development snapshot** — [v0.5.0-beta.1, core SDK and TypeScript](docs/SDK.md)
 
-The following milestones are proposed work. The v0.5 goal is for a developer to integrate a practice session into another educational app without running the Abhyas Nest interface or relying on a hosted service.
+**Next proposed milestone** — v0.5.0-beta.2, local REST integration
+
+The v0.5 goal is for a developer to integrate a practice session into another educational app without running the Abhyas Nest interface or relying on a hosted service.
 
 ## Beta 1 core SDK and TypeScript
 
@@ -34,22 +36,20 @@ JS
 
 Expected IDs are `p04-current-08`, `p04-current-09` and `p04-current-10`. Expected score is 12 out of 12. Use this as the first parity test. Real learner answers come from their chosen options.
 
-### Implementation sequence
+### Beta 1 implementation
 
-1. Start from current `main` and check for existing SDK work. Add a test that reproduces the baseline above. Keep v0.4 exports working.
-2. Add a public SDK entry point, provisionally `abhyas-nest/sdk`. Wrap the existing course, bank, directory and grading modules. Keep Node filesystem and SQLite dependencies outside the browser entry point.
-3. Let a caller list exam subjects, find sets, select questions by target ID and difficulty, and submit answers by question ID. Document how the limit works and how invalid filters are reported. Make the exam explicit for shared sets.
-4. Return learner-facing questions without keys or solutions by default. Provide worked answers when reviewing an attempt. Offline study assets still contain answer data, so this is suitable for self-study only.
-5. Add TypeScript declarations, a minimal Node example and a browser example. Verify the packed artifact from a separate consumer directory to catch missing files, broken imports and incorrect type declarations.
+The [public entry point](core/sdk.js) wraps the existing modules and has [TypeScript declarations](core/sdk.d.ts). Use the [SDK guide](docs/SDK.md) to run the [JavaScript](examples/sdk.js), [TypeScript](examples/sdk.ts) and [browser](examples/sdk-browser.html) examples. Keep the answer data limitation visible to integrators. The demo supports self-study.
+
+Run `npm run check`, `npm test`, `npm run build` and `npm run test:pack`. The [SDK tests](tests/sdk.test.js) compare every exam path with the v0.4 modules. The [package check](tools/test-package.js) uses an isolated consumer. For the browser check, disconnect from the network, open `dist/sdk-example.html`, choose the first option twice, leave the last question blank and submit. Check the score and solutions, then retry.
 
 ### Acceptance checks
 
-- [ ] The three-question example matches v0.4 IDs, option order and score. One correct, one incorrect and one skipped response score 3 out of 12.
-- [ ] The SDK exposes 375 JEE Main, 375 JEE Advanced and 856 NEET UG sets against the v0.4 fixture. Shared content remains exam-specific.
-- [ ] Invalid target IDs, repeated question IDs and out-of-track subjects produce clear errors. Biology cannot be selected for JEE and Mathematics cannot be selected for NEET.
-- [ ] Equal titles such as **Tangents and normals** resolve to the selected chapter. A learner's retry returns to the original set.
-- [ ] A browser example runs offline. A clean JavaScript consumer and a TypeScript type check pass against a local `npm pack` archive.
-- [ ] Existing validation, tests, build, previous backups and student review notices still work. Document new commands in the README.
+- [x] The three-question example matches v0.4 IDs, option order and score. One correct, one incorrect and one skipped response score 3 out of 12.
+- [x] The SDK exposes 375 JEE Main, 375 JEE Advanced and 856 NEET UG sets against the v0.4 fixture. Shared content remains exam-specific.
+- [x] Invalid target IDs, repeated question IDs and out-of-track subjects produce clear errors. Biology cannot be selected for JEE and Mathematics cannot be selected for NEET.
+- [x] Equal titles such as **Tangents and normals** resolve to the selected chapter. A learner's retry returns to the original set.
+- [x] A browser example runs offline. A clean JavaScript consumer and a TypeScript type check pass against a local `npm pack` archive.
+- [x] Existing validation, tests, build, previous backups and student review notices still work. Document new commands in the README.
 
 An npm account is unnecessary for local development. Choose the registry name and publishing owner before a public npm release. Keep credentials out of code and chat.
 

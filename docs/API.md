@@ -2,6 +2,8 @@
 
 Use `jee` (JEE Main Paper 1), `advanced` (JEE Advanced) or `neet` (NEET UG). All examples use UTF-8. An application can import `core/index.js` directly, including from a browser module. No DOM or server is required for the engine.
 
+For offline subject practice in another application, start with the [v0.5.0-beta.1 SDK](SDK.md). It wraps the existing modules and returns worked answers after submission. The v1 routes below retain their existing payloads.
+
 ## Subject practice in v0.4.0
 
 The `./practice` export provides `practiceDirectory(course, banks)` and `findPracticeSets(directory, query, subject)`. Supply the four banks by subject name, with Mathematics available to JEE and Biology available to NEET UG. Use `directory.byQuestion.get(id)` to resolve the actual set before starting a retry. Chapter and set titles may repeat. The question ID and selected exam identify the path.

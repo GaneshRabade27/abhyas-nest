@@ -1,0 +1,162 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Current electricity · Abhyas Nest SDK example</title>
+<style>
+  * { box-sizing:border-box }
+  body { margin:0; color:#162849; background:#f4f7fc; font:16px/1.55 system-ui,sans-serif }
+  main { max-width:760px; margin:auto; padding:0 22px 32px }
+  header, nav, .row { display:flex; gap:12px; align-items:center; justify-content:space-between }
+  header { padding:24px 0; border-bottom:1px solid #d7e0ee; margin-bottom:36px }
+  .brand { display:flex; align-items:center; gap:8px; font-weight:750; font-size:19px }
+  .brand b, .subject { color:#234fc9 }
+  small, footer, .quiet { color:#536583; font-size:14px }
+  .subject { font-size:14px; font-weight:700 }
+  h1 { margin:4px 0 20px; font-size:clamp(26px,5vw,36px); line-height:1.2; letter-spacing:-.035em }
+  section { background:white; padding:clamp(18px,4vw,32px); border:1px solid #dbe3ef; border-radius:20px; box-shadow:0 8px 30px #28436b08 }
+  h2 { font-size:16px; margin:0 }
+  .level { color:#8b4610; background:#fff1de; padding:3px 12px; border-radius:14px; font-size:13px; font-weight:650 }
+  progress { width:100%; height:6px; margin:14px 0 20px; appearance:none; border:0; background:#e7edf8; border-radius:6px; overflow:hidden }
+  progress::-webkit-progress-bar { background:#e7edf8 }
+  progress::-webkit-progress-value { background:#285bf1 }
+  fieldset { min-width:0; margin:0; border:0; padding:0 }
+  legend { font-size:17px; padding:0; margin-bottom:22px; line-height:1.65 }
+  #options { display:grid; grid-template-columns:1fr 1fr; gap:12px }
+  label, button { font:inherit; cursor:pointer; border-radius:12px; padding:12px 18px; font-weight:600 }
+  label { display:flex; align-items:center; gap:12px; border:1px solid #bfcde2 }
+  label:has(:checked) { border-color:#2452de; background:#eef4ff; color:#173fae }
+  input { margin:0; width:18px; height:18px; accent-color:#2452de }
+  button { background:#2452dc; color:white; border:0; font-size:15px }
+  button:hover { background:#193eac }
+  .quiet { padding:10px 4px; background:transparent }
+  .quiet:hover { color:#193eac; background:transparent; text-decoration:underline }
+  :focus-visible { outline:3px solid #087f79; outline-offset:4px }
+  nav { border-top:1px solid #e4ebf4; padding-top:18px; margin-top:24px }
+  #next { margin-left:auto }
+  footer { margin:20px 0; text-align:center }
+  #score { font-size:28px; color:#193eac }
+  details { border-top:1px solid #dbe3ef; padding:14px 0 }
+  summary { font-weight:650; cursor:pointer }
+  #retry { margin-top:12px }
+  @media (max-width:540px) {
+    main { padding:0 12px 20px }
+    header { padding:16px 4px; margin-bottom:22px }
+    #options { grid-template-columns:1fr; gap:8px }
+    legend { font-size:16px; margin-bottom:14px }
+    button { padding:12px }
+  }
+</style>
+</head>
+<body>
+<main>
+  <header>
+    <div class="brand">
+      <svg width="34" height="34" viewBox="0 0 40 40" aria-hidden="true">
+        <path d="M3 12Q11 12 18.5 18V35Q11 29 3 29ZM8 8L20 2 32 8 20 14Z" fill="#285bf1"/>
+        <path d="M37 12Q29 12 21.5 18V35Q29 29 37 29Z" fill="#15b6aa"/>
+      </svg>
+      <span>Abhyas <b>Nest</b></span>
+    </div>
+    <small>Offline SDK example</small>
+  </header>
+  <div class="subject">NEET UG &nbsp; / &nbsp; Physics</div>
+  <h1 id="title">Current electricity</h1>
+  <section id="practice">
+    <div class="row"><h2 id="step" tabindex="-1"></h2><span class="level">Hard</span></div>
+    <progress aria-label="Question number"></progress>
+    <fieldset><legend id="prompt"></legend><div id="options"></div></fieldset>
+    <nav aria-label="Practice controls">
+      <button id="back" class="quiet">Back</button>
+      <button id="clear" class="quiet">Clear choice</button>
+      <button id="next">Next question</button>
+    </nav>
+  </section>
+  <section id="review" hidden>
+    <h2 id="score" tabindex="-1"></h2>
+    <p id="counts"></p>
+    <div id="solutions"></div>
+    <button id="retry">Try this set again</button>
+  </section>
+  <footer>+4 correct · −1 incorrect · 0 skipped<br>Leave a question blank to skip it. Answers stay on this page.</footer>
+</main>
+<script type="module">
+import { createPractice } from '../core/sdk.js';
+
+const practice = createPractice('neet');
+const [set] = practice.findSets({ subject: 'Physics', query: 'Current electricity', limit: 1 });
+const questions = practice.getQuestions(set, { difficulty: 'Hard' });
+const choices = questions.map(() => null);
+const $ = selector => document.querySelector(selector);
+let index = 0;
+$('#title').textContent = set.title;
+
+function showQuestion() {
+  const question = questions[index];
+  $('#step').textContent = 'Question ' + (index + 1) + ' of ' + questions.length;
+  $('progress').max = questions.length;
+  $('progress').value = index + 1;
+  $('#prompt').textContent = question.prompt;
+  $('#options').replaceChildren();
+  question.options.forEach((option, i) => {
+    const label = document.createElement('label');
+    const input = document.createElement('input');
+    input.type = 'radio';
+    input.name = 'choice';
+    input.checked = choices[index] === i;
+    input.onchange = () => { choices[index] = i; };
+    label.append(input, option);
+    $('#options').append(label);
+  });
+  $('#back').hidden = index === 0;
+  $('#next').textContent = index === questions.length - 1 ? 'Check answers' : 'Next question';
+}
+
+function showReview() {
+  const answers = questions.map(({ id }, i) => ({ id, answer: choices[i] }));
+  const { summary, items } = practice.submit(answers);
+  $('#score').textContent = 'Score ' + summary.score + '/' + summary.max;
+  $('#counts').textContent = [summary.correct + ' correct', summary.wrong + ' wrong', summary.skipped + ' skipped'].join(' · ');
+  $('#solutions').replaceChildren();
+  items.forEach((item, i) => {
+    const details = document.createElement('details');
+    const heading = document.createElement('summary');
+    heading.textContent = 'Question ' + (i + 1) + ' · ' + item.status;
+    details.append(heading);
+    const choice = item.answer === null ? 'Skipped' : item.options[item.answer];
+    for (const text of [item.prompt, 'Your choice — ' + choice, 'Correct answer — ' + item.options[item.key], item.solution]) {
+      const p = document.createElement('p');
+      p.textContent = text;
+      details.append(p);
+    }
+    $('#solutions').append(details);
+  });
+  $('#practice').hidden = true;
+  $('#review').hidden = false;
+  $('#score').focus();
+}
+
+function goTo(i) {
+  index = i;
+  showQuestion();
+  $('#step').focus();
+}
+$('#clear').onclick = () => {
+  choices[index] = null;
+  const selected = $('input:checked');
+  if (selected) selected.checked = false;
+};
+$('#back').onclick = () => goTo(index - 1);
+$('#next').onclick = () => index === questions.length - 1 ? showReview() : goTo(index + 1);
+$('#retry').onclick = () => {
+  choices.fill(null);
+  $('#solutions').replaceChildren();
+  $('#review').hidden = true;
+  $('#practice').hidden = false;
+  goTo(0);
+};
+showQuestion();
+</script>
+</body>
+</html>

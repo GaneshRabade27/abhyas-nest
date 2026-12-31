@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.5.0-beta.1 · Development snapshot
+
+- Add `abhyas-nest/sdk` with exam-specific discovery, difficulty and limit filters, question ID retries, grading and worked review. Keep all v0.4 exports, question IDs, canonical options and v1 backups.
+- Provide TypeScript declarations and JavaScript, TypeScript and standalone browser examples. The SDK adds no runtime dependencies or storage.
+- Check the local package in a separate consumer with strict typing and matching JavaScript and TypeScript output. See the [SDK guide](docs/SDK.md). The live student release remains v0.4.0.
+
 ## 0.4.0 · 31 December 2026
 
 - Release 1,052 subject sets with 10,520 questions across Physics, Chemistry, Mathematics and Biology. Keep the starter bank and imported practice separate.
