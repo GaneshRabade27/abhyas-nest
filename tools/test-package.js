@@ -1,10 +1,12 @@
 // Run via npm so npm_execpath also works with Windows npm.cmd installations.
 import assert from 'node:assert/strict';
-import { execFileSync } from 'node:child_process';
+import { execFile, execFileSync } from 'node:child_process';
+import { once } from 'node:events';
+import { promisify } from 'node:util';
 import { copyFileSync, mkdtempSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
-import { fileURLToPath } from 'node:url';
+import { fileURLToPath, pathToFileURL } from 'node:url';
 
 const root = fileURLToPath(new URL('../', import.meta.url));
 const consumer = mkdtempSync(join(tmpdir(), 'abhyas-consumer-'));
@@ -29,6 +31,22 @@ try {
   assert.deepEqual(output.match(/p04-current-\d+ \w+/g),
     ['p04-current-08 correct', 'p04-current-09 wrong', 'p04-current-10 skipped']);
   console.log(pack.filename, 'passed the clean JavaScript consumer.');
+
+  // Start the installed server with an in-memory profile store and a free loopback port.
+  const installed = join(consumer, 'node_modules', pack.name);
+  const { makeServer } = await import(pathToFileURL(join(installed, 'server.js')));
+  const server = makeServer().listen(0, '127.0.0.1');
+  try {
+    await once(server, 'listening');
+    const client = join(installed, 'examples', 'practice-client.js');
+    const { stdout } = await promisify(execFile)(process.execPath, [client], {
+      cwd: consumer, env: { ...process.env, PORT: String(server.address().port) }, timeout: 30_000
+    });
+    assert.equal(stdout, output + 'Retry Current electricity current\n');
+    console.log('Installed HTTP client and SDK agree on the score, reviews and retry target.');
+  } finally {
+    await new Promise(resolve => server.close(resolve));
+  }
 
   // Keep the compiler out of the application and its runtime dependency graph.
   npm([...install, '--save-dev', 'typescript@5.9.3']);

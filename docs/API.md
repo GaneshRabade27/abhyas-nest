@@ -2,7 +2,68 @@
 
 Use `jee` (JEE Main Paper 1), `advanced` (JEE Advanced) or `neet` (NEET UG). All examples use UTF-8. An application can import `core/index.js` directly, including from a browser module. No DOM or server is required for the engine.
 
-For offline subject practice in another application, start with the [v0.5.0-beta.1 SDK](SDK.md). It wraps the existing modules and returns worked answers after submission. The v1 routes below retain their existing payloads.
+For offline use in a JavaScript or TypeScript application, start with the [practice SDK](SDK.md). The local HTTP server exposes the same built-in practice content to applications in other languages.
+
+## Local practice API
+
+**Added in v0.5.0-beta.2.** Run `npm start` from the project root with Node.js 22.13 or later. In another terminal, run `npm run example:rest`. The [example client](../examples/practice-client.js) uses only HTTP. The [OpenAPI 3.1 document](practice.openapi.json) describes the five new operations and includes example requests.
+
+The base URL is `http://127.0.0.1:3847/api/v1/practice`. Use the same `PORT` for both commands if you change it. GitHub Pages and the standalone student file do not start a server. Local applications can connect over loopback. Browser clients must use the server's own origin, including its port. A browser on another origin can use the in-process SDK.
+
+The new routes read only the built-in subject banks. They ignore profile cookies, never open a learner profile and never write results. The 64 starter questions and imported packs continue to use the existing [local endpoints](#local-endpoints). Learner questions omit the key and solution. The grade response includes worked answers. Other v1 routes and offline assets still contain keys, so use this for self-study.
+
+### Discover, select and review
+
+| Method and path relative to the base URL | Input | Response |
+| --- | --- | --- |
+| `GET` at the base URL | No parameters | `exams` with exam ID, display name, subjects, source year, target year and provisional status |
+| `GET /{exam}/sets` | Optional `subject`, `query`, `limit` and `offset` | `exam`, `total`, `offset`, `nextOffset` and an array of `sets` |
+| `GET /{exam}/questions` | Required `subject` and `targetId`, optional `difficulty` and `limit` | `exam`, `subject`, `targetId` and learner `questions` in canonical order |
+| `GET /{exam}/questions/{id}` | A question ID in this exam | The learner `question` and its original `set` with chapter and target ID |
+| `POST /{exam}/grade` | JSON object containing only `answers` | The SDK attempt with `exam`, reviewed `items` in input order and `summary` |
+
+Use the exact returned subject names, including `Mathematics` on the two JEE tracks and `Biology` on NEET. A search checks words across the title, subject, chapter, Biology branch and scope. Exact title matches come first. A missing or blank query lists all matching sets in directory order. No matches returns HTTP 200 and an empty array.
+
+Set keys combine the exam, subject and `targetId`. Each set includes its chapter, `nodeId`, title, scope, branch and question count. NEET includes 87 Biology sets marked `Planner extra` outside the syllabus checklist. Keep the exam with a saved question ID. For example, the JEE Advanced sets `t45-04` and `t60-01` both have the title **Tangents and normals**. Loading `/advanced/questions/m04-t60-01-01` returns the Applications of derivatives set.
+
+**Paging.** The set route counts all filtered matches before paging. The zero-based `offset` defaults to 0. With no limit, the response includes all remaining matches. To continue, repeat the same search with the returned `nextOffset`. A null value ends the list. An offset at or beyond the total gives an empty page.
+
+**Question selection.** Choose `Easy` (4), `Medium` (3), `Hard` (3) or omit difficulty for all ten. Both routes apply `limit` after filtering and preserve order without padding. Use positive decimal integers for limits and non-negative integers for offsets, without signs or leading zeros. The maximum is 9,007,199,254,740,991. URL-encode text and supply each parameter only once.
+
+### Run the NEET example with curl
+
+These commands use a POSIX shell and the default port. The example selects the first option twice and skips the last question.
+
+```sh
+base=http://127.0.0.1:3847/api/v1/practice
+curl -sS "$base"
+curl -sS "$base/neet/sets?subject=Physics&query=Current%20electricity&limit=1"
+curl -sS "$base/neet/questions?subject=Physics&targetId=current&difficulty=Hard"
+curl -sS "$base/neet/grade" -H 'Content-Type: application/json' \
+  -d '{"answers":[{"id":"p04-current-08","answer":0},{"id":"p04-current-09","answer":0},{"id":"p04-current-10","answer":null}]}'
+curl -sS "$base/neet/questions/p04-current-09"
+```
+
+The expected score is **3/12** with one correct, one wrong and one skipped. The final request resolves the missed question to `current`. Reuse the returned subject and target ID to repeat that set. Save the difficulty and limit in your application if you need the same subset.
+
+Submit 1–250 distinct built-in question IDs for the chosen exam. Each response requires `id` and `answer`. Use the original option index 0–3, or `null` to include a skip. Optional `seconds` is an integer from 0 to 86,400. Only submitted rows count toward the maximum. The server checks the entire submission before returning any answers. Each reviewed item adds `status`, `answer`, `seconds`, `key` and `solution` to the learner question. See [SDK grading](SDK.md#grade-and-review) for the score summary.
+
+### Errors
+
+Errors use a JSON object with a single `error` message. For example, `GET /api/v1/practice/neet/sets?limit=0` returns HTTP 400 and `{"error":"Use a positive integer for limit."}`.
+
+| HTTP status | Meaning |
+| --- | --- |
+| 400 | Invalid, repeated or unknown parameter, unsupported subject, malformed JSON or invalid responses, including duplicate IDs |
+| 403 | A host, origin or cross-site check failed |
+| 404 | Unknown route, exam, target or question for the selected track |
+| 405 | Unsupported method on a known route. Check the `Allow` header. |
+| 413 | Request body exceeds 4,000,000 bytes |
+| 415 | The grade request needs `Content-Type: application/json` |
+
+### Compatibility
+
+Existing subject URLs below still return complete sets with keys. The existing `POST /api/v1/grade` accepts the exam in its JSON body, supports starter and profile questions and returns the original grade rows. Use the new exam-scoped route for worked reviews from the built-in subject banks. Neither grading endpoint saves a session.
 
 ## Subject practice in v0.4.0
 

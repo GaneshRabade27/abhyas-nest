@@ -1,6 +1,6 @@
 {
   "name": "abhyas-nest",
-  "version": "0.5.0-beta.1",
+  "version": "0.5.0-beta.2",
   "description": "English syllabus graphs, concept practice and mock review for JEE Main, JEE Advanced and NEET UG",
   "type": "module",
   "license": "MIT",
@@ -40,6 +40,7 @@
     "maths:csv": "node tools/verify-maths.js",
     "chemistry:csv": "node tools/chemistry-export.js",
     "example:sdk": "node examples/sdk.js",
+    "example:rest": "node examples/practice-client.js",
     "test:pack": "node tools/test-package.js"
   },
   "files": [
@@ -49,6 +50,7 @@
     "web",
     "vendor",
     "server.js",
+    "server",
     "docs",
     "examples",
     "tests",

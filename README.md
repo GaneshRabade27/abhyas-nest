@@ -4,7 +4,7 @@ Abhyas Nest is an open-source syllabus explorer and practice app for JEE Main Pa
 
 [Student guide](START-HERE.md) · [Curriculum index](docs/SYLLABUS.md) · [Local API](docs/API.md) · [Contributing](CONTRIBUTING.md) · [Pilot plan](docs/PILOT.md)
 
-[Project context](PROJECT_CONTEXT.md) · [Practice SDK](docs/SDK.md) · [Integration roadmap](ROADMAP.md)
+[Project context](PROJECT_CONTEXT.md) · [Practice SDK](docs/SDK.md) · [Practice REST API](docs/API.md#local-practice-api) · [Integration roadmap](ROADMAP.md)
 
 ## Live student app · v0.4.0
 
@@ -67,7 +67,21 @@ The starter bank contains 64 original single-correct questions in English across
 
 Import de-identified results from a mock to see where you lost marks. Review missed questions in the mistake book. Teachers can add original questions using the [pack format](docs/API.md). Progress checklists and practice scores are independent.
 
-## Practice SDK · v0.5.0-beta.1
+## Local practice REST API · v0.5.0-beta.2
+
+Connect another application to the Node server over loopback. Run `npm start` in one terminal, then run this example in a second terminal from the same directory.
+
+```sh
+npm run example:rest
+```
+
+The [client](examples/practice-client.js) discovers NEET UG, searches for Current electricity, fetches three Hard questions and submits synthetic choices for **3/12**. It displays worked answers and resolves a missed question back to its exact set. The practice routes use no profile and save no results.
+
+With the server running, try [exam discovery](http://127.0.0.1:3847/api/v1/practice) or [three Hard questions](http://127.0.0.1:3847/api/v1/practice/neet/questions?subject=Physics&targetId=current&difficulty=Hard). Only same-origin browser requests and local clients are supported. The hosted student app and offline files run independently of this service.
+
+[Route reference and curl examples](docs/API.md#local-practice-api) · [OpenAPI 3.1](docs/practice.openapi.json) · [SDK and HTTP parity tests](tests/practice-api.test.js)
+
+## Practice SDK
 
 Build a practice session inside another JavaScript or TypeScript application. The SDK uses the same subject banks and practice scoring as the student app. It works offline and keeps no learner history.
 
@@ -91,7 +105,7 @@ npm run build
 npm run test:pack
 ```
 
-Open `dist/sdk-example.html` directly for the three-question demo. The student app remains in `dist/index.html`. The package check installs a local archive in a temporary project, runs the [JavaScript](examples/sdk.js) and [TypeScript](examples/sdk.ts) examples and checks their output. It may download TypeScript 5.9.3 for that check only. Use `npm pack` to create your own local archive.
+Open `dist/sdk-example.html` directly for the three-question demo. The student app remains in `dist/index.html`. The package check installs a local archive in a temporary project, runs the [JavaScript](examples/sdk.js) and [TypeScript](examples/sdk.ts) examples and compares their output with the installed REST client and server. It may download TypeScript 5.9.3 for that check only. Use `npm pack` to create your own local archive.
 
 See the [SDK guide](docs/SDK.md) for installation, filters, retries and worked answers. Learner questions omit keys and solutions. The offline files contain the answers, so use this for self-study. The previous exports and [local API](docs/API.md) remain available.
 
@@ -132,7 +146,7 @@ Use the local service on a trusted machine. Anyone with access to the profile or
 - `core/` contains graph traversal, validation, grading, mock analysis and review scheduling.
 - `core/sdk.js` and `core/sdk.d.ts` provide the public practice SDK and types.
 - `web/` contains the map, practice player, review screens and browser storage.
-- `server.js` provides the optional HTTP and SQLite edition.
+- `server.js` provides the optional HTTP and SQLite edition. The stateless practice routes live in `server/practice.js`.
 - `tools/` contains the CLI, browser build and coverage index generator.
 - `tests/` and `.github/workflows/test.yml` cover data integrity, the two builds and HTTP behaviour.
 

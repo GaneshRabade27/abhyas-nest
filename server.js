@@ -9,6 +9,9 @@ import { mkdirSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { build, starter, physics, chemistry, maths, biology, drafts } from './tools/build.js';
 import { grade, summarize, analyzeMock, newState, validateState, check } from './core/index.js';
+import { PracticeLookupError } from './core/practice-data.js';
+import { practiceRequest } from './server/practice.js';
+import { readJson, RequestError } from './server/request.js';
 
 // Loopback only. A browser cookie separates profiles on the local machine.
 export function makeServer(filename = ':memory:') {
@@ -37,6 +40,9 @@ export function makeServer(filename = ':memory:') {
       });
       const route = req.method + ' ' + req.url;
       if (route === 'GET /') return send(200, html, true);
+      if (/^\/api\/v1\/practice(?:[/?]|$)/.test(req.url)) {
+        return send(200, await practiceRequest(req));
+      }
       const practicePath=/^GET \/api\/v1\/(physics|chemistry|maths|mathematics|biology)\/(jee|advanced|neet)\/([a-z0-9-]+)$/.exec(route);
       if (practicePath) {
         const [,subject,exam,id]=practicePath;
@@ -81,19 +87,7 @@ export function makeServer(filename = ':memory:') {
           state: upgradeNeet(JSON.parse(row.data), courses.neet)
         });
       }
-      if (!/^application\/json(?:;|$)/i.test(req.headers['content-type'] || '')) return send(415, {
-        error: 'Use JSON.'
-      });
-      let size = 0;
-      const chunks = [];
-      for await (const chunk of req) {
-        size += chunk.length;
-        if (size > 4000000) return send(413, {
-          error: 'Data exceeds 4 MB. Export a backup.'
-        });
-        chunks.push(chunk);
-      }
-      const body = JSON.parse(Buffer.concat(chunks).toString());
+      const body = await readJson(req);
       if (route === 'POST /api/v1/analyze') return send(200, analyzeMock(body.csv, body.exam));
       if (route === 'POST /api/v1/grade') {
         const bank = row ? validateState(JSON.parse(row.data), starter.questions, drafts) : starter.questions;
@@ -118,6 +112,11 @@ export function makeServer(filename = ':memory:') {
         revision: body.revision + 1
       });
     } catch (e) {
+      if (e instanceof RequestError) {
+        if (e.allow) res.setHeader('Allow', e.allow);
+        return send(e.status, { error: e.message });
+      }
+      if (e instanceof PracticeLookupError) return send(404, { error: e.message });
       send(400, {
         error: e instanceof SyntaxError ? 'Invalid JSON.' : e.message
       });

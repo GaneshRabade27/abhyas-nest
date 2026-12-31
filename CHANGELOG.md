@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.5.0-beta.2 · Development snapshot
+
+- Add five [practice API operations](docs/API.md#local-practice-api) for discovery, ranked set search and pagination, question selection, exact retries and worked grading.
+- Share generated banks between the SDK and server. Keep profile storage, previous v1 routes, option order, grading and offline study behaviour compatible.
+- Add an [OpenAPI document](docs/practice.openapi.json), a [local example](examples/practice-client.js), SDK parity checks across all tracks and an installed-package HTTP test.
+
 ## 0.5.0-beta.1 · Development snapshot
 
 - Add `abhyas-nest/sdk` with exam-specific discovery, difficulty and limit filters, question ID retries, grading and worked review. Keep all v0.4 exports, question IDs, canonical options and v1 backups.

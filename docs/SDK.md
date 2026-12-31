@@ -1,6 +1,8 @@
-# Practice SDK · v0.5.0-beta.1
+# Practice SDK · v0.5.0-beta.2
 
 Use `abhyas-nest/sdk` to run subject practice inside another app. The ES module uses the same exam maps, generators, search and scoring as v0.4.0. It runs synchronously without a DOM, filesystem, SQLite database, account or network connection. The SDK stores no attempts.
+
+A separate local process can use the [practice REST API](API.md#local-practice-api). The server delegates discovery, selection, retries and grading to this SDK. The HTTP set listing also offers offset pagination.
 
 ## Try a session
 
@@ -32,7 +34,7 @@ The IDs are `p04-current-08`, `p04-current-09` and `p04-current-10`, in that ord
 Run `npm pack` in the checkout. In a separate project, install the resulting local archive. Use an ES module such as `practice.mjs` or set `"type": "module"` in the host package.
 
 ```sh
-npm install --offline /path/to/abhyas-nest-0.5.0-beta.1.tgz
+npm install --offline /path/to/abhyas-nest-0.5.0-beta.2.tgz
 ```
 
 The package has no runtime dependencies. The beta uses local distribution. No registry account is needed. For TypeScript, use modern package exports resolution such as `NodeNext`. The [declarations](../core/sdk.d.ts) expose exam-specific subjects, response options, learner questions and reviewed questions.
@@ -103,4 +105,4 @@ Each reviewed item adds `answer`, `seconds`, `status` (correct, wrong or skipped
 
 ## Verify an integration
 
-Run `npm run check`, `npm test` and `npm run build` without installing dependencies. Run `npm run test:pack` to create a temporary consumer, install the local archive offline, execute the JavaScript example, check valid and invalid TypeScript calls under strict mode, and compare the compiled example output. This last command installs TypeScript 5.9.3 in the temporary directory and may require network access on the first run. It removes the directory afterwards.
+Run `npm run check`, `npm test` and `npm run build` without installing dependencies. Run `npm run test:pack` to create a temporary consumer, install the local archive offline, compare the JavaScript and local HTTP examples, check valid and invalid TypeScript calls under strict mode, and compare the compiled example output. This last command installs TypeScript 5.9.3 in the temporary directory and may require network access on the first run. It removes the directory afterwards.

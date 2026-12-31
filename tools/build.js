@@ -1,14 +1,11 @@
 import { readFileSync, mkdirSync, writeFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
-import {courses} from '../core/catalog.js';
-import {makeBiologyBank} from '../core/biology.js';
-import {makeMathsBank} from '../core/maths.js';
-import {makePhysicsBank} from '../core/physics.js';
-import {makeChemistryBank,combineDrafts} from '../core/chemistry.js';
-export const physics = makePhysicsBank(courses);
-export const chemistry = makeChemistryBank(courses);
-export const maths = makeMathsBank(courses);
-export const biology = makeBiologyBank(courses);
+import { bankFor } from '../core/practice-data.js';
+import { combineDrafts } from '../core/chemistry.js';
+export const physics = bankFor('Physics');
+export const chemistry = bankFor('Chemistry');
+export const maths = bankFor('Mathematics');
+export const biology = bankFor('Biology');
 export const drafts = combineDrafts(physics,chemistry,maths,biology);
 import { validatePack } from '../core/index.js';
 const root = new URL('../', import.meta.url);
@@ -33,7 +30,7 @@ function inlineModules(files) {
 }
 
 export function buildSdkExample() {
-  const source = inlineModules(['core/index.js', ...practiceSources, 'core/catalog.js', 'core/sdk.js']);
+  const source = inlineModules(['core/index.js', ...practiceSources, 'core/catalog.js', 'core/practice-data.js', 'core/sdk.js']);
   const example = read('examples/sdk-browser.html').replace(
     "import { createPractice } from '../core/sdk.js';",
     () => 'const createPractice = (() => {\n' + source + '\nreturn createPractice;\n})();'

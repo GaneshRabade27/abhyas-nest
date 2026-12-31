@@ -1,36 +1,8 @@
 // Browser-safe, synchronous practice. Only the generated content is cached.
 import { courses } from './catalog.js';
 import { check, grade, summarize } from './index.js';
-import { practiceDirectory, findPracticeSets } from './practice.js';
-import { makePhysicsBank } from './physics.js';
-import { makeChemistryBank } from './chemistry.js';
-import { makeMathsBank } from './maths.js';
-import { makeBiologyBank } from './biology.js';
-
-const factories = {
-  Physics: makePhysicsBank, Chemistry: makeChemistryBank,
-  Mathematics: makeMathsBank, Biology: makeBiologyBank
-};
-const banks = Object.create(null);
-const directories = new Map();
-
-function bankFor(subject) {
-  return banks[subject] ??= factories[subject](courses);
-}
-
-function directoryFor(course) {
-  if (!directories.has(course.exam)) {
-    for (const subject of course.subjects) bankFor(subject);
-    const directory = practiceDirectory(course, banks);
-    // grade() needs the questions themselves. Keep this index scoped to the exam.
-    const byId = new Map();
-    for (const { target } of directory.sets) {
-      for (const q of target.questions) byId.set(q.id, q);
-    }
-    directories.set(course.exam, { ...directory, byId });
-  }
-  return directories.get(course.exam);
-}
+import { findPracticeSets } from './practice.js';
+import { bankFor, directoryFor, PracticeLookupError } from './practice-data.js';
 
 function checkFilters(filters, allowed) {
   check(filters && typeof filters === 'object' && !Array.isArray(filters), 'Expected a filter object.');
@@ -85,14 +57,14 @@ export function createPractice(exam) {
     check(difficulty === undefined || ['Easy', 'Medium', 'Hard'].includes(difficulty),
       'Choose Easy, Medium or Hard for difficulty.');
     const target = bankFor(subject).index.get(targetId);
-    check(target?.paths[exam], 'Unknown targetId for ' + exam + ' ' + subject + '.');
+    if (!target?.paths[exam]) throw new PracticeLookupError('Unknown targetId for ' + exam + ' ' + subject + '.');
     return target.questions.filter(q => !difficulty || q.difficulty === difficulty)
       .slice(0, limit).map(q => question(q, target.id));
   }
 
   function setForQuestion(id) {
     const entry = directoryFor(course).byQuestion.get(id);
-    check(entry, 'Unknown question ID for ' + exam + '.');
+    if (!entry) throw new PracticeLookupError('Unknown question ID for ' + exam + '.');
     return describe(entry);
   }
 

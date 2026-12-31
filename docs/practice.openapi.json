@@ -1,0 +1,378 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "Abhyas Nest local practice API",
+    "version": "0.5.0-beta.2",
+    "description": "Built-in subject practice on loopback. Use the same browser origin or a local client. No profile or cookies are needed. For self-study only."
+  },
+  "servers": [{"url":"http://127.0.0.1:3847/api/v1"}],
+  "paths": {
+    "/practice": {
+      "get": {
+        "operationId": "listPracticeExams",
+        "summary": "Discover exams, subjects and syllabus years",
+        "responses": {
+          "200": {
+            "description": "Available tracks",
+            "content": {"application/json":{"schema":{"$ref":"#/components/schemas/Catalog"}}}
+          },
+          "default": {"$ref":"#/components/responses/Error"}
+        }
+      }
+    },
+    "/practice/{exam}/sets": {
+      "get": {
+        "operationId": "findPracticeSets",
+        "summary": "Search for sets and page through ranked matches",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "exam",
+            "required": true,
+            "schema": {"$ref":"#/components/schemas/Exam"},
+            "example": "neet"
+          },
+          {
+            "in": "query",
+            "name": "subject",
+            "required": false,
+            "schema": {"$ref":"#/components/schemas/Subject"},
+            "example": "Physics"
+          },
+          {
+            "in": "query",
+            "name": "query",
+            "required": false,
+            "schema": {"type":"string"},
+            "example": "Current electricity"
+          },
+          {
+            "in": "query",
+            "name": "limit",
+            "required": false,
+            "schema": {"type":"integer","minimum":1,"maximum":9007199254740991},
+            "example": 3
+          },
+          {
+            "in": "query",
+            "name": "offset",
+            "required": false,
+            "schema": {"type":"integer","minimum":0,"maximum":9007199254740991,"default":0},
+            "example": 0
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Total is measured before paging. A null nextOffset ends the list.",
+            "content": {"application/json":{"schema":{"$ref":"#/components/schemas/SetPage"}}}
+          },
+          "default": {"$ref":"#/components/responses/Error"}
+        }
+      }
+    },
+    "/practice/{exam}/questions": {
+      "get": {
+        "operationId": "listPracticeQuestions",
+        "summary": "Select learner questions in canonical order",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "exam",
+            "required": true,
+            "schema": {"$ref":"#/components/schemas/Exam"},
+            "example": "neet"
+          },
+          {
+            "in": "query",
+            "name": "subject",
+            "required": true,
+            "schema": {"$ref":"#/components/schemas/Subject"},
+            "example": "Physics"
+          },
+          {
+            "in": "query",
+            "name": "targetId",
+            "required": true,
+            "schema": {"type":"string","minLength":1},
+            "example": "current"
+          },
+          {
+            "in": "query",
+            "name": "difficulty",
+            "required": false,
+            "schema": {"$ref":"#/components/schemas/Difficulty"},
+            "example": "Hard"
+          },
+          {
+            "in": "query",
+            "name": "limit",
+            "required": false,
+            "schema": {"type":"integer","minimum":1,"maximum":9007199254740991},
+            "example": 3
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Matching questions without answer keys or solutions",
+            "content": {"application/json":{"schema":{"$ref":"#/components/schemas/QuestionList"}}}
+          },
+          "default": {"$ref":"#/components/responses/Error"}
+        }
+      }
+    },
+    "/practice/{exam}/questions/{id}": {
+      "get": {
+        "operationId": "getPracticeQuestion",
+        "summary": "Find a question and its original exam-specific set",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "exam",
+            "required": true,
+            "schema": {"$ref":"#/components/schemas/Exam"},
+            "example": "neet"
+          },
+          {"in":"path","name":"id","required":true,"schema":{"type":"string"},"example":"p04-current-08"}
+        ],
+        "responses": {
+          "200": {
+            "description": "Learner question and retry metadata",
+            "content": {"application/json":{"schema":{"$ref":"#/components/schemas/QuestionDetail"}}}
+          },
+          "default": {"$ref":"#/components/responses/Error"}
+        }
+      }
+    },
+    "/practice/{exam}/grade": {
+      "post": {
+        "operationId": "gradePractice",
+        "summary": "Grade responses without saving them",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "exam",
+            "required": true,
+            "schema": {"$ref":"#/components/schemas/Exam"},
+            "example": "neet"
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {"$ref":"#/components/schemas/Submission"},
+              "example": {
+                "answers": [
+                  {"id":"p04-current-08","answer":0},
+                  {"id":"p04-current-09","answer":0},
+                  {"id":"p04-current-10","answer":null}
+                ]
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Worked review and practice score",
+            "content": {"application/json":{"schema":{"$ref":"#/components/schemas/Attempt"}}}
+          },
+          "default": {"$ref":"#/components/responses/Error"}
+        }
+      }
+    }
+  },
+  "components": {
+    "responses": {
+      "Error": {
+        "description": "Invalid request (400), local access denied (403), missing resource (404), wrong method (405), body over 4 MB (413) or unsupported media type (415).",
+        "content": {"application/json":{"schema":{"$ref":"#/components/schemas/Error"}}}
+      }
+    },
+    "schemas": {
+      "Exam": {"type":"string","enum":["jee","advanced","neet"]},
+      "Subject": {"type":"string","enum":["Physics","Chemistry","Mathematics","Biology"]},
+      "Difficulty": {"type":"string","enum":["Easy","Medium","Hard"]},
+      "Catalog": {
+        "type": "object",
+        "required": ["exams"],
+        "properties": {
+          "exams": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": ["exam","name","subjects","sourceYear","targetYear","provisional"],
+              "properties": {
+                "exam": {"$ref":"#/components/schemas/Exam"},
+                "name": {"type":"string"},
+                "subjects": {"type":"array","items":{"$ref":"#/components/schemas/Subject"}},
+                "sourceYear": {"type":"integer"},
+                "targetYear": {"type":"integer"},
+                "provisional": {"type":"boolean"}
+              },
+              "additionalProperties": false
+            }
+          }
+        },
+        "additionalProperties": false
+      },
+      "PracticeSet": {
+        "type": "object",
+        "required": ["exam","subject","targetId","nodeId","chapter","title","scope","branch","questionCount"],
+        "properties": {
+          "exam": {"$ref":"#/components/schemas/Exam"},
+          "subject": {"$ref":"#/components/schemas/Subject"},
+          "targetId": {"type":"string"},
+          "nodeId": {"type":"string"},
+          "chapter": {"type":"string"},
+          "title": {"type":"string"},
+          "scope": {"type":"string","enum":["Topic","Subtopic","Planner extra"]},
+          "branch": {"enum":["Botany","Zoology",null]},
+          "questionCount": {"type":"integer","minimum":0}
+        },
+        "additionalProperties": false
+      },
+      "SetPage": {
+        "type": "object",
+        "required": ["exam","total","offset","nextOffset","sets"],
+        "properties": {
+          "exam": {"$ref":"#/components/schemas/Exam"},
+          "total": {"type":"integer","minimum":0},
+          "offset": {"type":"integer","minimum":0},
+          "nextOffset": {"type":["integer","null"],"minimum":0},
+          "sets": {"type":"array","items":{"$ref":"#/components/schemas/PracticeSet"}}
+        },
+        "additionalProperties": false
+      },
+      "Question": {
+        "type": "object",
+        "required": ["exam","subject","targetId","topic","id","difficulty","prompt","options"],
+        "properties": {
+          "exam": {"$ref":"#/components/schemas/Exam"},
+          "subject": {"$ref":"#/components/schemas/Subject"},
+          "targetId": {"type":"string"},
+          "topic": {"type":"string"},
+          "id": {"type":"string"},
+          "difficulty": {"$ref":"#/components/schemas/Difficulty"},
+          "prompt": {"type":"string"},
+          "options": {"type":"array","items":{"type":"string"},"minItems":4,"maxItems":4}
+        },
+        "additionalProperties": false
+      },
+      "QuestionList": {
+        "type": "object",
+        "required": ["exam","subject","targetId","questions"],
+        "properties": {
+          "exam": {"$ref":"#/components/schemas/Exam"},
+          "subject": {"$ref":"#/components/schemas/Subject"},
+          "targetId": {"type":"string"},
+          "questions": {"type":"array","items":{"$ref":"#/components/schemas/Question"}}
+        },
+        "additionalProperties": false
+      },
+      "QuestionDetail": {
+        "type": "object",
+        "required": ["set","question"],
+        "properties": {
+          "set": {"$ref":"#/components/schemas/PracticeSet"},
+          "question": {"$ref":"#/components/schemas/Question"}
+        },
+        "additionalProperties": false
+      },
+      "Answer": {
+        "type": "object",
+        "required": ["id","answer"],
+        "properties": {
+          "id": {"type":"string"},
+          "answer": {
+            "type": ["integer","null"],
+            "minimum": 0,
+            "maximum": 3,
+            "description": "Canonical index from 0 to 3, or null to skip."
+          },
+          "seconds": {"type":"integer","minimum":0,"maximum":86400}
+        },
+        "additionalProperties": true
+      },
+      "Submission": {
+        "type": "object",
+        "required": ["answers"],
+        "properties": {
+          "answers": {
+            "type": "array",
+            "items": {"$ref":"#/components/schemas/Answer"},
+            "minItems": 1,
+            "maxItems": 250,
+            "description": "One response per question ID, in the desired review order."
+          }
+        },
+        "additionalProperties": false
+      },
+      "ReviewedQuestion": {
+        "type": "object",
+        "required": [
+          "exam",
+          "subject",
+          "targetId",
+          "topic",
+          "id",
+          "difficulty",
+          "prompt",
+          "options",
+          "answer",
+          "seconds",
+          "status",
+          "key",
+          "solution"
+        ],
+        "properties": {
+          "exam": {"$ref":"#/components/schemas/Exam"},
+          "subject": {"$ref":"#/components/schemas/Subject"},
+          "targetId": {"type":"string"},
+          "topic": {"type":"string"},
+          "id": {"type":"string"},
+          "difficulty": {"$ref":"#/components/schemas/Difficulty"},
+          "prompt": {"type":"string"},
+          "options": {"type":"array","items":{"type":"string"},"minItems":4,"maxItems":4},
+          "answer": {"type":["integer","null"],"minimum":0,"maximum":3},
+          "seconds": {"type":"integer","minimum":0,"maximum":86400},
+          "status": {"type":"string","enum":["correct","wrong","skipped"]},
+          "key": {"type":"integer","minimum":0,"maximum":3},
+          "solution": {"type":"string"}
+        },
+        "additionalProperties": false
+      },
+      "Summary": {
+        "type": "object",
+        "required": ["n","correct","wrong","skipped","seconds","score","max","accuracy","gap"],
+        "properties": {
+          "n": {"type":"integer","minimum":0},
+          "correct": {"type":"integer","minimum":0},
+          "wrong": {"type":"integer","minimum":0},
+          "skipped": {"type":"integer","minimum":0},
+          "seconds": {"type":"integer","minimum":0},
+          "score": {"type":"integer"},
+          "max": {"type":"integer","minimum":0},
+          "accuracy": {"type":["integer","null"],"minimum":0,"maximum":100},
+          "gap": {"type":"integer","minimum":0}
+        },
+        "additionalProperties": false
+      },
+      "Attempt": {
+        "type": "object",
+        "required": ["exam","items","summary"],
+        "properties": {
+          "exam": {"$ref":"#/components/schemas/Exam"},
+          "items": {"type":"array","items":{"$ref":"#/components/schemas/ReviewedQuestion"}},
+          "summary": {"$ref":"#/components/schemas/Summary"}
+        },
+        "additionalProperties": false
+      },
+      "Error": {
+        "type": "object",
+        "required": ["error"],
+        "properties": {"error":{"type":"string"}},
+        "additionalProperties": false
+      }
+    }
+  }
+}

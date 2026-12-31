@@ -4,9 +4,9 @@
 
 **Released baseline** — [v0.4.0](https://github.com/GaneshRabade27/abhyas-nest/releases/tag/v0.4.0)
 
-**Development snapshot** — [v0.5.0-beta.1, core SDK and TypeScript](docs/SDK.md)
+**Development snapshot** — [v0.5.0-beta.2, local REST integration and question access](docs/API.md#local-practice-api)
 
-**Next proposed milestone** — v0.5.0-beta.2, local REST integration
+**Next proposed milestone** — v0.5.0-beta.3, analytics and planner integration
 
 The v0.5 goal is for a developer to integrate a practice session into another educational app without running the Abhyas Nest interface or relying on a hosted service.
 
@@ -53,11 +53,22 @@ Run `npm run check`, `npm test`, `npm run build` and `npm run test:pack`. The [S
 
 An npm account is unnecessary for local development. Choose the registry name and publishing owner before a public npm release. Keep credentials out of code and chat.
 
+## Beta 2 local REST integration and question access
+
+The [practice API](docs/API.md#local-practice-api) uses the beta 1 SDK on the existing local Node server. Run `npm start`, then `npm run example:rest` from another terminal. The [client](examples/practice-client.js) and [OpenAPI document](docs/practice.openapi.json) cover a complete self-study session.
+
+### Beta 2 acceptance checks
+
+- [x] Discover all three tracks, search and page through sets, select by subject, target ID and difficulty, and retrieve one question with its original set.
+- [x] Compare every exam-scoped set and its learner questions with the SDK. Keep keys and worked solutions out of these responses.
+- [x] Verify the same 3/12 and 12/12 NEET attempts over HTTP, through the SDK and with the existing grade route.
+- [x] Reject invalid filters, repeated question IDs and out-of-track IDs. Preserve loopback, host and origin checks, JSON limits, private profiles and v1 behaviour.
+- [x] Run the [HTTP tests](tests/practice-api.test.js) and verify the installed server and example client from the local archive with `npm run test:pack`.
+
 ## Later v0.5 milestones
 
 | Milestone | Deliverable | Evidence of completion |
 | --- | --- | --- |
-| beta.2 | Local REST integration and question access | Extend the existing [v1 API](docs/API.md) with documented discovery and filtering. Test SDK and HTTP results against the same fixtures. Preserve loopback and origin protections. |
 | beta.3 | Analytics and planner integration | Use synthetic attempts to compare mistake summaries, review dates and a seven-day plan against the [planner](docs/PLANNER.md). Keep learner data local by default. |
 | beta.4 | Embeddable practice widget | Run an accessible, mobile-friendly set inside a small host page. Test keyboard navigation, score events and independent widget instances. |
 | beta.5 | Developer playground and guides | Let a developer run working JavaScript and TypeScript examples, inspect responses and reproduce the setup from a clean checkout. |
