@@ -213,7 +213,7 @@ test('practice requests leave an existing profile and its revision untouched', a
 
 test('the OpenAPI example for every operation runs against the live local server', async () => {
   const base = new URL(spec.servers[0].url).pathname;
-  assert.equal(Object.keys(spec.paths).length, 5);
+  assert.equal(Object.keys(spec.paths).length, 6);
   for (const [template, operations] of Object.entries(spec.paths)) {
     for (const [method, operation] of Object.entries(operations)) {
       let route = base + template;
@@ -230,7 +230,42 @@ test('the OpenAPI example for every operation runs against the live local server
       const schema = spec.components.schemas[ref.split('/').at(-1)];
       const result = await res.json();
       assert.deepEqual(Object.keys(result).sort(), [...schema.required].sort());
-      if (body) assert.equal(result.summary.score, 3);
+      if (operation.operationId === 'gradePractice') assert.equal(result.summary.score, 3);
+      if (operation.operationId === 'analyzePractice') assert.equal(result.report.summary.score, 3);
     }
   }
+});
+
+test('local analytics match the SDK on all tracks without opening or changing a profile', async () => {
+  const input = spec.paths['/practice/{exam}/analytics'].post.requestBody.content['application/json'].example;
+  const state = origin + '/api/v1/state';
+  const initial = await fetch(state);
+  const cookie = initial.headers.get('set-cookie').split(';')[0];
+  const before = await initial.json();
+  for (const exam of ['jee', 'advanced', 'neet']) {
+    const route = '/' + exam + '/analytics';
+    const result = await call(route, post(input));
+    assert.deepEqual(result, createPractice(exam).analyze(input));
+    assert.deepEqual(await call(route, post(input, { cookie })), result);
+    assert.equal(result.reviews[0].inDays, -1);
+    assert.equal(result.reviews[1].inDays, 1);
+    assert.equal(result.plan.dates.length, 7);
+  }
+  assert.deepEqual(await (await fetch(state, { headers: { cookie } })).json(), before);
+});
+
+test('analytics require local JSON and reject bad history, cross-track inputs and malformed filters', async () => {
+  const route = '/neet/analytics';
+  const input = { attempts: [] };
+  await call(route, undefined, 405);
+  await call(route, post(input, { origin: 'https://example.com' }), 403);
+  await call(route, post(input, { 'sec-fetch-site': 'cross-site' }), 403);
+  await call(route, post(input, { 'Content-Type': 'text/plain' }), 415);
+  await call(route + '?days=7', post(input), 400);
+  await call('/invalid/analytics', post(input), 404);
+  await call('/neet/analytics/extra', post(input), 404);
+  for (const body of [null, {}, { ...input, days: 15 }, { ...input, settings: { minutes: 22 } },
+    { attempts: [{ uid: 'a', at: 1, exam: 'jee', answers: [{ id: 'p04-current-09', answer: 1 }] }] },
+    { attempts: [{ uid: 'a', at: 1, answers: [{ id: 'm04-t45-04-01', answer: null }] }] }
+  ]) await call(route, post(body), 400);
 });

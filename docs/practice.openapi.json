@@ -2,7 +2,7 @@
   "openapi": "3.1.0",
   "info": {
     "title": "Abhyas Nest local practice API",
-    "version": "0.5.0-beta.2",
+    "version": "0.5.0-beta.3",
     "description": "Built-in subject practice on loopback. Use the same browser origin or a local client. No profile or cookies are needed. For self-study only."
   },
   "servers": [{"url":"http://127.0.0.1:3847/api/v1"}],
@@ -175,6 +175,56 @@
           "200": {
             "description": "Worked review and practice score",
             "content": {"application/json":{"schema":{"$ref":"#/components/schemas/Attempt"}}}
+          },
+          "default": {"$ref":"#/components/responses/Error"}
+        }
+      }
+    },
+    "/practice/{exam}/analytics": {
+      "post": {
+        "operationId": "analyzePractice",
+        "summary": "Calculate a mistake report, review queue and seven-day plan without saving history",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "exam",
+            "required": true,
+            "schema": {"$ref":"#/components/schemas/Exam"},
+            "example": "neet"
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {"$ref":"#/components/schemas/AnalysisInput"},
+              "example": {
+                "now": 1798691400000,
+                "days": 7,
+                "settings": {"minutes":30,"target":"current"},
+                "attempts": [
+                  {
+                    "uid": "first",
+                    "at": 1798605000000,
+                    "answers": [
+                      {"id":"p04-current-09","answer":0,"seconds":72,"reason":"Calculation"},
+                      {"id":"p04-current-10","answer":null,"reason":"Time pressure"}
+                    ]
+                  },
+                  {
+                    "uid": "retry",
+                    "at": 1798691400000,
+                    "answers": [{"id":"p04-current-09","answer":1,"seconds":45}]
+                  }
+                ]
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Exam-specific analytics and seven days of study tasks. Day numbers use India calendar days.",
+            "content": {"application/json":{"schema":{"$ref":"#/components/schemas/StudyAnalysis"}}}
           },
           "default": {"$ref":"#/components/responses/Error"}
         }
@@ -371,6 +421,272 @@
         "type": "object",
         "required": ["error"],
         "properties": {"error":{"type":"string"}},
+        "additionalProperties": false
+      },
+      "StudyAnswer": {
+        "type": "object",
+        "required": ["id","answer"],
+        "properties": {
+          "id": {"type":"string"},
+          "answer": {"type":["integer","null"],"minimum":0,"maximum":3},
+          "seconds": {"type":"integer","minimum":0,"maximum":86400},
+          "reason": {"enum":["Concept","Calculation","Misread","Time pressure","Guess","Other"]}
+        },
+        "additionalProperties": false
+      },
+      "PracticeHistoryEntry": {
+        "type": "object",
+        "required": ["uid","at","answers"],
+        "properties": {
+          "uid": {"type":"string","pattern":"^[a-z0-9-]{1,64}$"},
+          "at": {"type":"integer","minimum":1,"maximum":8639999999999999},
+          "exam": {"$ref":"#/components/schemas/Exam"},
+          "answers": {"type":"array","items":{"$ref":"#/components/schemas/StudyAnswer"},"minItems":1,"maxItems":250}
+        },
+        "additionalProperties": false
+      },
+      "AnalysisInput": {
+        "type": "object",
+        "required": ["attempts"],
+        "properties": {
+          "attempts": {"type":"array","items":{"$ref":"#/components/schemas/PracticeHistoryEntry"}},
+          "now": {"type":"integer","minimum":1,"maximum":8639999999999999},
+          "days": {"enum":[7,30]},
+          "settings": {
+            "type": "object",
+            "required": [],
+            "properties": {
+              "minutes": {"type":"integer","minimum":15,"maximum":180,"multipleOf":15},
+              "weekdays": {
+                "type": "array",
+                "items": {"type":"integer","minimum":0,"maximum":6},
+                "uniqueItems": true,
+                "minItems": 1,
+                "maxItems": 7
+              },
+              "target": {"type":"string"},
+              "focus": {"type":"string"}
+            },
+            "additionalProperties": false
+          },
+          "syllabus": {
+            "type": "object",
+            "additionalProperties": {"type":"array","items":{"type":"string"},"uniqueItems":true}
+          },
+          "subtopics": {"type":"array","items":{"type":"string"},"uniqueItems":true}
+        },
+        "additionalProperties": false
+      },
+      "ReasonSummary": {
+        "type": "object",
+        "required": ["name","count","gap","tip"],
+        "properties": {
+          "name": {"enum":["Concept","Calculation","Misread","Time pressure","Guess","Other","Unlabelled"]},
+          "count": {"type":"integer","minimum":0},
+          "gap": {"type":"integer","minimum":0},
+          "tip": {"type":"string"}
+        },
+        "additionalProperties": false
+      },
+      "TopicSummary": {
+        "type": "object",
+        "required": [
+          "subject",
+          "topic",
+          "n",
+          "correct",
+          "wrong",
+          "skipped",
+          "seconds",
+          "score",
+          "max",
+          "accuracy",
+          "gap",
+          "missedSessions",
+          "lastMiss",
+          "medianSeconds",
+          "reasons",
+          "nodeId",
+          "firstStep"
+        ],
+        "properties": {
+          "subject": {"$ref":"#/components/schemas/Subject"},
+          "topic": {"type":"string"},
+          "n": {"type":"integer","minimum":0},
+          "correct": {"type":"integer","minimum":0},
+          "wrong": {"type":"integer","minimum":0},
+          "skipped": {"type":"integer","minimum":0},
+          "seconds": {"type":"integer","minimum":0},
+          "score": {"type":"integer"},
+          "max": {"type":"integer","minimum":0},
+          "accuracy": {"type":["integer","null"],"minimum":0,"maximum":100},
+          "gap": {"type":"integer","minimum":0},
+          "missedSessions": {"type":"integer","minimum":0},
+          "lastMiss": {
+            "type": "object",
+            "required": ["uid","at"],
+            "properties": {
+              "uid": {"type":"string","pattern":"^[a-z0-9-]{1,64}$"},
+              "at": {"type":"integer","minimum":1,"maximum":8639999999999999}
+            },
+            "additionalProperties": false
+          },
+          "medianSeconds": {"type":["integer","null"]},
+          "reasons": {"type":"array","items":{"$ref":"#/components/schemas/ReasonSummary"}},
+          "nodeId": {"type":["string","null"]},
+          "firstStep": {"type":["string","null"]}
+        },
+        "additionalProperties": false
+      },
+      "MistakeReport": {
+        "type": "object",
+        "required": [
+          "exam",
+          "days",
+          "today",
+          "summary",
+          "previous",
+          "accuracyChange",
+          "reasons",
+          "topics",
+          "repeated",
+          "bySubject"
+        ],
+        "properties": {
+          "exam": {"$ref":"#/components/schemas/Exam"},
+          "days": {"enum":[7,30]},
+          "today": {"type":"integer","minimum":0},
+          "summary": {"$ref":"#/components/schemas/Summary"},
+          "previous": {"$ref":"#/components/schemas/Summary"},
+          "accuracyChange": {"type":["integer","null"]},
+          "reasons": {"type":"array","items":{"$ref":"#/components/schemas/ReasonSummary"}},
+          "topics": {"type":"array","items":{"$ref":"#/components/schemas/TopicSummary"}},
+          "repeated": {"type":"integer","minimum":0},
+          "bySubject": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": ["subject","n","correct","wrong","skipped","seconds","score","max","accuracy","gap"],
+              "properties": {
+                "subject": {"$ref":"#/components/schemas/Subject"},
+                "n": {"type":"integer","minimum":0},
+                "correct": {"type":"integer","minimum":0},
+                "wrong": {"type":"integer","minimum":0},
+                "skipped": {"type":"integer","minimum":0},
+                "seconds": {"type":"integer","minimum":0},
+                "score": {"type":"integer"},
+                "max": {"type":"integer","minimum":0},
+                "accuracy": {"type":["integer","null"],"minimum":0,"maximum":100},
+                "gap": {"type":"integer","minimum":0}
+              },
+              "additionalProperties": false
+            }
+          }
+        },
+        "additionalProperties": false
+      },
+      "ReviewItem": {
+        "type": "object",
+        "required": ["uid","i","id","subject","topic","answer","seconds","status","due","inDays","stage","misses"],
+        "properties": {
+          "uid": {"type":"string","pattern":"^[a-z0-9-]{1,64}$"},
+          "i": {"type":"integer","minimum":0},
+          "id": {"type":"string"},
+          "subject": {"$ref":"#/components/schemas/Subject"},
+          "topic": {"type":"string"},
+          "answer": {"type":["integer","null"],"minimum":0,"maximum":3},
+          "seconds": {"type":"integer","minimum":0,"maximum":86400},
+          "reason": {"enum":["Concept","Calculation","Misread","Time pressure","Guess","Other"]},
+          "status": {"enum":["wrong","skipped"]},
+          "due": {"type":"integer","minimum":0},
+          "inDays": {"type":"integer"},
+          "stage": {"type":"integer","minimum":0},
+          "misses": {"type":"integer","minimum":0}
+        },
+        "additionalProperties": false
+      },
+      "StudyTask": {
+        "type": "object",
+        "required": ["key","kind","subject","topic","why","step"],
+        "properties": {
+          "key": {"type":"string"},
+          "kind": {"enum":["retry","learn","reflect","mixed"]},
+          "subject": {"$ref":"#/components/schemas/Subject"},
+          "topic": {"type":"string"},
+          "why": {"type":"string"},
+          "step": {"type":"string"},
+          "nodeId": {"type":["string","null"]},
+          "subtopicId": {"type":"string"},
+          "uid": {"type":"string","pattern":"^[a-z0-9-]{1,64}$"},
+          "refs": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": ["uid","i","id","label"],
+              "properties": {
+                "uid": {"type":"string","pattern":"^[a-z0-9-]{1,64}$"},
+                "i": {"type":"integer","minimum":0},
+                "id": {"type":"string"},
+                "label": {"type":"string"}
+              },
+              "additionalProperties": false
+            },
+            "minItems": 1,
+            "maxItems": 5
+          }
+        },
+        "additionalProperties": false
+      },
+      "StudyDay": {
+        "type": "object",
+        "required": ["day","active","minutes","tasks"],
+        "properties": {
+          "day": {"type":"integer","minimum":0},
+          "active": {"type":"boolean"},
+          "minutes": {"type":"integer","minimum":0},
+          "tasks": {"type":"array","items":{"$ref":"#/components/schemas/StudyTask"}}
+        },
+        "additionalProperties": false
+      },
+      "WeeklyPlan": {
+        "type": "object",
+        "required": ["exam","today","settings","dates","remainingReviews"],
+        "properties": {
+          "exam": {"$ref":"#/components/schemas/Exam"},
+          "today": {"type":"integer","minimum":0},
+          "settings": {
+            "type": "object",
+            "required": ["minutes","weekdays","target","day","completed"],
+            "properties": {
+              "minutes": {"type":"integer","minimum":15,"maximum":180,"multipleOf":15},
+              "weekdays": {
+                "type": "array",
+                "items": {"type":"integer","minimum":0,"maximum":6},
+                "uniqueItems": true,
+                "minItems": 1,
+                "maxItems": 7
+              },
+              "target": {"type":"string"},
+              "focus": {"type":"string"},
+              "day": {"const":0},
+              "completed": {"type":"array","maxItems":0}
+            },
+            "additionalProperties": false
+          },
+          "dates": {"type":"array","items":{"$ref":"#/components/schemas/StudyDay"},"minItems":7,"maxItems":7},
+          "remainingReviews": {"type":"integer","minimum":0}
+        },
+        "additionalProperties": false
+      },
+      "StudyAnalysis": {
+        "type": "object",
+        "required": ["exam","report","reviews","plan"],
+        "properties": {
+          "exam": {"$ref":"#/components/schemas/Exam"},
+          "report": {"$ref":"#/components/schemas/MistakeReport"},
+          "reviews": {"type":"array","items":{"$ref":"#/components/schemas/ReviewItem"}},
+          "plan": {"$ref":"#/components/schemas/WeeklyPlan"}
+        },
         "additionalProperties": false
       }
     }

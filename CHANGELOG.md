@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.5.0-beta.3 · Development snapshot
+
+- Add `practice.analyze` and the [local practice analytics endpoint](docs/API.md#practice-analytics) with typed results for mistakes, spaced reviews and seven days of study tasks.
+- Regrade timestamped choices locally using the existing banks and planner. Keep practice calculations independent of saved profiles.
+- Extend the offline SDK example with review dates, adjustable study time and an in-memory history. Check the [synthetic examples](examples/analytics.js) against the original scheduler.
+
 ## 0.5.0-beta.2 · Development snapshot
 
 - Add five [practice API operations](docs/API.md#local-practice-api) for discovery, ranked set search and pagination, question selection, exact retries and worked grading.

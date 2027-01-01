@@ -1,4 +1,5 @@
 // Internal catalog shared by the SDK, server and build tools. Never cache learner input here.
+import { check, grade } from './index.js';
 import { courses } from './catalog.js';
 import { practiceDirectory } from './practice.js';
 import { makePhysicsBank } from './physics.js';
@@ -33,3 +34,14 @@ export function directoryFor(course) {
 
 // Keep lookup failures distinct from invalid filters without coupling the SDK to HTTP.
 export class PracticeLookupError extends Error {}
+
+// Use the same canonical grading path for submission and historical analysis.
+export function gradePractice(course, answers) {
+  check(Array.isArray(answers) && answers.length > 0 && answers.length <= 250, 'Choose 1–250 questions.');
+  // Reject holes too. Array.map would silently skip them when grading.
+  for (const row of answers) {
+    check(typeof row?.id === 'string', 'Each response needs a question ID.');
+    check(row.seconds !== null, 'Invalid duration.');
+  }
+  return grade([], course.exam, answers, directoryFor(course));
+}

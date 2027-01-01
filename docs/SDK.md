@@ -1,4 +1,4 @@
-# Practice SDK · v0.5.0-beta.2
+# Practice SDK · v0.5.0-beta.3
 
 Use `abhyas-nest/sdk` to run subject practice inside another app. The ES module uses the same exam maps, generators, search and scoring as v0.4.0. It runs synchronously without a DOM, filesystem, SQLite database, account or network connection. The SDK stores no attempts.
 
@@ -34,7 +34,7 @@ The IDs are `p04-current-08`, `p04-current-09` and `p04-current-10`, in that ord
 Run `npm pack` in the checkout. In a separate project, install the resulting local archive. Use an ES module such as `practice.mjs` or set `"type": "module"` in the host package.
 
 ```sh
-npm install --offline /path/to/abhyas-nest-0.5.0-beta.2.tgz
+npm install --offline /path/to/abhyas-nest-0.5.0-beta.3.tgz
 ```
 
 The package has no runtime dependencies. The beta uses local distribution. No registry account is needed. For TypeScript, use modern package exports resolution such as `NodeNext`. The [declarations](../core/sdk.d.ts) expose exam-specific subjects, response options, learner questions and reviewed questions.
@@ -102,6 +102,58 @@ Submit 1–250 distinct responses from the selected exam. Each requires a questi
 Each reviewed item adds `answer`, `seconds`, `status` (correct, wrong or skipped), `key` and `solution`. The summary includes `n`, `correct`, `wrong`, `skipped`, `seconds`, `score`, `max`, `accuracy` and `gap`. Practice scoring is +4, −1 and 0 respectively. Accuracy is a rounded percentage among answered questions or null when all were skipped. Gap is the difference between maximum and earned marks.
 
 **Use for self-study.** Discovery and learner questions omit keys and solutions. Offline assets still contain them, and any caller can submit a skip to read a solution. This cannot protect answers in a secure exam. Difficulty is estimated and teacher review is pending. Keep learner records local by default. See the [review limits](AI-REVIEW.md) and [exam scope](SUBTOPICS.md).
+
+## Practice analytics
+
+Use `practice.analyze(input)` to turn one learner's practice attempts into a mistake report, a review queue and a seven-day study plan. The SDK runs locally and retains no history. Keep the original **choices** you passed to `submit` in your own app. The analytics method grades them again with the same exam-specific bank.
+
+Run `npm run example:analytics` for the [synthetic NEET example](../examples/analytics.js). In the [offline demo](../examples/sdk-browser.html), submit three responses, try again and change the daily budget to see the schedule update. The demo keeps attempts in memory until reload.
+
+```js
+import { createPractice } from 'abhyas-nest/sdk'
+
+const practice = createPractice('neet')
+const now = Date.parse('2026-12-31T10:00:00+05:30')
+const input = {
+  now, days: 7, settings: { target: 'current', minutes: 30 },
+  attempts: [
+    { uid: 'first', at: now - 86400000, answers: [
+      { id: 'p04-current-09', answer: 0, seconds: 72, reason: 'Calculation' },
+      { id: 'p04-current-10', answer: null, reason: 'Time pressure' }
+    ] },
+    { uid: 'retry', at: now, answers: [{ id: 'p04-current-09', answer: 1, seconds: 45 }] }
+  ]
+}
+const { report, reviews, plan } = practice.analyze(input)
+console.log(report.summary.score, report.summary.max) // 3 12
+console.log(reviews.map(r => [r.id, r.inDays])) // [['p04-current-10', -1], ['p04-current-09', 1]]
+console.log(plan.dates[0].tasks[0].kind) // retry
+```
+
+The skipped question was due yesterday. The correct retry moves the other question to 1 January 2027. Both original misses still count in the period report, leaving a nine-mark gap. A second response is a new attempt, so its score also counts.
+
+### Input fields
+
+| Field | Behaviour |
+| --- | --- |
+| `attempts` | Required array for one exam and learner. An empty list gives a starting plan. Keep the history needed for unresolved reviews, even before the report window. |
+| `attempts[].uid` | Stable, unique attempt ID, 1–64 lowercase letters, digits or hyphens. Use a synthetic reference without a learner's identity. |
+| `attempts[].at` | Positive epoch milliseconds at submission. Events are processed chronologically, preserving input order for ties. The optional attempt `exam` must match the SDK instance. |
+| `attempts[].answers` | 1–250 distinct responses within each attempt. Supply `id`, `answer` and optionally `seconds` using the [same grading rules](#grade-and-review). A miss can have a `reason` of Concept, Calculation, Misread, Time pressure, Guess or Other. Correct responses ignore valid tags. |
+| `now` | Optional positive epoch milliseconds, defaulting to the current time. Later submissions are validated and excluded from all three outputs. |
+| `days` | 7 or 30, default 30. Affects the mistake report and its comparison period. The planner always prioritises the last 30 days. |
+| `settings` | Optional daily `minutes` from 15 to 180 in steps of 15, distinct `weekdays` from 0 (Sunday) to 6, syllabus topic `target` and directly matched subtopic `focus`. Defaults to 45 minutes every day. Use a set's `nodeId` for the topic target. |
+| `syllabus`, `subtopics` | Optional completed skill strings by topic ID and completed subtopic ID array for this exam. Use the checklist fields from the [syllabus graph](API.md#syllabus-graphs). |
+
+Use the narrow input above. The SDK rejects unknown fields, duplicate attempt IDs, invalid settings and out-of-track questions. Avoid sending a full review, a backup or personal notes. This calculation is for built-in subject practice. For a complete local profile with imported mocks and daily block progress, use the existing [profile planner](PLANNER.md#developer-notes).
+
+### Reading the result
+
+- `report` compares the chosen period with the preceding period of equal length. An empty or all-skipped window has null accuracy. The report counts repeat misses by distinct sessions, groups reasons and shows the median positive duration for missed questions.
+- `reviews` includes all outstanding misses, even outside the report window. A negative `inDays` means overdue, zero means today and positive values count days until review. The original miss remains in the queue as correct retries advance its stage. Open the original set with `practice.setForQuestion(review.id)`.
+- `plan.dates` covers today and six more India calendar days. Each task occupies 15 minutes. Rest days contain no tasks. Retry blocks carry the original question IDs in `refs`. Use those IDs for retries because topic titles can repeat. `remainingReviews` counts unscheduled reviews. Future tasks are suggestions and grant no credit.
+
+The engine uses India calendar day numbers for `today`, `due` and `day`. To format a day number as a calendar label, use `new Date(day * 86400000).toISOString().slice(0, 10)`. It already encodes the local day. See the [planner rules](PLANNER.md) for scheduling details. TypeScript callers can import `AnalysisInput`, `StudyAnalysis` and `StudyTask` from `abhyas-nest/sdk`.
 
 ## Verify an integration
 

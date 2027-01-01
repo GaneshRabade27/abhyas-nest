@@ -6,7 +6,7 @@ Abhyas Nest is an MIT-licensed, English-language study app and collection of reu
 
 ## Start here
 
-The live student app is **v0.4.0**. This development branch adds **v0.5.0-beta.2**, a [local practice API](docs/API.md#local-practice-api) backed by the [JavaScript SDK](docs/SDK.md). Before making changes, compare the current branch, [package version and exports](package.json), [changelog](CHANGELOG.md) and open pull requests. The next proposed milestone is [beta 3 analytics and planner integration](ROADMAP.md#later-v05-milestones).
+The live student app is **v0.4.0**. This development branch adds **v0.5.0-beta.3**, with [analytics and planning](docs/SDK.md#practice-analytics) in the SDK and [local API](docs/API.md#practice-analytics). Before making changes, compare the current branch, [package version and exports](package.json), [changelog](CHANGELOG.md) and open pull requests. The next proposed milestone is [beta 4 embeddable practice widget](ROADMAP.md#later-v05-milestones).
 
 | Version | Scope |
 | --- | --- |
@@ -16,6 +16,7 @@ The live student app is **v0.4.0**. This development branch adds **v0.5.0-beta.2
 | [v0.4.0](https://github.com/GaneshRabade27/abhyas-nest/pull/2) | Four subject banks, search, exact-set retries, grading and review reports |
 | v0.5.0-beta.1 | Offline practice SDK, typed consumers, worked review and exact-set retries |
 | v0.5.0-beta.2 | Local practice discovery, filtering, question lookup and worked grading |
+| v0.5.0-beta.3 | Local attempt analysis, review dates and seven-day planning |
 
 ## What a learner can practise
 
@@ -44,6 +45,7 @@ The [scope notes](docs/SUBTOPICS.md) describe the sources used for 2027 preparat
 | Edit the student experience | [Web app](web/app.js), [map](web/map.js) and [planner UI](web/plan.js) |
 | Use the practice SDK | [SDK](core/sdk.js), [types](core/sdk.d.ts), [guide](docs/SDK.md) and [package check](tools/test-package.js) |
 | Run integrations | [Local API](docs/API.md), [server](server.js), [practice routes](server/practice.js) and [example](examples/practice-client.js) |
+| Analyse timestamped practice | [Analytics](core/analytics.js), [planner rules](docs/PLANNER.md) and [example](examples/analytics.js) |
 | Share generated banks | [Practice data](core/practice-data.js) supplies the SDK, build tools and server |
 | Rebuild the standalone app | [Build script](tools/build.js) generates `dist/index.html` from source |
 
@@ -66,6 +68,7 @@ npm run check
 npm test
 npm run build
 npm run example:sdk
+npm run example:analytics
 npm run test:pack
 ```
 

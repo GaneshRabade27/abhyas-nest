@@ -32,6 +32,12 @@ try {
     ['p04-current-08 correct', 'p04-current-09 wrong', 'p04-current-10 skipped']);
   console.log(pack.filename, 'passed the clean JavaScript consumer.');
 
+  const analysis = run(['node_modules/abhyas-nest/examples/analytics.js']);
+  assert.match(analysis, /Practice score 3\/12/);
+  assert.match(analysis, /Review p04-current-09 due 2027-01-01/);
+  assert.equal(analysis.match(/^\d{4}-\d{2}-\d{2} 30 min /gm)?.length, 7);
+  console.log('Installed analytics example returned the expected review date and seven-day plan.');
+
   // Start the installed server with an in-memory profile store and a free loopback port.
   const installed = join(consumer, 'node_modules', pack.name);
   const { makeServer } = await import(pathToFileURL(join(installed, 'server.js')));

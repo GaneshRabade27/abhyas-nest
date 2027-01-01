@@ -4,7 +4,7 @@ Abhyas Nest is an open-source syllabus explorer and practice app for JEE Main Pa
 
 [Student guide](START-HERE.md) · [Curriculum index](docs/SYLLABUS.md) · [Local API](docs/API.md) · [Contributing](CONTRIBUTING.md) · [Pilot plan](docs/PILOT.md)
 
-[Project context](PROJECT_CONTEXT.md) · [Practice SDK](docs/SDK.md) · [Practice REST API](docs/API.md#local-practice-api) · [Integration roadmap](ROADMAP.md)
+[Project context](PROJECT_CONTEXT.md) · [Practice SDK](docs/SDK.md) · [Analytics](docs/SDK.md#practice-analytics) · [Practice REST API](docs/API.md#local-practice-api) · [Integration roadmap](ROADMAP.md)
 
 ## Live student app · v0.4.0
 
@@ -67,7 +67,20 @@ The starter bank contains 64 original single-correct questions in English across
 
 Import de-identified results from a mock to see where you lost marks. Review missed questions in the mistake book. Teachers can add original questions using the [pack format](docs/API.md). Progress checklists and practice scores are independent.
 
-## Local practice REST API · v0.5.0-beta.2
+## Analytics and planner integration · v0.5.0-beta.3
+
+Use `practice.analyze({ attempts, days: 7 })` or `POST /api/v1/practice/{exam}/analytics` to turn timestamped practice responses into a mistake report, a review queue and a seven-day study plan. The SDK works offline. The HTTP route runs on the local server. Neither stores your attempts.
+
+```sh
+npm run example:analytics
+npm run build
+```
+
+Open `dist/sdk-example.html`, answer the three questions and select **Check answers**. Under **Your study week**, change the daily budget or open a date to see its tasks. Try the set again to see how correct retries move the next review. Reloading clears the demo's history.
+
+[Input and output guide](docs/SDK.md#practice-analytics) · [HTTP example](docs/API.md#practice-analytics) · [Planner rules](docs/PLANNER.md) · [Synthetic example](examples/analytics.js)
+
+## Local practice REST API
 
 Connect another application to the Node server over loopback. Run `npm start` in one terminal, then run this example in a second terminal from the same directory.
 

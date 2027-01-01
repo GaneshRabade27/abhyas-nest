@@ -4,9 +4,9 @@
 
 **Released baseline** — [v0.4.0](https://github.com/GaneshRabade27/abhyas-nest/releases/tag/v0.4.0)
 
-**Development snapshot** — [v0.5.0-beta.2, local REST integration and question access](docs/API.md#local-practice-api)
+**Development snapshot** — [v0.5.0-beta.3, analytics and planner integration](docs/SDK.md#practice-analytics)
 
-**Next proposed milestone** — v0.5.0-beta.3, analytics and planner integration
+**Next proposed milestone** — v0.5.0-beta.4, embeddable practice widget
 
 The v0.5 goal is for a developer to integrate a practice session into another educational app without running the Abhyas Nest interface or relying on a hosted service.
 
@@ -65,11 +65,21 @@ The [practice API](docs/API.md#local-practice-api) uses the beta 1 SDK on the ex
 - [x] Reject invalid filters, repeated question IDs and out-of-track IDs. Preserve loopback, host and origin checks, JSON limits, private profiles and v1 behaviour.
 - [x] Run the [HTTP tests](tests/practice-api.test.js) and verify the installed server and example client from the local archive with `npm run test:pack`.
 
+## Beta 3 analytics and planner integration
+
+The [SDK](docs/SDK.md#practice-analytics) and [local HTTP route](docs/API.md#practice-analytics) accept the same timestamped practice responses. Run `npm run example:analytics` or try the offline example after `npm run build`.
+
+### Beta 3 acceptance checks
+
+- [x] Use synthetic attempts on all tracks to [compare mistake summaries, review dates and the full week](tests/analytics.test.js) with the existing engine.
+- [x] Verify 7-day and 30-day comparisons, India day boundaries, early retries, the 1/3/7-day schedule, checked skills, rest days and study budgets.
+- [x] Regrade raw choices, preserve question IDs and keep analysis local without storing requests or changing a learner profile.
+- [x] Compare SDK and HTTP output, check TypeScript and test the offline page on desktop and narrow screens.
+
 ## Later v0.5 milestones
 
 | Milestone | Deliverable | Evidence of completion |
 | --- | --- | --- |
-| beta.3 | Analytics and planner integration | Use synthetic attempts to compare mistake summaries, review dates and a seven-day plan against the [planner](docs/PLANNER.md). Keep learner data local by default. |
 | beta.4 | Embeddable practice widget | Run an accessible, mobile-friendly set inside a small host page. Test keyboard navigation, score events and independent widget instances. |
 | beta.5 | Developer playground and guides | Let a developer run working JavaScript and TypeScript examples, inspect responses and reproduce the setup from a clean checkout. |
 | v0.5.0 | Release review and distribution | Test the release artifact, document upgrades and review limits, verify the offline app and publish release notes. Treat npm distribution as a separate publishing decision. |

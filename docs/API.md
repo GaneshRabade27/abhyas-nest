@@ -6,7 +6,7 @@ For offline use in a JavaScript or TypeScript application, start with the [pract
 
 ## Local practice API
 
-**Added in v0.5.0-beta.2.** Run `npm start` from the project root with Node.js 22.13 or later. In another terminal, run `npm run example:rest`. The [example client](../examples/practice-client.js) uses only HTTP. The [OpenAPI 3.1 document](practice.openapi.json) describes the five new operations and includes example requests.
+**v0.5.0-beta.3.** Run `npm start` from the project root with Node.js 22.13 or later. In another terminal, run `npm run example:rest`. The [example client](../examples/practice-client.js) uses only HTTP. The [OpenAPI 3.1 document](practice.openapi.json) describes all six practice operations and includes example requests.
 
 The base URL is `http://127.0.0.1:3847/api/v1/practice`. Use the same `PORT` for both commands if you change it. GitHub Pages and the standalone student file do not start a server. Local applications can connect over loopback. Browser clients must use the server's own origin, including its port. A browser on another origin can use the in-process SDK.
 
@@ -21,6 +21,7 @@ The new routes read only the built-in subject banks. They ignore profile cookies
 | `GET /{exam}/questions` | Required `subject` and `targetId`, optional `difficulty` and `limit` | `exam`, `subject`, `targetId` and learner `questions` in canonical order |
 | `GET /{exam}/questions/{id}` | A question ID in this exam | The learner `question` and its original `set` with chapter and target ID |
 | `POST /{exam}/grade` | JSON object containing only `answers` | The SDK attempt with `exam`, reviewed `items` in input order and `summary` |
+| `POST /{exam}/analytics` | Practice attempts, optional report window and study settings | `exam`, `report`, `reviews` and a seven-day `plan` |
 
 Use the exact returned subject names, including `Mathematics` on the two JEE tracks and `Biology` on NEET. A search checks words across the title, subject, chapter, Biology branch and scope. Exact title matches come first. A missing or blank query lists all matching sets in directory order. No matches returns HTTP 200 and an empty array.
 
@@ -48,6 +49,18 @@ The expected score is **3/12** with one correct, one wrong and one skipped. The 
 
 Submit 1–250 distinct built-in question IDs for the chosen exam. Each response requires `id` and `answer`. Use the original option index 0–3, or `null` to include a skip. Optional `seconds` is an integer from 0 to 86,400. Only submitted rows count toward the maximum. The server checks the entire submission before returning any answers. Each reviewed item adds `status`, `answer`, `seconds`, `key` and `solution` to the learner question. See [SDK grading](SDK.md#grade-and-review) for the score summary.
 
+### Practice analytics
+
+`POST /api/v1/practice/{exam}/analytics` takes the [same input as the SDK](SDK.md#practice-analytics). Use synthetic attempt IDs, epoch milliseconds and each original answer. The route regrades the responses, ignores the profile cookie and saves nothing. It returns the current and previous mistake summaries, all outstanding review dates and a seven-day plan. The result contains performance data. Keep it private.
+
+```sh
+curl -sS 'http://127.0.0.1:3847/api/v1/practice/neet/analytics' \
+  -H 'Content-Type: application/json' \
+  -d '{"now":1798691400000,"days":7,"settings":{"minutes":30,"target":"current"},"attempts":[{"uid":"first","at":1798605000000,"answers":[{"id":"p04-current-09","answer":0,"seconds":72,"reason":"Calculation"},{"id":"p04-current-10","answer":null,"reason":"Time pressure"}]},{"uid":"retry","at":1798691400000,"answers":[{"id":"p04-current-09","answer":1,"seconds":45}]}]}'
+```
+
+Expect a 3/12 score, one overdue item and another due tomorrow. The existing `GET /api/v1/planner/{exam}` reads a saved local profile with a cookie and still uses a 30-day report.
+
 ### Errors
 
 Errors use a JSON object with a single `error` message. For example, `GET /api/v1/practice/neet/sets?limit=0` returns HTTP 400 and `{"error":"Use a positive integer for limit."}`.
@@ -59,7 +72,7 @@ Errors use a JSON object with a single `error` message. For example, `GET /api/v
 | 404 | Unknown route, exam, target or question for the selected track |
 | 405 | Unsupported method on a known route. Check the `Allow` header. |
 | 413 | Request body exceeds 4,000,000 bytes |
-| 415 | The grade request needs `Content-Type: application/json` |
+| 415 | Grade and analytics requests need `Content-Type: application/json` |
 
 ### Compatibility
 

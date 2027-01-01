@@ -41,13 +41,13 @@ export async function practiceRequest(req) {
     };
   }
 
-  const match = /^\/api\/v1\/practice\/([a-z]+)\/(sets|questions|grade)(?:\/([a-z0-9._-]+))?$/.exec(pathname);
+  const match = /^\/api\/v1\/practice\/([a-z]+)\/(sets|questions|grade|analytics)(?:\/([a-z0-9._-]+))?$/.exec(pathname);
   if (!match) throw new RequestError(404, 'Unknown practice route.');
   const [, exam, resource, id] = match;
   const practice = practices.get(exam);
   if (!practice) throw new RequestError(404, 'Unknown exam. Choose jee, advanced or neet.');
   if (id && resource !== 'questions') throw new RequestError(404, 'Unknown practice route.');
-  requireMethod(req, resource === 'grade' ? 'POST' : 'GET');
+  requireMethod(req, resource === 'grade' || resource === 'analytics' ? 'POST' : 'GET');
 
   if (resource === 'sets') {
     const { offset = 0, limit, ...search } = filters(searchParams, ['subject', 'query', 'limit', 'offset']);
@@ -72,6 +72,7 @@ export async function practiceRequest(req) {
 
   filters(searchParams, []);
   const body = await readJson(req);
+  if (resource === 'analytics') return practice.analyze(body);
   check(Array.isArray(body?.answers) && Object.keys(body).length === 1, 'Supply a JSON object with only an answers array.');
   return practice.submit(body.answers);
 }

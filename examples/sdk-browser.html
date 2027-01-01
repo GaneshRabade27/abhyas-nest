@@ -26,7 +26,7 @@
   #options { display:grid; grid-template-columns:1fr 1fr; gap:12px }
   label, button { font:inherit; cursor:pointer; border-radius:12px; padding:12px 18px; font-weight:600 }
   label { display:flex; align-items:center; gap:12px; border:1px solid #bfcde2 }
-  label:has(:checked) { border-color:#2452de; background:#eef4ff; color:#173fae }
+  #options label:has(:checked) { border-color:#2452de; background:#eef4ff; color:#173fae }
   input { margin:0; width:18px; height:18px; accent-color:#2452de }
   button { background:#2452dc; color:white; border:0; font-size:15px }
   button:hover { background:#193eac }
@@ -40,6 +40,23 @@
   details { border-top:1px solid #dbe3ef; padding:14px 0 }
   summary { font-weight:650; cursor:pointer }
   #retry { margin-top:12px }
+  #study { margin-top:16px }
+  #study h2 { font-size:22px }
+  #study .row { flex-wrap:wrap }
+  #study label { padding:0; border:0; font-size:14px; font-weight:500; gap:6px }
+  select { background:#f5f8ff; color:#193eac; border:1px solid #bfceeb; padding:8px; border-radius:8px; font:inherit }
+  #summary { display:grid; grid-template-columns:repeat(3,1fr); gap:8px; margin:16px 0; background:#edf7f6; padding:14px 8px; border-radius:10px; text-align:center }
+  #summary dt { color:#395969; font-size:13px }
+  #summary dd { margin:0; font-size:21px; font-weight:700; color:#075b5a }
+  #upcoming { font-size:14px; color:#385170 }
+  #week { margin-top:16px }
+  #week summary { display:flex; align-items:center; gap:12px; font-size:15px }
+  #week summary::after { content:'+'; color:#2452dc; font-size:18px }
+  #week details[open] summary::after { content:'−' }
+  #week small { margin-left:auto; font-weight:500 }
+  #week ol { padding-left:22px; font-size:15px; margin-bottom:0 }
+  #week li + li { margin-top:10px }
+  #week li span { display:block; color:#536583; font-size:14px }
   @media (max-width:540px) {
     main { padding:0 12px 20px }
     header { padding:16px 4px; margin-bottom:22px }
@@ -79,6 +96,27 @@
     <div id="solutions"></div>
     <button id="retry">Try this set again</button>
   </section>
+  <section id="study" aria-labelledby="study-title" hidden>
+    <div class="row">
+      <h2 id="study-title">Your study week</h2>
+      <label>Report <select id="period"><option value="7">Last 7 days</option><option value="30">Last 30 days</option></select></label>
+    </div>
+    <dl id="summary" aria-live="polite">
+      <div><dt>Accuracy</dt><dd id="accuracy"></dd></div>
+      <div><dt>Marks missed</dt><dd id="gap"></dd></div>
+      <div><dt>Due now</dt><dd id="due"></dd></div>
+    </dl>
+    <p id="upcoming"></p>
+    <div class="row">
+      <label>Daily budget <select id="budget">
+        <option value="15">15 min</option><option value="30" selected>30 min</option>
+        <option value="45">45 min</option><option value="60">60 min</option>
+      </select></label>
+      <small>15 min per task · India time</small>
+    </div>
+    <div id="week"></div>
+    <small>Includes retries on this page. Reload to clear your practice history.</small>
+  </section>
   <footer>+4 correct · −1 incorrect · 0 skipped<br>Leave a question blank to skip it. Answers stay on this page.</footer>
 </main>
 <script type="module">
@@ -88,6 +126,7 @@ const practice = createPractice('neet');
 const [set] = practice.findSets({ subject: 'Physics', query: 'Current electricity', limit: 1 });
 const questions = practice.getQuestions(set, { difficulty: 'Hard' });
 const choices = questions.map(() => null);
+const attempts = [];
 const $ = selector => document.querySelector(selector);
 let index = 0;
 $('#title').textContent = set.title;
@@ -113,9 +152,51 @@ function showQuestion() {
   $('#next').textContent = index === questions.length - 1 ? 'Check answers' : 'Next question';
 }
 
+const dateLabel = new Intl.DateTimeFormat('en-IN', {
+  timeZone: 'UTC', weekday: 'short', month: 'short', day: 'numeric'
+});
+function showPlan() {
+  const { report, reviews, plan } = practice.analyze({
+    attempts, days: Number($('#period').value),
+    settings: { target: set.nodeId, minutes: Number($('#budget').value) }
+  });
+  const accuracy = report.summary.accuracy;
+  $('#accuracy').textContent = accuracy === null ? '—' : accuracy + '%';
+  $('#gap').textContent = report.summary.gap;
+  $('#due').textContent = reviews.filter(r => r.inDays <= 0).length;
+  $('#upcoming').textContent = reviews.length ? reviews.map(r => {
+    const number = questions.findIndex(q => q.id === r.id) + 1;
+    return 'Q' + number + ' · ' + (r.inDays <= 0 ? 'Due now' : dateLabel.format(r.due * 86400000));
+  }).join('   /   ') : 'No pending reviews. Continue with the next study task.';
+  $('#week').replaceChildren();
+  for (const date of plan.dates) {
+    const details = document.createElement('details');
+    details.open = date.day === plan.today;
+    const heading = document.createElement('summary');
+    const duration = document.createElement('small');
+    duration.textContent = date.minutes + ' min';
+    heading.append((details.open ? 'Today · ' : '') + dateLabel.format(date.day * 86400000), duration);
+    const list = document.createElement('ol');
+    for (const task of date.tasks) {
+      const li = document.createElement('li');
+      const step = document.createElement('span');
+      step.textContent = task.step;
+      li.append(task.topic, step);
+      list.append(li);
+    }
+    details.append(heading, list);
+    $('#week').append(details);
+  }
+  $('#study').hidden = false;
+}
+$('#period').onchange = showPlan;
+$('#budget').onchange = showPlan;
+
 function showReview() {
   const answers = questions.map(({ id }, i) => ({ id, answer: choices[i] }));
   const { summary, items } = practice.submit(answers);
+  attempts.push({ uid: 'attempt-' + attempts.length, at: Date.now(), answers });
+  showPlan();
   $('#score').textContent = 'Score ' + summary.score + '/' + summary.max;
   $('#counts').textContent = [summary.correct + ' correct', summary.wrong + ' wrong', summary.skipped + ' skipped'].join(' · ');
   $('#solutions').replaceChildren();
@@ -153,6 +234,7 @@ $('#retry').onclick = () => {
   choices.fill(null);
   $('#solutions').replaceChildren();
   $('#review').hidden = true;
+  $('#study').hidden = true;
   $('#practice').hidden = false;
   goTo(0);
 };

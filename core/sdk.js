@@ -1,8 +1,9 @@
 // Browser-safe, synchronous practice. Only the generated content is cached.
 import { courses } from './catalog.js';
-import { check, grade, summarize } from './index.js';
+import { check, summarize } from './index.js';
 import { findPracticeSets } from './practice.js';
-import { bankFor, directoryFor, PracticeLookupError } from './practice-data.js';
+import { analyzePractice } from './analytics.js';
+import { bankFor, directoryFor, gradePractice, PracticeLookupError } from './practice-data.js';
 
 function checkFilters(filters, allowed) {
   check(filters && typeof filters === 'object' && !Array.isArray(filters), 'Expected a filter object.');
@@ -69,14 +70,8 @@ export function createPractice(exam) {
   }
 
   function submit(answers) {
-    check(Array.isArray(answers) && answers.length > 0 && answers.length <= 250, 'Choose 1–250 questions.');
-    // Reject holes too. Array.map would silently skip them when grading.
-    for (const row of answers) {
-      check(typeof row?.id === 'string', 'Each response needs a question ID.');
-      check(row.seconds !== null, 'Invalid duration.');
-    }
+    const grades = gradePractice(course, answers);
     const directory = directoryFor(course);
-    const grades = grade([], exam, answers, directory);
     const items = grades.map(item => {
       const q = directory.byId.get(item.id);
       const { target } = directory.byQuestion.get(item.id);
@@ -85,5 +80,8 @@ export function createPractice(exam) {
     return { exam, items, summary: summarize(grades) };
   }
 
-  return { exam, listSubjects: () => [...course.subjects], findSets, getQuestions, setForQuestion, submit };
+  return {
+    exam, listSubjects: () => [...course.subjects], findSets, getQuestions, setForQuestion, submit,
+    analyze: input => analyzePractice(course, input)
+  };
 }

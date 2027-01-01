@@ -30,6 +30,12 @@ Each exam has independent settings. A day can have 15 to 180 minutes in 15-minut
 4. Rotate subjects and prefer partially studied material that fits the prerequisite sequence. A fully checked syllabus can lead to a short mixed practice suggestion. There is no obligation to fill every minute.
 5. Upcoming days are projections. The learner marks blocks for today. A quiz submitted on the same day from the planner records the block automatically. **Undo** removes the block record only. A recorded block never changes a grade or awards syllabus mastery. Update the syllabus checklist and use **Mark revised** separately for paper-based retries.
 
+## Practice integration
+
+For built-in practice in another app, pass the learner's timestamped choices to [practice.analyze](SDK.md#practice-analytics) or the [local analytics endpoint](API.md#practice-analytics). These entry points call the same mistake report, review queue and seven-day planner. Both accept optional checklist progress for the selected exam. They keep no history across calls. Use a stable attempt ID and include all relevant sessions on each call, including old unresolved mistakes.
+
+The SDK demo uses only its current page's history. Run `npm run example:analytics` for an example with fixed dates and synthetic responses.
+
 ## Developer notes
 
 - `mistakeReport(state, course, now, days)` takes epoch milliseconds. It returns two summaries, the change in accuracy, topic-level counts, median times for missed items, explained reason totals, subject summaries and the number of topics missed in multiple sessions.

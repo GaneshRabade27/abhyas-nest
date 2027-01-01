@@ -30,7 +30,8 @@ function inlineModules(files) {
 }
 
 export function buildSdkExample() {
-  const source = inlineModules(['core/index.js', ...practiceSources, 'core/catalog.js', 'core/practice-data.js', 'core/sdk.js']);
+  const source = inlineModules(['core/index.js', ...practiceSources, 'core/catalog.js',
+    'core/practice-data.js', 'core/planner.js', 'core/analytics.js', 'core/sdk.js']);
   const example = read('examples/sdk-browser.html').replace(
     "import { createPractice } from '../core/sdk.js';",
     () => 'const createPractice = (() => {\n' + source + '\nreturn createPractice;\n})();'
